@@ -1,0 +1,15 @@
+# Linux-Apps – notes for Claude
+
+Markus's own Linux apps, one folder per app (created 2026-12-14). Apps here are used by several
+image builds (Gladsheim = Fedora Atomic KDE, Atomic Hyprland, Starhaven = Arch), so:
+
+- **No build-specific values in the code.** Registry, image names, catalogue address and similar
+  come from a config file the build ships (see each app's README).
+- **KDE first on KDE builds:** if a KDE setting can do it, use the setting – an app only switches
+  KDE settings, never replaces them. Apps must still run on non-KDE desktops.
+- **Colours** come from the desktop's colour scheme, never hard-coded.
+- **Security:** anything that changes the system goes through polkit and asks for the admin
+  password every time (`auth_admin`, nothing remembered). Never add "allow without asking" rules.
+- Each app keeps its own README (what, how to install, config, status) up to date.
+- Working rules: explain before pushing, push only after Markus's OK; ask before every build;
+  test in a VM first (no 3D acceleration); give a time estimate before long jobs.
