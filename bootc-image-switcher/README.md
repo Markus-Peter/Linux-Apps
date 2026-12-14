@@ -51,23 +51,25 @@ without them (e.g. an Arch-based bootc image) needs the matching `bootc` command
 - The lock ends once a **newer** image than the broken one has started fine – but the app **asks
   first**. While locked, a newer image shows as "ready – try it?".
 
-## The image list (Switch image)
+## The image list (Switch image) – decided 2026-12-14
 
-- Lists every image of the build's registry namespace (for Markus: `ghcr.io/markus-peter`) that
-  can be switched to – **only images with the same base as the running one** (Fedora ↔ Fedora,
-  Arch ↔ Arch). A label on every image says its base (e.g. `org.gladsheim.base=fedora`; final
-  name to settle).
-- The list comes from a small **image catalogue** (name, base, channels, versions, digests) that
-  each image build / promotion updates. The app reads it when opened and once a day.
+- **Only the build owner's own images** (for Markus: `ghcr.io/markus-peter`) – no Bluefin, no
+  Fedora, no other publishers. Anyone who wants another image switches in a terminal
+  (`sudo bootc switch <image>`); the app is meant for staying within the family.
+- Only images with the **same base** as the running one (Fedora ↔ Fedora, Arch ↔ Arch). A label on
+  every image says its base (e.g. `org.gladsheim.base=fedora`; final name to settle).
+- **No separate catalogue file.** The image names come from the config file shipped in the image
+  (ghcr.io can't list a whole account without a login); the **versions and channels are read live**
+  from the registry (tag list) when the app opens and once a day. A new image name appears with
+  the next image update; new versions appear at once.
 
 ## Config (shipped by each build) – proposal
 
 ```toml
 # /usr/share/bootc-image-switcher/config.toml  (a build may override in /etc)
 registry  = "ghcr.io/markus-peter"
-catalogue = "https://…/catalogue.json"   # where the image catalogue lives – to decide
 base      = "fedora"                     # this build's base; only same-base images are listed
-names     = { "gladsheim-tuxedo-dx" = "Gladsheim · TUXEDO DX (KDE)" }
+images    = { "gladsheim-tuxedo-dx" = "Gladsheim · TUXEDO DX (KDE)", "gladsheim-tuxedo-mini" = "Gladsheim · TUXEDO Mini (KDE)" }
 ```
 
 ## Security
@@ -85,7 +87,6 @@ names     = { "gladsheim-tuxedo-dx" = "Gladsheim · TUXEDO DX (KDE)" }
 - Toolkit: Qt 6 / Kirigami (fits KDE, runs elsewhere) is the likely choice.
 - How the privileged commands run: `pkexec` per command, or a tiny helper with its own polkit
   actions (clearer password dialog text).
-- Where the image catalogue lives (a signed file on ghcr.io is the suggestion).
 - Packaging (RPM for Fedora builds; others later).
 
 The design sketch is on Markus's design canvas "Gladsheim KDE desktop – first throw"
