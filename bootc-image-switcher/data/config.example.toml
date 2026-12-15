@@ -1,0 +1,11 @@
+# Bootc Image Switcher – config shipped by a build.
+#   /usr/share/bootc-image-switcher/config.toml   (the image's)
+#   /etc/bootc-image-switcher/config.toml         (local override, wins)
+# Only images from this registry are offered, and only the ones listed here.
+registry = "ghcr.io/markus-peter"
+base     = "fedora"          # this build's base; list only images with the same base
+channels = ["dev", "testing", "stable"]
+
+[images]
+"gladsheim-tuxedo-dx"   = "Gladsheim · TUXEDO DX (KDE)"
+"gladsheim-tuxedo-mini" = "Gladsheim · TUXEDO Mini (KDE)"

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Bootc Image Switcher: one action per helper verb, so the password dialog says what
+     happens. auth_admin everywhere: the admin password every time, nothing remembered.
+     Never add a rule that allows any of these without asking. -->
+<policyconfig>
+  <vendor>Bootc Image Switcher</vendor>
+  <vendor_url>https://github.com/Markus-Peter/Linux-Apps</vendor_url>
+  <action id="io.github.markuspeter.bootcimageswitcher.rollback">
+    <description>Boot the other system image next</description>
+    <message>Changing which system image starts next needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">rollback</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.default">
+    <description>Boot a chosen system image next</description>
+    <message>Changing which system image starts next needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">default</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.keep">
+    <description>Keep a system image for one week</description>
+    <message>Keeping a system image as a backup needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">keep</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.unpin">
+    <description>Stop keeping a system image</description>
+    <message>Releasing a kept system image needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">unpin</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.lock">
+    <description>Lock a system image</description>
+    <message>Locking a system image and pausing automatic updates needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">lock</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.unlock">
+    <description>Unlock the system image</description>
+    <message>Unlocking the system image and resuming automatic updates needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">unlock</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.remove">
+    <description>Remove a system image</description>
+    <message>Removing a system image needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">remove</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.upgrade">
+    <description>Update the system</description>
+    <message>Updating the system needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">upgrade</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.switch">
+    <description>Switch the system image</description>
+    <message>Switching to another system image needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">switch</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.expire">
+    <description>End expired backups</description>
+    <message>Ending expired backups needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">expire</annotate>
+  </action>
+  <action id="io.github.markuspeter.bootcimageswitcher.any">
+    <description>Change the system images</description>
+    <message>Changing the system images needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/bootc-image-switcher/helper</annotate>
+  </action>
+</policyconfig>

@@ -2,8 +2,9 @@
 
 A small app for image-based ("atomic", bootc/ostree) systems: see which system images are on the
 machine, keep or lock one, update, and switch to another of **your own, signed** images.
-Planned 2026-12-13/14 in the Gladsheim "KDE shell extension" chat. **Status: spec only – nothing
-is built yet.**
+Planned 2026-12-13/14 in the Gladsheim "KDE shell extension" chat. **Status (2026-12-15): first
+version built** – compiles, the window and the helper are tested with stand-in system tools; not yet
+tried on a real machine (VM test next).
 
 Every button runs the standard command and shows its output – no hidden logic. Every change asks
 for the admin password in the desktop's own password dialog.
@@ -82,12 +83,52 @@ images    = { "gladsheim-tuxedo-dx" = "Gladsheim · TUXEDO DX (KDE)", "gladsheim
 - The real risk is a taken-over GitHub account, because CI signs images automatically: protect it
   with 2FA/passkey and require approval for the signing workflow (protected environment).
 
-## Still to decide when building
+## How it is built (decided 2026-12-15)
 
-- Toolkit: Qt 6 / Kirigami (fits KDE, runs elsewhere) is the likely choice.
-- How the privileged commands run: `pkexec` per command, or a tiny helper with its own polkit
-  actions (clearer password dialog text).
-- Packaging (RPM for Fedora builds; others later).
+| Part | Where | What |
+|---|---|---|
+| Window | `src/main.cpp`, `qml/*.qml` | Qt 6 Quick, plain Qt Quick Controls (no Kirigami, so it runs on any desktop). C++ only starts commands; colours only from the desktop palette. On Plasma it uses KDE's own style; elsewhere Fusion. One window: a second start brings the first to the front. |
+| Reading | `libexec/backend` | `status` (images, lock/keep, config), `tags <image>` (channels + dated versions, read live from the registry, anonymous), `check [max-age]` (is a newer image on the running channel? cached in `~/.cache/bootc-image-switcher/`). No password. |
+| Changing | `libexec/helper` via `pkexec` | the only part running as root; a fixed list of verbs (below); images named by **checksum**, never by list position; refuses anything outside the config (registry, image names, tag pattern). |
+| Password dialog | `data/*.policy` | one polkit action per verb with its own message, all `auth_admin` (+ a generic fallback action). |
+| Keep 1 week | `data/bootc-image-switcher-expire.timer` | daily; unpins kept images whose week is over. State: `/etc/bootc-image-switcher/state.json` (root writes, everyone reads). |
+
+Helper verbs → commands (Fedora Atomic; on bootc-only systems the bootc equivalents, without pinning):
+
+| Verb | Runs |
+|---|---|
+| `rollback` | `rpm-ostree rollback` |
+| `default <checksum>` | drops a waiting image (`rpm-ostree cleanup --pending`), then `rpm-ostree rollback` or `ostree admin set-default <n>` |
+| `keep <checksum>` / `unpin <checksum>` | `ostree admin pin <n>` / `ostree admin pin --unpin <n>` |
+| `lock <checksum>` | pin + boot it next + `systemctl disable --now rpm-ostreed-automatic.timer` |
+| `unlock` | unpin (unless kept) + timer on again |
+| `remove <checksum>` | `ostree admin undeploy <n>` (never the running or locked image; a waiting one: `rpm-ostree cleanup --pending`) |
+| `upgrade` | `rpm-ostree upgrade` (refused while locked) |
+| `switch <image> <tag>` | `bootc switch --enforce-container-sigpolicy <registry>/<image>:<tag>` (refused while locked) |
+
+**Signature:** `--enforce-container-sigpolicy` makes bootc refuse an image the system's
+`/etc/containers/policy.json` doesn't accept – on Gladsheim that requires our cosign signature.
+
+**Not yet:** locking *automatically* after a failed update (needs a boot-health check – later);
+the lock is set and lifted by hand for now. **To check in the VM:** `ostree admin set-default`
+on Fedora 45, that pkexec picks the per-verb messages (`exec.argv1` annotation), and the window
+placement by the boot table.
+
+## Install
+
+```sh
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build
+sudo cmake --install build          # bin, libexec, polkit action, desktop file, timer
+sudo systemctl enable --now bootc-image-switcher-expire.timer
+# then ship a config (see data/config.example.toml) at /usr/share/bootc-image-switcher/config.toml
+```
+
+Needs at run time: Qt 6 (Core, Gui, Network, Qml, Quick, Quick Controls), Python 3.11+, pkexec
+with a polkit agent, rpm-ostree/ostree or bootc. To build: CMake, a C++17 compiler, Qt 6 dev files.
+
+**Try it on an atomic system without an image build:** build in a toolbox, then
+`sudo bootc usr-overlay` (a temporary writable /usr, gone at the next boot) and
+`sudo cmake --install build`.
 
 The design sketch is on Markus's design canvas "Gladsheim KDE desktop – first throw"
 (boards "Bootc Image Switcher … opened by the boot table" and "Bottom-panel version").

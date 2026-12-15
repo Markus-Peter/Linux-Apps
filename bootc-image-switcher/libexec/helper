@@ -1,0 +1,239 @@
+#!/usr/bin/python3 -I
+"""Bootc Image Switcher – the only part that changes the system. Runs as root through
+pkexec; every verb is its own polkit action with auth_admin (password every time).
+
+Images are named by their checksum, never by a list position, so nothing can shift between
+what the window showed and what runs here. Every verb prints the exact command it runs.
+
+  helper rollback                     boot the other image next
+  helper default <checksum>           boot this image next
+  helper keep <checksum>              keep 1 week (pin; the expire timer unpins it later)
+  helper unpin <checksum>             end a keep
+  helper lock <checksum>              pin + boot it next + pause automatic updates
+  helper unlock                       end the lock, automatic updates on again
+  helper remove <checksum>            remove an image (never the running or locked one)
+  helper upgrade                      update now (download + install for next start)
+  helper switch <image> <tag>         switch to one of the configured images, signature enforced
+  helper expire                       (timer) end keeps whose week is over
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bis_common as c  # noqa: E402
+
+CHECKSUM = re.compile(r"^[0-9a-f]{64}$")
+WEEK = 7 * 24 * 3600
+
+
+def die(msg):
+    print("bootc-image-switcher: " + msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def run(argv, check=True):
+    print("$ " + " ".join(argv), flush=True)
+    r = subprocess.run(argv)
+    if check and r.returncode != 0:
+        die(f"{argv[0]} failed (exit {r.returncode})")
+    return r.returncode
+
+
+def save_state(st):
+    c.STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = c.STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(st, indent=2) + "\n")
+    os.chmod(tmp, 0o644)
+    tmp.replace(c.STATE_FILE)
+
+
+def find(checksum):
+    if not CHECKSUM.match(checksum or ""):
+        die("not an image checksum")
+    for d in c.deployments():
+        if d["checksum"] == checksum:
+            return d
+    die("that image is not on this machine (any more)")
+
+
+def need_ostree(d):
+    if not c.have("ostree") or c.tool() != "rpm-ostree":
+        die("pinning images is not available on this system")
+    if d["ostreeIndex"] is None:
+        die("the image waiting for the next start can't be pinned – start it first")
+
+
+def timers(enable):
+    for t in c.AUTO_UPDATE_TIMERS:
+        if subprocess.run(["systemctl", "cat", t], capture_output=True).returncode == 0:
+            run(["systemctl", "enable" if enable else "disable", "--now", t], check=False)
+
+
+def cancel_staged():
+    if any(d["staged"] for d in c.deployments()):
+        if c.tool() != "rpm-ostree":
+            die("an image is waiting for the next start – start it first (bootc can't drop it)")
+        run(["rpm-ostree", "cleanup", "--pending"])
+
+
+def make_default(d):
+    if d["index"] == 0:
+        print("(already the image for the next start)")
+        return
+    if c.tool() == "rpm-ostree":
+        if d["index"] == 1 and not any(x["staged"] for x in c.deployments()):
+            run(["rpm-ostree", "rollback"])
+        else:
+            need_ostree(d)
+            run(["ostree", "admin", "set-default", str(d["ostreeIndex"])])
+    else:
+        run(["bootc", "rollback"])
+
+
+def v_rollback():
+    run(["rpm-ostree", "rollback"] if c.tool() == "rpm-ostree" else ["bootc", "rollback"])
+
+
+def v_default(cs):
+    d = find(cs)
+    if d["staged"]:
+        print("(this image is already waiting for the next start)")
+        return
+    st = c.load_state()
+    if st["locked"] and st["locked"] != cs:
+        die("an image is locked – unlock it first")
+    cancel_staged()
+    make_default(find(cs))
+
+
+def v_keep(cs):
+    d = find(cs)
+    need_ostree(d)
+    if not d["pinned"]:
+        run(["ostree", "admin", "pin", str(d["ostreeIndex"])])
+    st = c.load_state()
+    st["keep"][cs] = int(time.time()) + WEEK
+    save_state(st)
+    print("kept until " + time.strftime("%Y-%m-%d %H:%M", time.localtime(st["keep"][cs])))
+
+
+def v_unpin(cs):
+    d = find(cs)
+    need_ostree(d)
+    st = c.load_state()
+    if st["locked"] == cs:
+        die("this image is locked – unlock it instead")
+    st["keep"].pop(cs, None)
+    save_state(st)
+    if d["pinned"]:
+        run(["ostree", "admin", "pin", "--unpin", str(d["ostreeIndex"])])
+
+
+def v_lock(cs):
+    d = find(cs)
+    need_ostree(d)
+    cancel_staged()
+    d = find(cs)
+    if not d["pinned"]:
+        run(["ostree", "admin", "pin", str(d["ostreeIndex"])])
+    make_default(find(cs))
+    timers(False)
+    st = c.load_state()
+    st["locked"] = cs
+    save_state(st)
+    print("locked – automatic updates paused")
+
+
+def v_unlock():
+    st = c.load_state()
+    cs = st["locked"]
+    if not cs:
+        print("(nothing is locked)")
+    else:
+        st["locked"] = None
+        save_state(st)
+        d = next((x for x in c.deployments() if x["checksum"] == cs), None)
+        if d and d["pinned"] and cs not in st["keep"] and d["ostreeIndex"] is not None:
+            run(["ostree", "admin", "pin", "--unpin", str(d["ostreeIndex"])])
+    timers(True)
+    print("unlocked – automatic updates on")
+
+
+def v_remove(cs):
+    d = find(cs)
+    st = c.load_state()
+    if d["booted"]:
+        die("the running image can't be removed")
+    if st["locked"] == cs:
+        die("the locked image can't be removed – unlock it first")
+    if d["staged"]:
+        cancel_staged()
+        return
+    need_ostree(d)
+    if d["pinned"]:
+        run(["ostree", "admin", "pin", "--unpin", str(d["ostreeIndex"])])
+    st["keep"].pop(cs, None)
+    save_state(st)
+    run(["ostree", "admin", "undeploy", str(find(cs)["ostreeIndex"])])
+
+
+def v_upgrade():
+    if c.load_state()["locked"]:
+        die("an image is locked – unlock it before updating")
+    run(["rpm-ostree", "upgrade"] if c.tool() == "rpm-ostree" else ["bootc", "upgrade"])
+
+
+def v_switch(image, tag):
+    cfg = c.load_config()
+    if not cfg["registry"]:
+        die("no registry in the config")
+    if image not in cfg["images"]:
+        die("not one of the configured images")
+    if not c.TAG_RE.match(tag or ""):
+        die("not a valid tag")
+    if c.load_state()["locked"]:
+        die("an image is locked – unlock it before switching")
+    ref = f"{cfg['registry']}/{image}:{tag}"
+    run(["bootc", "switch", "--enforce-container-sigpolicy", ref])
+
+
+def v_expire():
+    st = c.load_state()
+    now = time.time()
+    present = {d["checksum"]: d for d in c.deployments()}
+    for cs, until in list(st["keep"].items()):
+        d = present.get(cs)
+        if d is None:
+            st["keep"].pop(cs)
+        elif until <= now:
+            st["keep"].pop(cs)
+            if st["locked"] != cs and d["pinned"] and d["ostreeIndex"] is not None:
+                run(["ostree", "admin", "pin", "--unpin", str(d["ostreeIndex"])], check=False)
+    save_state(st)
+
+
+VERBS = {
+    "rollback": (v_rollback, 0), "default": (v_default, 1), "keep": (v_keep, 1),
+    "unpin": (v_unpin, 1), "lock": (v_lock, 1), "unlock": (v_unlock, 0),
+    "remove": (v_remove, 1), "upgrade": (v_upgrade, 0), "switch": (v_switch, 2),
+    "expire": (v_expire, 0),
+}
+
+
+def main(argv):
+    if os.geteuid() != 0:
+        die("must run as root (through pkexec)")
+    if not argv or argv[0] not in VERBS or len(argv) - 1 != VERBS[argv[0]][1]:
+        die("usage:\n" + __doc__)
+    os.environ["PATH"] = "/usr/sbin:/usr/bin"
+    VERBS[argv[0]][0](*argv[1:])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

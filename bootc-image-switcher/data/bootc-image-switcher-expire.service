@@ -1,0 +1,7 @@
+[Unit]
+Description=Bootc Image Switcher: end backups kept for one week
+ConditionPathExists=/etc/bootc-image-switcher/state.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/bootc-image-switcher/helper expire

@@ -1,0 +1,10 @@
+[Unit]
+Description=Bootc Image Switcher: check daily for backups whose week is over
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1d
+Persistent=true
+
+[Install]
+WantedBy=timers.target

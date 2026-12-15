@@ -1,0 +1,208 @@
+#!/usr/bin/python3 -I
+"""Bootc Image Switcher – user-side backend. Reads only; never changes the system.
+
+  backend status                 the machine's images, lock/keep state, config (JSON)
+  backend tags <image>           channels and version tags of one of the configured images (JSON)
+  backend check [max-age-secs]   is a newer image for the running channel in the registry? (JSON,
+                                 cached in ~/.cache/bootc-image-switcher/update.json)
+"""
+
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bis_common as c  # noqa: E402
+
+CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "bootc-image-switcher"
+ACCEPT = ", ".join([
+    "application/vnd.oci.image.index.v1+json",
+    "application/vnd.oci.image.manifest.v1+json",
+    "application/vnd.docker.distribution.manifest.list.v2+json",
+    "application/vnd.docker.distribution.manifest.v2+json",
+])
+VERSION_TAG = __import__("re").compile(r"^\d+\.\d{8}(\.\d+)?$")   # 45.20261215(.2)
+
+
+# --- registry (anonymous, read-only) --------------------------------------------------
+class Registry:
+    def __init__(self, host):
+        self.host = host
+        self.tokens = {}
+
+    def _open(self, method, url, repo, accept=None):
+        req = urllib.request.Request(url, method=method)
+        if accept:
+            req.add_header("Accept", accept)
+        if repo in self.tokens:
+            req.add_header("Authorization", "Bearer " + self.tokens[repo])
+        try:
+            return urllib.request.urlopen(req, timeout=20)
+        except urllib.error.HTTPError as e:
+            if e.code != 401 or repo in self.tokens:
+                raise
+            auth = e.headers.get("WWW-Authenticate", "")
+            if not auth.lower().startswith("bearer "):
+                raise
+            parts = dict(p.split("=", 1) for p in auth[7:].split(",") if "=" in p)
+            parts = {k.strip(): v.strip().strip('"') for k, v in parts.items()}
+            q = {"service": parts.get("service", ""), "scope": f"repository:{repo}:pull"}
+            with urllib.request.urlopen(parts["realm"] + "?" + urllib.parse.urlencode(q),
+                                        timeout=20) as t:
+                data = json.load(t)
+            self.tokens[repo] = data.get("token") or data.get("access_token") or ""
+            return self._open(method, url, repo, accept)
+
+    def tags(self, repo):
+        out, url = [], f"https://{self.host}/v2/{repo}/tags/list?n=1000"
+        for _ in range(20):                                  # follow pages, bounded
+            with self._open("GET", url, repo) as r:
+                out += json.load(r).get("tags") or []
+                link = r.headers.get("Link", "")
+            if 'rel="next"' not in link:
+                break
+            url = f"https://{self.host}" + link.split("<", 1)[1].split(">", 1)[0]
+        return out
+
+    def manifest(self, repo, ref):
+        with self._open("GET", f"https://{self.host}/v2/{repo}/manifests/{ref}", repo, ACCEPT) as r:
+            return r.headers.get("Docker-Content-Digest", ""), json.load(r)
+
+
+def registry_parts(cfg, image):
+    host, _, path = cfg["registry"].partition("/")
+    return Registry(host), f"{path}/{image}"
+
+
+# --- commands -------------------------------------------------------------------------
+def signature_enforced(repo, image):
+    try:
+        pol = json.loads(Path("/etc/containers/policy.json").read_text())
+    except (OSError, ValueError):
+        return False
+    docker = (pol.get("transports") or {}).get("docker") or {}
+    for key in (f"{repo}/{image}", repo):
+        for rule in docker.get(key) or []:
+            if rule.get("type") in ("sigstoreSigned", "signedBy"):
+                return True
+    return False
+
+
+def timer_enabled():
+    for t in c.AUTO_UPDATE_TIMERS:
+        r = subprocess.run(["systemctl", "is-enabled", t], capture_output=True, text=True)
+        if r.stdout.strip() == "enabled":
+            return True
+    return False
+
+
+def cmd_status():
+    cfg = c.load_config()
+    st = c.load_state()
+    deps = c.deployments()
+    booted = next((d for d in deps if d["booted"]), None)
+    for d in deps:
+        d["signed"] = d["transport"] == "ostree-image-signed" or signature_enforced(d["repo"], d["image"])
+        d["locked"] = bool(st["locked"]) and st["locked"] == d["checksum"]
+        d["keepUntil"] = int(st["keep"].get(d["checksum"], 0))
+        d["name"] = cfg["images"].get(d["image"], d["image"])
+        if d["booted"]:
+            d["role"] = "running"
+        elif d["staged"]:
+            d["role"] = "next"
+        elif booted and d["index"] == booted["index"] + 1:
+            d["role"] = "fallback"
+        else:
+            d["role"] = "backup"
+    print(json.dumps({
+        "tool": c.tool(),
+        "pinning": c.tool() == "rpm-ostree" and c.have("ostree"),
+        "registry": cfg["registry"],
+        "base": cfg["base"],
+        "images": [{"id": k, "name": v} for k, v in cfg["images"].items()],
+        "channels": cfg["channels"],
+        "locked": bool(st["locked"]),
+        "autoUpdates": timer_enabled(),
+        "deployments": deps,
+        "update": cached_check(),
+    }))
+
+
+def cmd_tags(image):
+    cfg = c.load_config()
+    if image not in cfg["images"] or not cfg["registry"]:
+        raise SystemExit(f"not a configured image: {image}")
+    reg, repo = registry_parts(cfg, image)
+    tags = reg.tags(repo)
+    versions = sorted((t for t in tags if VERSION_TAG.match(t)),
+                      key=lambda t: [int(x) for x in t.split(".")], reverse=True)
+    print(json.dumps({"image": image,
+                      "channels": [ch for ch in cfg["channels"] if ch in tags],
+                      "versions": versions[:30]}))
+
+
+def cached_check():
+    try:
+        return json.loads((CACHE / "update.json").read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def cmd_check(max_age):
+    old = cached_check()
+    if old and time.time() - old.get("checked", 0) < max_age:
+        print(json.dumps(old))
+        return
+    res = {"checked": int(time.time()), "ready": False, "staged": False, "error": ""}
+    try:
+        cfg = c.load_config()
+        deps = c.deployments()
+        booted = next(d for d in deps if d["booted"])
+        res["staged"] = any(d["staged"] for d in deps)
+        res["ref"] = f"{booted['repo']}/{booted['image']}:{booted['tag']}"
+        if booted["repo"] != cfg["registry"] or not booted["tag"]:
+            res["error"] = "the running image is not one of the configured images"
+        else:
+            reg, repo = registry_parts(cfg, booted["image"])
+            digest, body = reg.manifest(repo, booted["tag"])
+            same = {digest}
+            for m in body.get("manifests") or []:              # a multi-arch index
+                same.add(m.get("digest", ""))
+            res["remoteDigest"] = digest
+            res["ready"] = bool(booted["digest"]) and booted["digest"] not in same \
+                and not any(d["staged"] and d["digest"] in same for d in deps)
+    except Exception as e:                                     # report, never crash the UI
+        res["error"] = str(e)[:300]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    (CACHE / "update.json").write_text(json.dumps(res))
+    print(json.dumps(res))
+
+
+def main(argv):
+    if not argv:
+        raise SystemExit(__doc__)
+    cmd, args = argv[0], argv[1:]
+    if cmd == "status":
+        cmd_status()
+    elif cmd == "tags" and len(args) == 1:
+        cmd_tags(args[0])
+    elif cmd == "check":
+        cmd_check(int(args[0]) if args else 0)
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(json.dumps({"error": str(e)[:500]}))
+        sys.exit(1)
