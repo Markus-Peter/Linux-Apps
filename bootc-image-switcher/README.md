@@ -106,6 +106,13 @@ Helper verbs → commands (Fedora Atomic; on bootc-only systems the bootc equiva
 | `upgrade` | `rpm-ostree upgrade` (refused while locked) |
 | `switch <image> <tag>` | `bootc switch --enforce-container-sigpolicy <registry>/<image>:<tag>` (refused while locked) |
 
+**Image notations:** the running image can be recorded as `ostree-image-signed:docker://…`,
+`ostree-unverified-registry:…`, `ostree-remote-registry:<remote>:…` and others – all are read. An
+`unverified` one means updates are **not** signature-checked; the card shows "Not signed" then, and
+"Switch at next start" (which uses `--enforce-container-sigpolicy`) moves the machine to a checked
+reference. (Found in Markus's VM 2026-12-16: the update check said "not one of the configured
+images" because only the `docker://` form was understood.)
+
 **Signature:** `--enforce-container-sigpolicy` makes bootc refuse an image the system's
 `/etc/containers/policy.json` doesn't accept – on Gladsheim that requires our cosign signature.
 

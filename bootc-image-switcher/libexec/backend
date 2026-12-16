@@ -108,7 +108,9 @@ def cmd_status():
     deps = c.deployments()
     booted = next((d for d in deps if d["booted"]), None)
     for d in deps:
-        d["signed"] = d["transport"] == "ostree-image-signed" or signature_enforced(d["repo"], d["image"])
+        # "unverified" notations skip the signature check on updates, whatever policy.json says
+        d["signed"] = d["transport"] == "ostree-image-signed" or (
+            "unverified" not in d["transport"] and signature_enforced(d["repo"], d["image"]))
         d["locked"] = bool(st["locked"]) and st["locked"] == d["checksum"]
         d["keepUntil"] = int(st["keep"].get(d["checksum"], 0))
         d["name"] = cfg["images"].get(d["image"], d["image"])

@@ -70,15 +70,21 @@ def run_json(argv):
 
 
 def split_ref(ref):
-    """'ostree-image-signed:docker://ghcr.io/x/img:tag' ->
-    (transport, 'ghcr.io/x', 'img', 'tag')."""
-    transport = ""
-    m = re.match(r"^([a-z-]+):docker://(.*)$", ref or "")
-    if m:
-        transport, ref = m.group(1), m.group(2)
-    elif (ref or "").startswith("docker://"):
-        ref = ref[len("docker://"):]
+    """An image reference in any of ostree's notations → (transport, 'ghcr.io/x', 'img', 'tag').
+      ostree-image-signed:docker://ghcr.io/x/img:tag        (signature checked)
+      ostree-unverified-image:docker://ghcr.io/x/img:tag
+      ostree-unverified-registry:ghcr.io/x/img:tag          (e.g. after a plain `bootc switch`)
+      ostree-remote-image:<remote>:docker://ghcr.io/x/img:tag
+      ostree-remote-registry:<remote>:ghcr.io/x/img:tag
+      docker://ghcr.io/x/img:tag  or  ghcr.io/x/img:tag"""
     ref = ref or ""
+    transport = ""
+    m = re.match(r"^(ostree-[a-z-]+):(?:([A-Za-z0-9_.-]+):(?=(?:docker://)?[a-z0-9.-]+[./]))?(.*)$", ref)
+    if m and m.group(1) in ("ostree-image-signed", "ostree-unverified-image", "ostree-unverified-registry",
+                             "ostree-remote-image", "ostree-remote-registry"):
+        transport, ref = m.group(1), m.group(3)
+    if ref.startswith("docker://"):
+        ref = ref[len("docker://"):]
     tag = ""
     if "@" in ref:
         ref = ref.split("@", 1)[0]
