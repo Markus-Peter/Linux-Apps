@@ -108,9 +108,12 @@ def cmd_status():
     deps = c.deployments()
     booted = next((d for d in deps if d["booted"]), None)
     for d in deps:
-        # "unverified" notations skip the signature check on updates, whatever policy.json says
-        d["signed"] = d["transport"] == "ostree-image-signed" or (
-            "unverified" not in d["transport"] and signature_enforced(d["repo"], d["image"]))
+        # Signed = policy.json demands a signature for this image. The notation doesn't
+        # decide it: an "unverified" reference only means bootc didn't insist on a strict
+        # policy *default* – downloads still go through policy.json, so a sigstoreSigned
+        # rule for the image is enforced on every update either way (bootc's ostree-ext:
+        # ContainerPolicyAllowInsecure "defers to the containers-policy.json default").
+        d["signed"] = d["transport"] == "ostree-image-signed" or signature_enforced(d["repo"], d["image"])
         d["locked"] = bool(st["locked"]) and st["locked"] == d["checksum"]
         d["keepUntil"] = int(st["keep"].get(d["checksum"], 0))
         d["name"] = cfg["images"].get(d["image"], d["image"])

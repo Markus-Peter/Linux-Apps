@@ -107,14 +107,19 @@ Helper verbs → commands (Fedora Atomic; on bootc-only systems the bootc equiva
 | `switch <image> <tag>` | `bootc switch --enforce-container-sigpolicy <registry>/<image>:<tag>` (refused while locked) |
 
 **Image notations:** the running image can be recorded as `ostree-image-signed:docker://…`,
-`ostree-unverified-registry:…`, `ostree-remote-registry:<remote>:…` and others – all are read. An
-`unverified` one means updates are **not** signature-checked; the card shows "Not signed" then, and
-"Switch at next start" (which uses `--enforce-container-sigpolicy`) moves the machine to a checked
-reference. (Found in Markus's VM 2026-12-16: the update check said "not one of the configured
-images" because only the `docker://` form was understood.)
+`ostree-unverified-registry:…`, `ostree-remote-registry:<remote>:…` and others – all are read.
+(Found in Markus's VM 2026-12-16: the update check said "not one of the configured images" because
+only the `docker://` form was understood.)
 
-**Signature:** `--enforce-container-sigpolicy` makes bootc refuse an image the system's
-`/etc/containers/policy.json` doesn't accept – on Gladsheim that requires our cosign signature.
+**Signature:** the card says "Signed" when `/etc/containers/policy.json` demands a signature for
+the running image (on Gladsheim: a `sigstoreSigned` rule per spin, our cosign key). That is what
+decides on every download – also for an `unverified` notation, which only means bootc didn't insist
+on a strict policy *default*; it still checks the image's own rule (bootc source, ostree-ext:
+`ContainerPolicyAllowInsecure` defers to policy.json). `--enforce-container-sigpolicy` (used by
+"Switch at next start") additionally needs a policy whose overall default is not
+`insecureAcceptAnything` – Gladsheim has that from image 45.20261216.3 on (default `reject`, explicit
+"accept" per transport for podman/distrobox); on older images the switch is refused with
+"containers-policy.json specifies a default of `insecureAcceptAnything`".
 
 **Not yet:** locking *automatically* after a failed update (needs a boot-health check – later);
 the lock is set and lifted by hand for now. **To check in the VM:** `ostree admin set-default`
