@@ -98,19 +98,21 @@ def split_ref(ref):
 
 def deployments():
     """The images on this machine, newest-first as the system lists them.
-    Each: index (as rpm-ostree lists it), ostree index (for `ostree admin …`, None if
-    staged), checksum, version, timestamp, booted, staged, pinned, ref parts, digest."""
+    Each: index (as rpm-ostree lists it), ostree index (for `ostree admin pin`, None if
+    staged), checksum, version, timestamp, booted, staged, pinned, ref parts, digest.
+    ostree counts like `ostree admin status`: a staged deployment IS number 0 (it just can't be
+    pinned) – so the ostree index is the same as rpm-ostree's (VM 2026-12-18: with an update
+    staged, "Keep 1 week" on the running image tried to pin 0 = the staged one)."""
     out = []
     if tool() == "rpm-ostree":
         data = run_json(["rpm-ostree", "status", "--json"])
-        oi = 0
         for i, d in enumerate(data.get("deployments", [])):
             staged = bool(d.get("staged"))
             ref = d.get("container-image-reference", "")
             transport, repo, name, tag = split_ref(ref)
             out.append({
                 "index": i,
-                "ostreeIndex": None if staged else oi,
+                "ostreeIndex": None if staged else i,
                 "checksum": d.get("checksum", ""),
                 "version": d.get("container-image-version") or d.get("version") or "",
                 "timestamp": d.get("container-image-timestamp") or d.get("timestamp") or 0,
@@ -120,8 +122,6 @@ def deployments():
                 "ref": ref, "transport": transport, "repo": repo, "image": name, "tag": tag,
                 "digest": d.get("container-image-reference-digest", ""),
             })
-            if not staged:
-                oi += 1
     else:
         data = run_json(["bootc", "status", "--json"])
         st = data.get("status", {})
