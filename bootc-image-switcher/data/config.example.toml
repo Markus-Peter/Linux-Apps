@@ -9,3 +9,10 @@ channels = ["dev", "testing", "stable"]
 [images]
 "avola-os-kde-tuxedo-dx"   = "Avola OS KDE · TUXEDO DX"
 "avola-os-kde-tuxedo-mini" = "Avola OS KDE · TUXEDO Mini"
+
+# Optional: follow the desktop's look. Without it the window keeps the desktop style's buttons.
+# roundness_file: a key=value file in the user's home; roundness_key: 0–100 (0 square, 100 round ends).
+[look]
+roundness_file    = "~/.local/state/avola/bar-buttons"     # Avola: written by the menu's Roundness slider
+roundness_key     = "radius"
+roundness_default = 100

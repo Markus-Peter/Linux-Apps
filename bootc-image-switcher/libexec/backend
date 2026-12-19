@@ -154,6 +154,7 @@ def cmd_status():
         "autoUpdates": timer_enabled(),
         "deployments": deps,
         "update": cached_check(),
+        "look": c.read_look(cfg),
     }))
 
 

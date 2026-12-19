@@ -15,6 +15,16 @@ ApplicationWindow {
 
     SystemPalette { id: sp; colorGroup: SystemPalette.Active }
 
+    // --- size ---------------------------------------------------------------------------
+    // Everything grows with the window (Markus 2026-12-20: on the half screen it was small with
+    // a lot of empty space). Starts from the desktop's own font, so KDE's font setting still rules;
+    // ×1.15 at the smallest, up to ×1.6 on a big window.
+    readonly property real s: Math.max(1.15, Math.min(1.6, Math.min(width / 900, height / 1050)))
+    readonly property int m: Math.round(18 * s)                      // side margin
+    readonly property int gap: Math.round(12 * s)                    // space between blocks
+    readonly property int iconPx: Math.round(16 * s)                 // button icons
+    font.pixelSize: Math.round(Qt.application.font.pixelSize * s)
+
     // --- data ---------------------------------------------------------------------------
     property var st: null              // backend status
     property var tags: null            // backend tags for the chosen system
@@ -27,6 +37,12 @@ ApplicationWindow {
     readonly property var running: st ? st.deployments.find(d => d.booted) : null
     readonly property var next: st ? st.deployments.find(d => d.staged) : null
     readonly property var upd: st && st.update ? st.update : null
+    // The desktop's look, if the build's config points to it ([look]); null = the style's own.
+    readonly property var look: st && st.look ? st.look : null
+    readonly property real round: look ? look.roundness / 100 : 0
+    // corners of the cards: with a look from the roundness (like Avola's panels), else a soft fixed one
+    readonly property int cardRadius: Math.round((look ? 4 + 14 * round : 8) * s)
+    function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
     property var jobs: ({})            // id -> callback(code, text)
 
@@ -119,17 +135,17 @@ ApplicationWindow {
 
         ColumnLayout {
             width: scroll.availableWidth
-            spacing: 12
+            spacing: win.gap
 
-            Item { Layout.preferredHeight: 4 }
+            Item { Layout.preferredHeight: win.gap / 2 }
 
             // Header
             ColumnLayout {
-                Layout.leftMargin: 16; Layout.rightMargin: 16
-                spacing: 2
+                Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                spacing: Math.round(3 * win.s)
                 Label {
                     text: qsTr("System images")
-                    font.pixelSize: Qt.application.font.pixelSize * 1.5
+                    font.pixelSize: win.font.pixelSize * 1.6
                     font.weight: Font.DemiBold
                 }
                 Label {
@@ -144,17 +160,18 @@ ApplicationWindow {
                 Label {
                     text: qsTr("Every change asks for your password.")
                     opacity: 0.65
-                    font.pixelSize: Qt.application.font.pixelSize * 0.9
+                    font.pixelSize: win.font.pixelSize * 0.9
                 }
             }
 
             // Banner: a newer image is waiting / available
             Frame {
-                Layout.fillWidth: true; Layout.leftMargin: 16; Layout.rightMargin: 16
+                Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
                 visible: !!win.st && (!!win.next || (!!win.upd && win.upd.ready))
+                padding: Math.round(12 * win.s)
                 background: Rectangle {
-                    radius: 8
-                    color: Qt.rgba(sp.highlight.r, sp.highlight.g, sp.highlight.b, 0.15)
+                    radius: win.cardRadius
+                    color: win.tint(sp.highlight, 0.15)
                     border.color: sp.highlight
                 }
                 ColumnLayout {
@@ -170,7 +187,8 @@ ApplicationWindow {
                                  : qsTr("A newer image is ready."))
                     }
                     RowLayout {
-                        Button {
+                        spacing: Math.round(8 * win.s)
+                        Btn {
                             visible: !win.next
                             enabled: !win.busy
                             text: win.running && win.running.locked ? qsTr("Unlock and install for next start")
@@ -181,7 +199,7 @@ ApplicationWindow {
                                              () => win.change(qsTr("Update"), ["upgrade"]))
                                 : win.change(qsTr("Update"), ["upgrade"])
                         }
-                        Button {
+                        Btn {
                             visible: !!win.next
                             enabled: !win.busy
                             text: qsTr("Don't install it")
@@ -196,7 +214,7 @@ ApplicationWindow {
             Repeater {
                 model: win.st ? win.st.deployments : []
                 delegate: ImageCard {
-                    Layout.fillWidth: true; Layout.leftMargin: 16; Layout.rightMargin: 16
+                    Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
                     d: modelData
                     pinning: win.st.pinning
                     busy: win.busy !== ""
@@ -206,14 +224,15 @@ ApplicationWindow {
 
             // Check / update
             RowLayout {
-                Layout.leftMargin: 16; Layout.rightMargin: 16
-                Button {
+                Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                spacing: Math.round(8 * win.s)
+                Btn {
                     text: qsTr("Check for updates")
                     icon.name: "view-refresh"
                     enabled: !win.busy
                     onClicked: win.check()
                 }
-                Button {
+                Btn {
                     text: qsTr("Update now")
                     icon.name: "system-software-update"
                     enabled: !win.busy && !(win.running && win.running.locked)
@@ -231,17 +250,23 @@ ApplicationWindow {
 
             // Switch image
             Frame {
-                Layout.fillWidth: true; Layout.leftMargin: 16; Layout.rightMargin: 16
-                background: Rectangle { radius: 8; color: sp.base; border.color: sp.mid }
+                Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                padding: Math.round(12 * win.s)
+                background: Rectangle {
+                    radius: win.cardRadius
+                    color: win.look ? win.tint(sp.text, 0.06) : sp.base
+                    border.color: win.look ? win.tint(sp.text, 0.10) : sp.mid
+                }
                 GridLayout {
                     anchors.fill: parent
                     columns: 2
-                    columnSpacing: 10
-                    rowSpacing: 8
+                    columnSpacing: Math.round(12 * win.s)
+                    rowSpacing: Math.round(10 * win.s)
 
                     Label {
                         Layout.columnSpan: 2
                         text: qsTr("Switch image")
+                        font.pixelSize: win.font.pixelSize * 1.15
                         font.weight: Font.DemiBold
                     }
                     Label {
@@ -253,7 +278,7 @@ ApplicationWindow {
                     }
 
                     Label { text: qsTr("System") }
-                    ComboBox {
+                    Choice {
                         id: sysBox
                         Layout.fillWidth: true
                         model: win.st ? win.st.images : []
@@ -265,13 +290,14 @@ ApplicationWindow {
 
                     Label { text: qsTr("Channel") }
                     RowLayout {
-                        spacing: 4
+                        spacing: Math.round(6 * win.s)
                         Repeater {
                             model: win.st ? win.st.channels : []
-                            delegate: Button {
+                            delegate: Btn {
                                 text: modelData
                                 flat: modelData !== win.pickChannel
-                                highlighted: modelData === win.pickChannel
+                                highlighted: !win.look && modelData === win.pickChannel
+                                accent: modelData === win.pickChannel
                                 enabled: !win.tags || win.tags.error || win.tags.channels.indexOf(modelData) >= 0
                                 onClicked: { win.pickChannel = modelData; win.pickVersion = 0 }
                             }
@@ -279,7 +305,7 @@ ApplicationWindow {
                     }
 
                     Label { text: qsTr("Version") }
-                    ComboBox {
+                    Choice {
                         Layout.fillWidth: true
                         model: [qsTr("latest on %1").arg(win.pickChannel || "…")]
                                .concat(win.tags ? win.tags.versions : [])
@@ -296,7 +322,7 @@ ApplicationWindow {
                         text: win.tags && win.tags.error ? qsTr("Could not read the versions: ") + win.tags.error : ""
                     }
                     Item { Layout.preferredWidth: 1 }
-                    Button {
+                    Btn {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Switch at next start")
                         icon.name: "go-next"
@@ -310,7 +336,7 @@ ApplicationWindow {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         opacity: 0.65
-                        font.pixelSize: Qt.application.font.pixelSize * 0.9
+                        font.pixelSize: win.font.pixelSize * 0.9
                         text: qsTr("Only images with the same base are listed. The signature is checked before switching.")
                     }
                 }
@@ -318,14 +344,14 @@ ApplicationWindow {
 
             // Status line + command output
             RowLayout {
-                Layout.leftMargin: 16; Layout.rightMargin: 16
-                BusyIndicator { running: win.busy !== ""; visible: running; Layout.preferredHeight: 24; Layout.preferredWidth: 24 }
+                Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                BusyIndicator { running: win.busy !== ""; visible: running; Layout.preferredHeight: win.iconPx * 1.5; Layout.preferredWidth: win.iconPx * 1.5 }
                 Label {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     text: win.busy || win.msg
                 }
-                Button {
+                Btn {
                     flat: true
                     text: win.showLog ? qsTr("Hide output") : qsTr("Show output")
                     visible: win.log !== ""
@@ -333,8 +359,9 @@ ApplicationWindow {
                 }
             }
             TextArea {
-                Layout.fillWidth: true; Layout.leftMargin: 16; Layout.rightMargin: 16
-                Layout.preferredHeight: 180
+                Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                Layout.preferredHeight: Math.max(Math.round(180 * win.s),
+                                                 scroll.availableHeight - y - win.gap)
                 visible: win.showLog
                 readOnly: true
                 wrapMode: Text.WrapAnywhere
@@ -342,7 +369,7 @@ ApplicationWindow {
                 text: win.log.trim()
                 onTextChanged: cursorPosition = length
             }
-            Item { Layout.preferredHeight: 8 }
+            Item { Layout.preferredHeight: win.gap }
         }
     }
 }

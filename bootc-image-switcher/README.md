@@ -153,3 +153,29 @@ version ("45.20261219.5 is ready to download" – read from the image's
 updates" still checks at once. Before, the window only showed the last cached check, which could be
 hours old.
 
+
+## Size and look (2026-12-20)
+
+Markus: on a half screen the window was small with a lot of empty space, and the buttons should
+look like the Avola menu's.
+
+- **Size grows with the window.** Text, buttons, icons, spacing and corners are scaled from the
+  desktop's own font (the desktop's font setting still rules): ×1.15 on a small window, up to ×1.6
+  on a big one (`s` in `Main.qml`). The command output, when shown, fills the rest of the window.
+- **The desktop's look, if the build points to it** – optional `[look]` in the config:
+  ```toml
+  [look]
+  roundness_file    = "~/.local/state/avola/bar-buttons"   # key=value lines in the user's home
+  roundness_key     = "radius"                             # 0 = square … 100 = round ends
+  roundness_default = 100                                  # when the file or key is missing
+  ```
+  `backend status` reports it as `"look": {"roundness": n}` (re-read every 30 s, so a change in
+  the Avola menu's Roundness slider shows within half a minute). With a look, buttons
+  (`Btn.qml`), drop-downs (`Choice.qml`), tags and cards are drawn like the Avola menu: soft tint
+  of the text colour, the chosen one lit in the accent colour, corners from the roundness.
+  Colours still only from the desktop palette.
+- **Without `[look]`** nothing changes: the desktop style's own buttons and fields (KDE's on
+  Plasma, Fusion elsewhere). The swap is a QML `Binding`, so the style's parts come back as soon
+  as there is no look.
+- Tested offscreen with Fusion (no look, roundness 0, 60, 100; 880 px and 1760 px windows); still
+  to check on Plasma with KDE's style in the VM.

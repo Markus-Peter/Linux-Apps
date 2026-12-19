@@ -24,7 +24,7 @@ CHANNELS = ["dev", "testing", "stable"]
 
 def load_config():
     """Merge the build's config files. Bad or missing values give an empty image list."""
-    cfg = {"registry": "", "base": "", "images": {}, "channels": CHANNELS}
+    cfg = {"registry": "", "base": "", "images": {}, "channels": CHANNELS, "look": {}}
     for f in CONFIG_FILES:
         try:
             with open(f, "rb") as fh:
@@ -36,11 +36,37 @@ def load_config():
                 cfg[k] = data[k]
         if isinstance(data.get("images"), dict):
             cfg["images"] = dict(data["images"])
+        if isinstance(data.get("look"), dict):
+            cfg["look"] = dict(data["look"])
     reg = str(cfg["registry"]).strip().lower().rstrip("/")
     cfg["registry"] = reg if REGISTRY_RE.match(reg) else ""
     cfg["images"] = {k: str(v) for k, v in cfg["images"].items() if NAME_RE.match(str(k))}
     cfg["channels"] = [c for c in cfg["channels"] if isinstance(c, str) and TAG_RE.match(c)]
     return cfg
+
+
+def read_look(cfg):
+    """The desktop's look the build points to ([look] in the config), or None: then the window
+    keeps the desktop style's own buttons. Today one value: roundness 0–100 (0 = square,
+    100 = round ends), read from a `key=value` file in the user's home, e.g. Avola's
+    ~/.local/state/avola/bar-buttons (radius=…), which its menu's Roundness slider writes."""
+    lk = cfg.get("look") or {}
+    f = str(lk.get("roundness_file", "")).strip()
+    if not f:
+        return None
+    key = str(lk.get("roundness_key", "radius"))
+    try:
+        val = int(lk.get("roundness_default", 100))
+    except (TypeError, ValueError):
+        val = 100
+    try:
+        for line in Path(os.path.expanduser(f)).read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() == key and v.strip().lstrip("-").isdigit():
+                val = int(v.strip())              # the last line wins, as in avola-dock
+    except OSError:
+        pass
+    return {"roundness": max(0, min(100, val))}
 
 
 def load_state():

@@ -11,21 +11,28 @@ Frame {
     signal act(string what, var args)
 
     SystemPalette { id: sp }
+    // sizes from the window (Main.qml: s, iconPx); the font itself comes down from the window
+    readonly property real s: ApplicationWindow.window ? ApplicationWindow.window.s : 1
+    readonly property int iconPx: Math.round(16 * s)
+    padding: Math.round(12 * s)
     readonly property bool kept: d.keepUntil > 0
     readonly property string keptText: kept
         ? qsTr("Kept until %1.").arg(new Date(d.keepUntil * 1000).toLocaleDateString(Qt.locale(), Locale.ShortFormat))
         : ""
 
+    readonly property var look: ApplicationWindow.window ? ApplicationWindow.window.look : null
     background: Rectangle {
-        radius: 10
-        color: sp.base
+        radius: ApplicationWindow.window ? ApplicationWindow.window.cardRadius : 8
+        // with the desktop's look: the Avola menu's soft tiles; else the style's base colour
+        color: card.look ? Qt.rgba(sp.text.r, sp.text.g, sp.text.b, 0.06) : sp.base
         border.width: card.d.booted ? 2 : 1
-        border.color: card.d.booted ? sp.highlight : sp.mid
+        border.color: card.d.booted ? sp.highlight
+                    : card.look ? Qt.rgba(sp.text.r, sp.text.g, sp.text.b, 0.10) : sp.mid
     }
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: 6
+        spacing: Math.round(8 * card.s)
 
         RowLayout {
             Layout.fillWidth: true
@@ -34,7 +41,7 @@ Frame {
                 Layout.fillWidth: true
                 Label {
                     text: card.d.version || card.d.checksum.slice(0, 12)
-                    font.pixelSize: Qt.application.font.pixelSize * 1.2
+                    font.pixelSize: card.font.pixelSize * 1.3
                     font.weight: Font.DemiBold
                 }
                 Label {
@@ -50,7 +57,7 @@ Frame {
                 }
             }
             Flow {
-                spacing: 4
+                spacing: Math.round(6 * card.s)
                 Layout.alignment: Qt.AlignTop
                 Tag { visible: card.d.booted; strong: true; text: qsTr("Running") }
                 Tag { visible: card.d.staged; strong: true; text: qsTr("Next start") }
@@ -75,9 +82,9 @@ Frame {
 
         Flow {
             Layout.fillWidth: true
-            spacing: 6
+            spacing: Math.round(8 * card.s)
             // running
-            Button {
+            Btn {
                 visible: card.d.booted && card.pinning
                 enabled: !card.busy
                 text: card.d.locked ? qsTr("Unlock") : qsTr("Lock")
@@ -86,14 +93,14 @@ Frame {
                                          : card.act(qsTr("Lock"), ["lock", card.d.checksum])
             }
             // fallback / backup
-            Button {
+            Btn {
                 visible: !card.d.booted && !card.d.staged && card.d.index !== 0
                 enabled: !card.busy
                 text: qsTr("Boot next")
                 icon.name: "system-reboot"
                 onClicked: card.act(qsTr("Boot next"), ["default", card.d.checksum])
             }
-            Button {
+            Btn {
                 visible: card.pinning && !card.d.staged && !card.d.locked
                 enabled: !card.busy
                 text: card.kept || card.d.pinned ? qsTr("Stop keeping") : qsTr("Keep 1 week")
@@ -102,7 +109,7 @@ Frame {
                     ? card.act(qsTr("Stop keeping"), ["unpin", card.d.checksum])
                     : card.act(qsTr("Keep 1 week"), ["keep", card.d.checksum])
             }
-            Button {
+            Btn {
                 visible: !card.d.booted && !card.d.locked
                 enabled: !card.busy
                 text: card.d.staged ? qsTr("Don't install") : qsTr("Remove")
@@ -117,10 +124,11 @@ Frame {
         parent: Overlay.overlay
         anchors.centerIn: parent
         modal: true
+        width: Math.round(380 * card.s)          // fixed: a growing font made its own width loop
         title: qsTr("Remove %1?").arg(card.d.version)
         standardButtons: Dialog.Cancel | Dialog.Ok
         Label {
-            width: 300
+            width: parent.width
             wrapMode: Text.Wrap
             text: qsTr("The image is deleted from this machine. You can't start it afterwards.")
         }
