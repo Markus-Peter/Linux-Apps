@@ -144,3 +144,12 @@ with a polkit agent, rpm-ostree/ostree or bootc. To build: CMake, a C++17 compil
 
 The design sketch is on Markus's design canvas "Gladsheim KDE desktop – first throw"
 (boards "Bootc Image Switcher … opened by the boot table" and "Bottom-panel version").
+
+## Update check (2026-12-19)
+The window checks the registry by itself when it opens (a result up to 5 minutes old is reused)
+and every 30 minutes while it is open, without a message. A newer image shows in the banner with its
+version ("45.20261219.5 is ready to download" – read from the image's
+`org.opencontainers.image.version` label; without it, just "A newer image is ready"). "Check for
+updates" still checks at once. Before, the window only showed the last cached check, which could be
+hours old.
+

@@ -74,10 +74,20 @@ ApplicationWindow {
             busy = ""
             const r = parse(text)
             msg = r.error ? qsTr("Check failed: ") + r.error
-                : r.ready ? qsTr("A newer image is available.") : qsTr("You are up to date.")
+                : r.ready ? (r.remoteVersion ? qsTr("%1 is available.").arg(r.remoteVersion)
+                                             : qsTr("A newer image is available."))
+                : qsTr("You are up to date.")
             refresh()
         })
     }
+    // Look by itself when the window opens and every 30 minutes while it is open (Markus
+    // 2026-12-19: a finished build didn't show up – the last check was hours old). Quiet: the
+    // banner shows a newer image; nothing is said when there is none.
+    function quietCheck(maxAge) {
+        if (busy) return
+        call([runner.libexec + "/backend", "check", String(maxAge)], function (code, text) { refresh() })
+    }
+    Timer { interval: 30 * 60 * 1000; running: true; repeat: true; onTriggered: win.quietCheck(0) }
     // A change: shows the exact command, asks for the password (pkexec), shows the output.
     function change(what, args, after) {
         if (busy) return
@@ -98,7 +108,7 @@ ApplicationWindow {
     }
     property bool showLog: false
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: { refresh(); quietCheck(300) }
     Timer { interval: 30000; running: true; repeat: true; onTriggered: if (!win.busy) win.refresh() }
 
     // --- view ---------------------------------------------------------------------------
@@ -156,7 +166,8 @@ ApplicationWindow {
                         text: win.next ? qsTr("%1 is installed and starts next time.").arg(win.next.version)
                             : win.running && win.running.locked
                               ? qsTr("A newer image is ready. This one is locked – unlock and try the new one?")
-                              : qsTr("A newer image is ready.")
+                              : (win.upd && win.upd.remoteVersion ? qsTr("%1 is ready to download.").arg(win.upd.remoteVersion)
+                                 : qsTr("A newer image is ready."))
                     }
                     RowLayout {
                         Button {

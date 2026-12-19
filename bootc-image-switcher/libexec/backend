@@ -74,6 +74,24 @@ class Registry:
         with self._open("GET", f"https://{self.host}/v2/{repo}/manifests/{ref}", repo, ACCEPT) as r:
             return r.headers.get("Docker-Content-Digest", ""), json.load(r)
 
+    def blob(self, repo, digest):
+        with self._open("GET", f"https://{self.host}/v2/{repo}/blobs/{digest}", repo) as r:
+            return json.load(r)
+
+    def version(self, repo, body):
+        """The image's version label (org.opencontainers.image.version) – best effort."""
+        try:
+            if body.get("manifests"):                          # an index: take linux/amd64
+                m = next((m for m in body["manifests"]
+                          if (m.get("platform") or {}).get("architecture") in ("amd64", None)),
+                         body["manifests"][0])
+                _, body = self.manifest(repo, m["digest"])
+            cfg = self.blob(repo, body["config"]["digest"])
+            labels = (cfg.get("config") or {}).get("Labels") or {}
+            return labels.get("org.opencontainers.image.version", "")
+        except Exception:
+            return ""
+
 
 def registry_parts(cfg, image):
     host, _, path = cfg["registry"].partition("/")
@@ -182,6 +200,8 @@ def cmd_check(max_age):
             res["remoteDigest"] = digest
             res["ready"] = bool(booted["digest"]) and booted["digest"] not in same \
                 and not any(d["staged"] and d["digest"] in same for d in deps)
+            if res["ready"]:
+                res["remoteVersion"] = reg.version(repo, body)
     except Exception as e:                                     # report, never crash the UI
         res["error"] = str(e)[:300]
     CACHE.mkdir(parents=True, exist_ok=True)
