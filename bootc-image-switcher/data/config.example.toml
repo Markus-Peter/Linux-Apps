@@ -7,5 +7,5 @@ base     = "fedora"          # this build's base; list only images with the same
 channels = ["dev", "testing", "stable"]
 
 [images]
-"gladsheim-tuxedo-dx"   = "Gladsheim · TUXEDO DX (KDE)"
-"gladsheim-tuxedo-mini" = "Gladsheim · TUXEDO Mini (KDE)"
+"avola-os-kde-tuxedo-dx"   = "Avola OS KDE · TUXEDO DX"
+"avola-os-kde-tuxedo-mini" = "Avola OS KDE · TUXEDO Mini"

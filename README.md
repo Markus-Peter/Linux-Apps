@@ -1,7 +1,7 @@
 # Linux-Apps
 
 Small Linux apps by Markus Peter, each in its own folder, each usable in any of the image
-builds (Gladsheim, Atomic Hyprland, Starhaven …) – nothing in here depends on one build.
+builds (Avola OS KDE, Atomic Hyprland, Starhaven …) – nothing in here depends on one build.
 
 | App | Folder | What it does | Status |
 |---|---|---|---|

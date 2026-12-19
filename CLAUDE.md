@@ -1,7 +1,7 @@
 # Linux-Apps – notes for Claude
 
 Markus's own Linux apps, one folder per app (created 2026-12-14). Apps here are used by several
-image builds (Gladsheim = Fedora Atomic KDE, Atomic Hyprland, Starhaven = Arch), so:
+image builds (Avola OS KDE, formerly Gladsheim = Fedora Atomic KDE, Atomic Hyprland, Starhaven = Arch), so:
 
 - **No build-specific values in the code.** Registry, image names and similar values
   come from a config file the build ships (see each app's README).

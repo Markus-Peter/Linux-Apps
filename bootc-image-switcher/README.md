@@ -11,9 +11,9 @@ for the admin password in the desktop's own password dialog.
 
 ## Where it is used
 
-- **Gladsheim (KDE):** the **boot table** button in the bottom-left corner opens the app on the left
+- **Avola OS KDE (formerly Gladsheim):** the image-switcher button of the Avola menu opens the app on the left
   half of the screen, rising above the button (placed by a KWin window rule – a KDE setting). Also
-  started by "System images" in Gladsheim Settings and from the start menu.
+  started by "System images" in Avola settings and from the start menu.
 - **Other builds:** a normal app window from the start menu / launcher. It runs on any desktop
   that has a polkit agent.
 
@@ -58,7 +58,7 @@ without them (e.g. an Arch-based bootc image) needs the matching `bootc` command
   Fedora, no other publishers. Anyone who wants another image switches in a terminal
   (`sudo bootc switch <image>`); the app is meant for staying within the family.
 - Only images with the **same base** as the running one (Fedora ↔ Fedora, Arch ↔ Arch). A label on
-  every image says its base (e.g. `org.gladsheim.base=fedora`; final name to settle).
+  every image says its base (e.g. `org.avola.base=fedora`; final name to settle).
 - **No separate catalogue file.** The image names come from the config file shipped in the image
   (ghcr.io can't list a whole account without a login); the **versions and channels are read live**
   from the registry (tag list) when the app opens and once a day. A new image name appears with
@@ -70,7 +70,7 @@ without them (e.g. an Arch-based bootc image) needs the matching `bootc` command
 # /usr/share/bootc-image-switcher/config.toml  (a build may override in /etc)
 registry  = "ghcr.io/markus-peter"
 base      = "fedora"                     # this build's base; only same-base images are listed
-images    = { "gladsheim-tuxedo-dx" = "Gladsheim · TUXEDO DX (KDE)", "gladsheim-tuxedo-mini" = "Gladsheim · TUXEDO Mini (KDE)" }
+images    = { "avola-os-kde-tuxedo-dx" = "Avola OS KDE · TUXEDO DX", "avola-os-kde-tuxedo-mini" = "Avola OS KDE · TUXEDO Mini" }
 ```
 
 ## Security
@@ -112,12 +112,12 @@ Helper verbs → commands (Fedora Atomic; on bootc-only systems the bootc equiva
 only the `docker://` form was understood.)
 
 **Signature:** the card says "Signed" when `/etc/containers/policy.json` demands a signature for
-the running image (on Gladsheim: a `sigstoreSigned` rule per spin, our cosign key). That is what
+the running image (on Avola OS KDE: a `sigstoreSigned` rule per spin, our cosign key). That is what
 decides on every download – also for an `unverified` notation, which only means bootc didn't insist
 on a strict policy *default*; it still checks the image's own rule (bootc source, ostree-ext:
 `ContainerPolicyAllowInsecure` defers to policy.json). `--enforce-container-sigpolicy` (used by
 "Switch at next start") additionally needs a policy whose overall default is not
-`insecureAcceptAnything` – Gladsheim has that from image 45.20261216.3 on (default `reject`, explicit
+`insecureAcceptAnything` – Avola OS KDE has that from image 45.20261216.3 on (default `reject`, explicit
 "accept" per transport for podman/distrobox); on older images the switch is refused with
 "containers-policy.json specifies a default of `insecureAcceptAnything`".
 
