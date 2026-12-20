@@ -48,8 +48,10 @@ def run(argv, check=True):
 def bootc_has_progress():
     """bootc can report progress as JSON lines on a file descriptor (--progress-fd)."""
     # The option may be hidden from --help (experimental), so ask clap directly: a known option
-    # followed by --help prints the help (exit 0), an unknown one is an error.
-    r = subprocess.run(["bootc", "upgrade", "--progress-fd", "1", "--help"], capture_output=True)
+    # followed by --help prints the help (exit 0), an unknown one is an error. The value must be a
+    # real-looking fd above 2: bootc refuses 0, 1 and 2 ("Cannot use fd 1 for progress JSON"),
+    # which made this check answer "no" on every bootc (seen with 1.17.1, Avola build 20 Dec).
+    r = subprocess.run(["bootc", "upgrade", "--progress-fd", "3", "--help"], capture_output=True)
     return r.returncode == 0
 
 
