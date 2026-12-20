@@ -1,1 +1,200 @@
-{}
+{
+ "anicraft": {
+  "name": "AniCraft",
+  "icon": "anicraft.png",
+  "repo": "storytold/anicraft",
+  "release": "v0.3.0",
+  "file": "anicraft-0.3.0-linux-x86_64.AppImage",
+  "sha256": "2f6ed01e0e4ffa17c5d771227836113e0323a806ee0a7d8be3530a000322c911",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/anicraft",
+  "fetched": "2026-12-20"
+ },
+ "artcraft-launcher": {
+  "name": "ArtCraft Launcher",
+  "icon": "artcraft-launcher.png",
+  "repo": "storytold/craft-launcher",
+  "release": "v0.21.0",
+  "file": "artcraft-launcher-0.21.0-linux-x86_64.AppImage",
+  "sha256": "b85d4f58ecfb7c9d9315e474951d47373c4d53f580bd5495d52f9a95c164c0ee",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/craft-launcher",
+  "fetched": "2026-12-20"
+ },
+ "cadcraft": {
+  "name": "CADCraft",
+  "icon": "cadcraft.png",
+  "repo": "storytold/cadcraft",
+  "release": "v0.22.1",
+  "file": "cadcraft-0.22.1-linux-x86_64.AppImage",
+  "sha256": "29bb67253e8ca5e07b608455a26ea62a92d6a3ef1dfa00711d3669ee6b4ac8fb",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/cadcraft",
+  "fetched": "2026-12-20"
+ },
+ "deckcraft": {
+  "name": "DeckCraft",
+  "icon": "deckcraft.png",
+  "repo": "storytold/deckcraft",
+  "release": "v0.20.0",
+  "file": "deckcraft-0.20.0-linux-x86_64.AppImage",
+  "sha256": "55343fb3b2dcb1ffca35623b0f8321cdee59639edfad2c66a30bfba960058ed0",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/deckcraft",
+  "fetched": "2026-12-20"
+ },
+ "designcraft": {
+  "name": "DesignCraft",
+  "icon": "designcraft.png",
+  "repo": "storytold/designcraft",
+  "release": "v0.23.0",
+  "file": "designcraft-0.23.0-linux-x86_64.AppImage",
+  "sha256": "b654d12d032decf5a33d5ed9a06dd8843bf966318c1c712d74fc5b55cbd80d26",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/designcraft",
+  "fetched": "2026-12-20"
+ },
+ "effectcraft": {
+  "name": "EffectCraft",
+  "icon": "effectcraft.png",
+  "repo": "storytold/effectcraft",
+  "release": "v0.27.0",
+  "file": "effectcraft-0.27.0-linux-x86_64.AppImage",
+  "sha256": "6a33f392fc74c7f7fe9c6c9436f6773c602bfcfd1f9d97411da2a594a61eb017",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/effectcraft",
+  "fetched": "2026-12-20"
+ },
+ "figcraft": {
+  "name": "FigCraft",
+  "icon": "figcraft.png",
+  "repo": "storytold/figcraft",
+  "release": "v0.21.0",
+  "file": "figcraft-0.21.0-linux-x86_64.AppImage",
+  "sha256": "cbba42e6f9173c68e76dbbfbc1ea08e0be9736191b876353ae39e96e0e441e27",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/figcraft",
+  "fetched": "2026-12-20"
+ },
+ "filmcraft": {
+  "name": "FilmCraft",
+  "icon": "filmcraft.png",
+  "repo": "storytold/filmcraft",
+  "release": "v0.21.1",
+  "file": "filmcraft-0.21.1-linux-x86_64.AppImage",
+  "sha256": "02e4ac0b63d67caaa941bdebac69408639dcd248995f1a19d525b6bbc90c91c8",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/filmcraft",
+  "fetched": "2026-12-20"
+ },
+ "gridcraft": {
+  "name": "GridCraft",
+  "icon": "gridcraft.png",
+  "repo": "storytold/gridcraft",
+  "release": "v0.20.0",
+  "file": "gridcraft-0.20.0-linux-x86_64.AppImage",
+  "sha256": "1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/gridcraft",
+  "fetched": "2026-12-20"
+ },
+ "lightcraft": {
+  "name": "LightCraft",
+  "icon": "lightcraft.png",
+  "repo": "storytold/lightcraft",
+  "release": "v0.23.0",
+  "file": "lightcraft-0.23.0-linux-x86_64.AppImage",
+  "sha256": "3ff667803365f92868a20ca3ae9f71fbb3de51c36f677cf62eea96bfde123606",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/lightcraft",
+  "fetched": "2026-12-20"
+ },
+ "materialcraft": {
+  "name": "MaterialCraft",
+  "icon": "materialcraft.png",
+  "repo": "storytold/materialcraft",
+  "release": "v0.5.0",
+  "file": "materialcraft-0.5.0-linux-x86_64.AppImage",
+  "sha256": "1cc3939966d9bcbd780838d539ceaca740cc74a67fa2b465869cb50f89a4d1c0",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/materialcraft",
+  "fetched": "2026-12-20"
+ },
+ "pdfcraft": {
+  "name": "PdfCraft",
+  "icon": "pdfcraft.png",
+  "repo": "storytold/pdfcraft",
+  "release": "v0.23.2",
+  "file": "pdfcraft-0.23.2-linux-x86_64.AppImage",
+  "sha256": "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/pdfcraft",
+  "fetched": "2026-12-20"
+ },
+ "photocraft": {
+  "name": "PhotoCraft",
+  "icon": "photocraft.png",
+  "repo": "storytold/photocraft",
+  "release": "v0.24.6",
+  "file": "photocraft-0.24.6-linux-x86_64.AppImage",
+  "sha256": "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/photocraft",
+  "fetched": "2026-12-20"
+ },
+ "solidcraft": {
+  "name": "SolidCraft",
+  "icon": "solidcraft.png",
+  "repo": "tangency-labs/solidcraft",
+  "release": "v0.68.0",
+  "file": "solidcraft-linux-x86_64.AppImage",
+  "sha256": "3e7f92982ee91febe215a12313362f5d113a2601ed0f09aa13f6c016ad5039e3",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/tangency-labs/solidcraft",
+  "fetched": "2026-12-20"
+ },
+ "texturecraft": {
+  "name": "TextureCraft",
+  "icon": "texturecraft.png",
+  "repo": "storytold/texturecraft",
+  "release": "v0.7.4",
+  "file": "texturecraft-0.7.4-linux-x86_64.AppImage",
+  "sha256": "260330595dbf3204d17035d1efd7781b2bd4e6eb23ab5e2383205cc974fdf128",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/texturecraft",
+  "fetched": "2026-12-20"
+ },
+ "vectorcraft": {
+  "name": "VectorCraft",
+  "icon": "vectorcraft.png",
+  "repo": "storytold/vectorcraft",
+  "release": "v0.26.0",
+  "file": "vectorcraft-0.26.0-linux-x86_64.AppImage",
+  "sha256": "91aafaa78d57a5bf69d249981e6bb2ab3c0e4796fe278945694ab2cdf649c558",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/vectorcraft",
+  "fetched": "2026-12-20"
+ },
+ "winpodx": {
+  "name": "WinPodX",
+  "icon": "winpodx.png",
+  "repo": "kernalix7/winpodx",
+  "release": "v0.13.0",
+  "file": "winpodx-x86_64.AppImage",
+  "sha256": "af10d8578caf03f665332ddf5bbe6d2afdb8e853fa3fac34bc3ad287d793f7f5",
+  "licence": "MIT",
+  "licence_url": "https://github.com/kernalix7/winpodx",
+  "fetched": "2026-12-20"
+ },
+ "wordcraft": {
+  "name": "WordCraft",
+  "icon": "wordcraft.png",
+  "repo": "storytold/wordcraft",
+  "release": "v0.21.0",
+  "file": "wordcraft-0.21.0-linux-x86_64.AppImage",
+  "sha256": "caeeab2eb38eb289b556670c565f792bad98ffe587dba045f7a7c281e107f863",
+  "licence": "Apache-2.0",
+  "licence_url": "https://github.com/storytold/wordcraft",
+  "fetched": "2026-12-20"
+ }
+}
