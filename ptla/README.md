@@ -1,0 +1,71 @@
+# PTLA – Portal to Lovely Apps
+
+Avola's app home: pick apps from a hand-picked list, see everything installed on the computer
+(however it got there), remove or switch apps, give app icons the theme's colours, and search all
+of Flathub. "Portal is Avola's home for apps." The name pairs with AVOLA (A Vault Of Lovely Apps).
+
+**Status (2026-12-20): design finished and chosen by Markus – not built yet.**
+Design (all pages, three themes): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
+Decisions and build notes: project doc `claude/welcome-helper-windows-apps-handover.md`.
+
+## What is in this folder now
+
+| Path | What |
+|---|---|
+| `catalogue/pages.json` | Draft catalogue: 16 pages, 129 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
+| `data/logo/ptla-logo-template.svg` | The logo (B2): Avola's two arches, light from the door, a soft light carpet with a round end, app tiles and our own fox, lion and bird coming out. Colour placeholders `{ACCENT}`, `{OUTER}`, `{TINT..}`. |
+| `data/logo/ptla-logo-*.svg` | Ready versions: Avola dark, Avola light, Supernova neon magenta. |
+| `tools/ptla-logo.py` | Fills the template with a theme's accent (halo, carpet, inner arch) and text colour (outer arch). |
+| `tools/icon-tint.py` | Prototype of the App icons step: one icon in theme colours, six versions (Shaded default, Flat, Inverted, Two accents, Hue shift, Soft mono). |
+
+All drawings are our own. No brand logo is copied or changed in anything we ship (fox, lion and
+bird are not Firefox, Thunderbird or Brave).
+
+## How it works (as designed)
+
+- **Welcome:** first start – big logo left, PTLA + "Portal to Lovely Apps", short introduction,
+  the four parts in a small list. From the second start on the page menu is always on the left.
+  Opens by itself only at the first login ("Open again at next login" is off); always in the app
+  menu as PTLA.
+- **Add apps:** 14 groups (Browsers, Security & passwords, Proton, Backup & sync, Communication,
+  Office, Artwork & photo, ArtCraft, CAD, 3D printing, Music & video, System tools, Windows apps,
+  Software development), then App icons, More apps, Review & install. Nothing is ticked by
+  default; "★ Recommended" is only a badge. Every app has a hover card.
+- **Install methods:** Flatpak from Flathub; Proton apps straight from Proton (VPN from Proton's
+  signed repo, Pass/Mail/Authenticator rpm checked against Proton's SHA-512, into the home
+  folder); AppImages (ArtCraft, new CAD apps, WinBoat, WinPodX) from the project's GitHub release,
+  checked against the release checksum, managed by Gear Lever; home installs via the build's
+  `avola-app`. Proton note: no ties to Proton, no kickbacks; chosen for open code, a full suite
+  and Swiss privacy law.
+- **Each entry lists what it needs** (edition, commands). Entries whose needs are missing are
+  hidden – e.g. WinBoat/WinPodX only on dx (FreeRDP 3, Podman, podman-compose, KVM in the image).
+- **Your apps:** every installed app once, with how it is installed: image, Flatpak (also those
+  from Discover – same Flatpak database), home install, AppImage, Distrobox export, Homebrew.
+  Remove the way it came in ("Also delete settings and data" off by default); "Installed twice"
+  → keep one; "Switch to …" installs the new way, copies settings, removes the old. Image apps:
+  no remove, KDE's "Hide from menu". "Open in Discover" per app (KDE first – Discover stays the
+  store for browsing and system updates).
+- **Watcher:** a user path unit sees new Flatpak exports / menu entries: tints new icons if "All
+  apps" is on, and notifies "… is installed twice – keep one?".
+- **After a mini ↔ dx switch:** opens once on Your apps if there are duplicates or missing needs.
+- **App icons:** Original | Theme colours, All apps | Choose… (image apps included). Each icon
+  starts Shaded, a drop-down per icon picks another version; stored per app in
+  `~/.local/state/avola/icons.json`, kept across theme changes. Writes a small icon theme in the
+  home folder (`Inherits=` the current one) and switches KDE's icon theme setting to it; apps that
+  name their icon by path get a user copy of their menu entry. Undo = KDE's icon setting.
+- **More apps:** search of the same AppStream catalogue Discover uses (local, updated with the
+  system); ticked apps go to Review. RPM-only programs: on dx, into a Distrobox + menu export.
+- **Security:** system-wide changes only through polkit with the admin password every time
+  (system Flatpaks use Flatpak's own prompt, as in Discover). No "allow without asking".
+
+## Catalogue format (to finish when building)
+
+Each app in `pages.json` gets: `id` (one per app, used for the duplicate check), `ways` (all
+known install ways with how to detect each: `rpm`, `flatpak:<id>`, `home:<avola-app id>`,
+`appimage:<repo>`, `distrobox:<exported name>`, `brew:<formula>`), `install` (the way PTLA uses),
+`needs` (`edition: dx`, commands), optional `prefer` per edition.
+
+## Install (later)
+
+The build pins a commit of this repo and installs `ptla/` (app, catalogue, logo). Config the
+build ships: edition (mini/dx), theme colours come from KDE's colour scheme.

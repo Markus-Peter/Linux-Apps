@@ -1,0 +1,1845 @@
+{
+ "format": 1,
+ "note": "Draft catalogue from the PTLA design (2026-12-20). Ids, edition needs and install methods per app still to be added – see README.",
+ "pages": [
+  {
+   "title": "Browsers",
+   "kind": "apps",
+   "intro": "Firefox is already installed. Add another browser if you like – most people keep two.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Brave",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Fast Chromium-based browser that blocks ads and trackers",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Chromium-based browser with a built-in blocker for ads and trackers.",
+      "pro": "Fast; blocks ads with no add-on; Chrome extensions work.",
+      "con": "Ships its own crypto wallet and rewards – easy to switch off.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Zen",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Firefox-based browser with vertical tabs and split view",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Firefox-based browser with a calm, modern layout.",
+      "pro": "Vertical tabs, split view and workspaces built in.",
+      "con": "Young project; some Firefox add-ons behave differently.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "LibreWolf",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Privacy-hardened Firefox",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Firefox with telemetry removed and strict privacy settings.",
+      "pro": "Very private out of the box, uBlock Origin included.",
+      "con": "Strict settings can break some sites; no Firefox Sync by default.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Ungoogled Chromium",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chromium without Google services",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Chromium with every Google service removed.",
+      "pro": "Chrome compatibility without Google tracking.",
+      "con": "No Google sync; extensions need a manual setup.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Google Chrome",
+     "recommended": false,
+     "badge": "",
+     "summary": "Google's browser",
+     "source": "Flathub",
+     "hover": {
+      "what": "Google's own browser.",
+      "pro": "Best compatibility; Google account sync.",
+      "con": "Closed source; sends data to Google.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Chromium",
+     "recommended": false,
+     "badge": "",
+     "summary": "Open-source base of Google Chrome",
+     "source": "Flathub",
+     "hover": {
+      "what": "The open-source base of Google Chrome.",
+      "pro": "Open source, Chrome-compatible.",
+      "con": "Fewer privacy settings than Brave or Ungoogled Chromium.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Vivaldi",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chromium browser with many built-in tools",
+     "source": "Flathub",
+     "hover": {
+      "what": "Feature-rich Chromium browser for power users.",
+      "pro": "Tab stacks, mail, calendar and notes built in.",
+      "con": "Interface is closed source; many options to learn.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Microsoft Edge",
+     "recommended": false,
+     "badge": "",
+     "summary": "Microsoft's browser",
+     "source": "Flathub",
+     "hover": {
+      "what": "Microsoft's Chromium browser.",
+      "pro": "Works best with Microsoft 365 and Teams.",
+      "con": "Closed source; tied to Microsoft services.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Mullvad Browser",
+     "recommended": false,
+     "badge": "",
+     "summary": "Private browser from Mullvad and Tor",
+     "source": "Flathub",
+     "hover": {
+      "what": "Tor Browser's privacy without the Tor network.",
+      "pro": "Strong protection against fingerprinting.",
+      "con": "Deletes everything when closed – no saved logins.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Tor Browser",
+     "recommended": false,
+     "badge": "",
+     "summary": "Downloads and starts the Tor Browser",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Browses through the Tor network.",
+      "pro": "Hides who you are and where you are.",
+      "con": "Slow; many sites block Tor.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Floorp",
+     "recommended": false,
+     "badge": "",
+     "summary": "Customisable Firefox-based browser",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Firefox-based browser with a highly customisable layout.",
+      "pro": "Sidebar, workspaces, many layout options.",
+      "con": "Smaller team than Firefox.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Security & passwords",
+   "kind": "apps",
+   "intro": "Password managers and safety tools.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "KeePassXC",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Offline password manager",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Offline password manager; your vault is one encrypted file.",
+      "pro": "No cloud, no account; also makes 2FA codes.",
+      "con": "Syncing between devices is up to you.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Bitwarden",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Password manager, synced across devices",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Open-source password manager with cloud sync.",
+      "pro": "Free plan, all devices, audited.",
+      "con": "Needs an account and a cloud.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Authenticator",
+     "recommended": false,
+     "badge": "",
+     "summary": "Two-factor login codes",
+     "source": "Flathub",
+     "hover": {
+      "what": "Small app for two-factor login codes.",
+      "pro": "Simple, works offline.",
+      "con": "No sync between devices.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "ClamUI",
+     "recommended": false,
+     "badge": "",
+     "summary": "Virus scanner (ClamAV) with a window",
+     "source": "Flathub",
+     "hover": {
+      "what": "Window for the ClamAV virus scanner.",
+      "pro": "Checks files before you pass them on.",
+      "con": "Linux rarely needs it; scans are slow.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Cryptomator",
+     "recommended": false,
+     "badge": "",
+     "summary": "Encrypts files before they go to any cloud.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Encrypts files before they reach Dropbox, Google Drive, OneDrive or Nextcloud.",
+      "pro": "Works with every cloud that syncs a folder; open source and audited.",
+      "con": "Vaults appear as an extra drive – one more step when opening files.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Ente Auth",
+     "recommended": false,
+     "badge": "",
+     "summary": "2FA codes with encrypted sync.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Two-factor login codes with end-to-end encrypted backup and sync.",
+      "pro": "Open source, audited, syncs phone and PC.",
+      "con": "Sync needs a free Ente account.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Proton",
+   "kind": "apps",
+   "intro": "",
+   "banner": {
+    "h": "Why Proton – and how it is installed",
+    "x": "Avola has no ties to Proton and gets nothing for listing it here. We suggest Proton because its apps are open source, so anyone can check the code; because it is a complete suite – VPN, passwords, mail and two-factor codes – from one provider; and because it is based in Switzerland, under strong Swiss privacy law. Every Proton app is downloaded straight from Proton and checked against the signature or checksum Proton publishes. If anything does not match, nothing is installed – and every update is checked the same way. The Proton apps on Flathub are built by volunteers and not checked by Proton, so Avola does not use them.",
+    "tone": "green"
+   },
+   "extra": null,
+   "apps": [
+    {
+     "name": "Proton VPN",
+     "recommended": false,
+     "badge": "",
+     "summary": "Hides your internet traffic and location. Kill switch, ad and tracker blocking, free plan.",
+     "source": "From Proton's repository · signature checked",
+     "hover": {
+      "what": "Hides your internet traffic and location.",
+      "pro": "Free plan, kill switch, ad blocking (NetShield).",
+      "con": "Fastest servers need a paid plan.",
+      "how": "Installed from Proton's own repository. Proton's signature and checksums are checked first; updates are checked the same way."
+     }
+    },
+    {
+     "name": "Proton Pass",
+     "recommended": false,
+     "badge": "",
+     "summary": "Passwords, passkeys and 2FA codes, end-to-end encrypted and synced. Hide-my-email aliases.",
+     "source": "From Proton · checksum checked",
+     "hover": {
+      "what": "Password manager from Proton.",
+      "pro": "End-to-end encrypted, passkeys, email aliases.",
+      "con": "Best with a Proton account; some features paid.",
+      "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     }
+    },
+    {
+     "name": "Proton Mail",
+     "recommended": false,
+     "badge": "",
+     "summary": "Encrypted email and calendar in its own window.",
+     "source": "From Proton · checksum checked",
+     "hover": {
+      "what": "Encrypted email and calendar in its own window.",
+      "pro": "Private mail from Switzerland.",
+      "con": "Needs a Proton account; paid plan for the desktop app.",
+      "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     }
+    },
+    {
+     "name": "Proton Authenticator",
+     "recommended": false,
+     "badge": "",
+     "summary": "Two-factor login codes, with encrypted backup and sync. No Proton account needed.",
+     "source": "From Proton · checksum checked",
+     "hover": {
+      "what": "Two-factor login codes from Proton.",
+      "pro": "Encrypted backup and sync; works without an account.",
+      "con": "New app.",
+      "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Backup & sync",
+   "kind": "apps",
+   "intro": "Keep copies of your files and move them between your devices.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "FreeFileSync",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Folder comparison and sync",
+     "source": "Flathub",
+     "hover": {
+      "what": "Compares folders and copies only the differences.",
+      "pro": "Fast, visual, great for USB drives and NAS.",
+      "con": "As Flatpak it cannot run scripts from the host.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Vorta",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Backups with BorgBackup",
+     "source": "Flathub",
+     "hover": {
+      "what": "Scheduled backups with BorgBackup.",
+      "pro": "Encrypted, deduplicated, fits KDE.",
+      "con": "Needs a backup place set up first (disk or server).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "LocalSend",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Share files with nearby devices",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Sends files to nearby devices, like AirDrop.",
+      "pro": "Works with Windows, Mac, Android, iPhone.",
+      "con": "Both devices must be on the same network.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "SyncThingy (Syncthing)",
+     "recommended": false,
+     "badge": "",
+     "summary": "Syncthing with a tray icon",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Keeps folders in sync between your own devices.",
+      "pro": "No cloud; your data stays with you.",
+      "con": "Each device needs Syncthing.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Pika Backup",
+     "recommended": false,
+     "badge": "",
+     "summary": "Simple BorgBackup backups",
+     "source": "Flathub",
+     "hover": {
+      "what": "Simple BorgBackup backups.",
+      "pro": "Very easy to use.",
+      "con": "GNOME look; fewer options than Vorta.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Déjà Dup",
+     "recommended": false,
+     "badge": "",
+     "summary": "Backups of your home folder",
+     "source": "Flathub",
+     "hover": {
+      "what": "The simplest backup of your home folder.",
+      "pro": "Set up in a minute; disk or cloud.",
+      "con": "GNOME look; few options.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Kopia",
+     "recommended": false,
+     "badge": "",
+     "summary": "Encrypted backups to disks or cloud",
+     "source": "Flathub",
+     "hover": {
+      "what": "Encrypted backups to disks or cloud storage.",
+      "pro": "Many clouds, snapshots, fast.",
+      "con": "More settings to understand.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Nextcloud",
+     "recommended": false,
+     "badge": "",
+     "summary": "Syncs files with your Nextcloud",
+     "source": "Flathub",
+     "hover": {
+      "what": "Syncs files with your Nextcloud server.",
+      "pro": "Your own cloud.",
+      "con": "Only useful with a Nextcloud server.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Warp",
+     "recommended": false,
+     "badge": "",
+     "summary": "Sends files to anyone over the internet with a code.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Sends files to another computer over the internet using a short code.",
+      "pro": "End-to-end encrypted, no account, works across networks.",
+      "con": "Both sides need Warp (or a compatible Wormhole app).",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Communication",
+   "kind": "apps",
+   "intro": "Chat, mail and video calls.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Thunderbird",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Email, calendar and contacts",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Mail, calendar and contacts from Mozilla.",
+      "pro": "Handles many accounts, encryption built in.",
+      "con": "Heavy for one webmail account.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Signal",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Private messenger",
+     "source": "Flathub",
+     "hover": {
+      "what": "Private messenger.",
+      "pro": "End-to-end encrypted by default.",
+      "con": "Needs the phone app first.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Discord",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Voice, video and text chat",
+     "source": "Flathub",
+     "hover": {
+      "what": "Voice, video and text chat for communities.",
+      "pro": "Where many gaming and open-source groups meet.",
+      "con": "Closed source; collects usage data.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Telegram",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Messenger",
+     "source": "Flathub",
+     "hover": {
+      "what": "Messenger with groups and channels.",
+      "pro": "Fast, big groups, works on every device.",
+      "con": "Chats are not end-to-end encrypted by default.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "ZapZap (WhatsApp)",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "WhatsApp in its own window",
+     "source": "Flathub",
+     "hover": {
+      "what": "WhatsApp in its own window.",
+      "pro": "Qt app that fits KDE; notifications.",
+      "con": "Not made by WhatsApp; relies on WhatsApp Web.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Element",
+     "recommended": false,
+     "badge": "",
+     "summary": "Encrypted chat on Matrix",
+     "source": "Flathub",
+     "hover": {
+      "what": "Encrypted chat on Matrix.",
+      "pro": "Open network, many communities.",
+      "con": "Heavier than KDE's NeoChat.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Zoom",
+     "recommended": false,
+     "badge": "",
+     "summary": "Video meetings",
+     "source": "Flathub",
+     "hover": {
+      "what": "Video meetings.",
+      "pro": "What many companies use.",
+      "con": "Closed source.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Teams for Linux",
+     "recommended": false,
+     "badge": "",
+     "summary": "Microsoft Teams",
+     "source": "Flathub",
+     "hover": {
+      "what": "Microsoft Teams in a window.",
+      "pro": "Works for most Teams meetings.",
+      "con": "Not made by Microsoft.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Slack",
+     "recommended": false,
+     "badge": "",
+     "summary": "Team chat",
+     "source": "Flathub",
+     "hover": {
+      "what": "Team chat for work.",
+      "pro": "Widely used at work.",
+      "con": "Closed source; heavy.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Jitsi Meet",
+     "recommended": false,
+     "badge": "",
+     "summary": "Video meetings",
+     "source": "Flathub",
+     "hover": {
+      "what": "Free video meetings.",
+      "pro": "No account needed, open source.",
+      "con": "Fewer features than Zoom.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Vesktop",
+     "recommended": false,
+     "badge": "",
+     "summary": "Discord client with extras",
+     "source": "Flathub",
+     "hover": {
+      "what": "Discord with themes and plugins.",
+      "pro": "Screen sharing with sound works better.",
+      "con": "Unofficial client – against Discord's rules in theory.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "NewsFlash",
+     "recommended": false,
+     "badge": "",
+     "summary": "Reads news feeds (RSS).",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Feed reader that syncs with Miniflux, Nextcloud News, FreshRSS and others.",
+      "pro": "Clean, fast, many sync services.",
+      "con": "Only useful if you follow sites by RSS.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Office",
+   "kind": "apps",
+   "intro": "Documents, PDFs, notes and learning. Obsidian is already installed.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "LibreOffice",
+     "recommended": false,
+     "badge": "",
+     "summary": "Writer, Calc, Impress",
+     "source": "Flathub",
+     "hover": {
+      "what": "Full open-source office suite.",
+      "pro": "Writer, Calc, Impress, Draw – free forever.",
+      "con": "Complex Word files may look a bit different.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "ONLYOFFICE",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Office suite",
+     "source": "Flathub",
+     "hover": {
+      "what": "Office suite in the style of Microsoft Office.",
+      "pro": "Very good with Word, Excel and PowerPoint files.",
+      "con": "Fewer extras than LibreOffice.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "PDF Arranger",
+     "recommended": false,
+     "badge": "",
+     "summary": "PDF page tool",
+     "source": "Flathub",
+     "hover": {
+      "what": "Merge, split, rotate and reorder PDF pages.",
+      "pro": "Simple and quick.",
+      "con": "Does not edit the text inside PDFs.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Okular",
+     "recommended": false,
+     "badge": "",
+     "summary": "PDF, e-book, comic viewer",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "KDE's document viewer.",
+      "pro": "PDF, e-books, comics; notes and forms.",
+      "con": "Probably already installed.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "calibre",
+     "recommended": false,
+     "badge": "",
+     "summary": "E-book manager",
+     "source": "Flathub",
+     "hover": {
+      "what": "E-book library and converter.",
+      "pro": "Converts and manages any e-book format.",
+      "con": "Old-fashioned interface.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Xournal++",
+     "recommended": false,
+     "badge": "",
+     "summary": "Handwritten notes",
+     "source": "Flathub",
+     "hover": {
+      "what": "Handwritten notes and notes on PDFs.",
+      "pro": "Great with a pen tablet.",
+      "con": "Little use without a pen.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Minder",
+     "recommended": false,
+     "badge": "",
+     "summary": "Mind maps",
+     "source": "Flathub",
+     "hover": {
+      "what": "Mind maps.",
+      "pro": "Quick to learn, exports many formats.",
+      "con": "GNOME look.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Anki",
+     "recommended": false,
+     "badge": "",
+     "summary": "Flashcards",
+     "source": "Flathub",
+     "hover": {
+      "what": "Flashcards that adapt to what you know.",
+      "pro": "Proven learning method, huge shared decks.",
+      "con": "Takes some setup.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Joplin",
+     "recommended": false,
+     "badge": "",
+     "summary": "Notes and to-dos",
+     "source": "Flathub",
+     "hover": {
+      "what": "Notes and to-dos, synced.",
+      "pro": "Markdown, end-to-end encrypted sync.",
+      "con": "Obsidian is already installed.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Planify",
+     "recommended": false,
+     "badge": "",
+     "summary": "Task planner",
+     "source": "Flathub",
+     "hover": {
+      "what": "To-do lists and planner.",
+      "pro": "Clean, Todoist sync.",
+      "con": "GNOME look.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Zotero",
+     "recommended": false,
+     "badge": "",
+     "summary": "Collects sources and makes citations.",
+     "source": "Flathub",
+     "hover": {
+      "what": "Collects sources and creates citations and bibliographies.",
+      "pro": "The standard for students and researchers; Word and LibreOffice plugins.",
+      "con": "The Flatpak is built by the community, not by Zotero.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Rnote",
+     "recommended": false,
+     "badge": "",
+     "summary": "Handwritten notes and sketches.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Handwritten notes, sketches and PDF annotation with a pen.",
+      "pro": "Smooth pen input, endless canvas.",
+      "con": "Little use without a pen or tablet.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Notesnook",
+     "recommended": false,
+     "badge": "",
+     "summary": "Private notes, encrypted sync.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Notes with end-to-end encrypted sync – a private Evernote.",
+      "pro": "Encrypted sync on every device; free plan.",
+      "con": "Obsidian is already installed; sync needs an account.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "AppFlowy",
+     "recommended": false,
+     "badge": "",
+     "summary": "Notes, tasks and databases, like Notion.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Open-source Notion alternative: pages, tasks and databases.",
+      "pro": "Works offline, your data stays local.",
+      "con": "Younger than Notion; fewer templates.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Actual Budget",
+     "recommended": false,
+     "badge": "",
+     "summary": "Personal budget, envelope style.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Personal budget app that gives every euro a job.",
+      "pro": "Fast, private, optional sync server.",
+      "con": "Bank import needs a sync server or files.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "KMyMoney",
+     "recommended": false,
+     "badge": "",
+     "summary": "KDE's personal finance manager.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "KDE's finance manager for accounts, budgets and reports.",
+      "pro": "Fits KDE, handles many accounts and currencies.",
+      "con": "Takes time to set up.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Artwork & photo",
+   "kind": "apps",
+   "intro": "Photos, painting, vector graphics and 3D.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "GIMP",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Photo editing",
+     "source": "Flathub",
+     "hover": {
+      "what": "The standard open-source photo editor.",
+      "pro": "Powerful, many plugins.",
+      "con": "Different workflow than Photoshop.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Krita",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Digital painting",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "KDE's painting app.",
+      "pro": "Excellent brushes, great with a pen tablet.",
+      "con": "Not meant for photo editing.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Inkscape",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Vector graphics",
+     "source": "Flathub",
+     "hover": {
+      "what": "Vector graphics editor.",
+      "pro": "Logos and illustrations, SVG native.",
+      "con": "Can be slow with very large files.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Blender",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "3D creation suite",
+     "source": "Flathub",
+     "hover": {
+      "what": "3D modelling, animation and rendering.",
+      "pro": "Industry-grade and free.",
+      "con": "Steep learning curve.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "darktable",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "RAW photo editing",
+     "source": "Flathub",
+     "hover": {
+      "what": "RAW photo editing and photo library.",
+      "pro": "Lightroom-like, non-destructive.",
+      "con": "Many modules to learn.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "RawTherapee",
+     "recommended": false,
+     "badge": "",
+     "summary": "RAW photo editing",
+     "source": "Flathub",
+     "hover": {
+      "what": "RAW photo editing.",
+      "pro": "Very good detail and colour tools.",
+      "con": "No photo library.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Pinta",
+     "recommended": false,
+     "badge": "",
+     "summary": "Simple paint",
+     "source": "Flathub",
+     "hover": {
+      "what": "Simple paint program.",
+      "pro": "Quick edits, easy to learn.",
+      "con": "Few advanced tools.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Upscayl",
+     "recommended": false,
+     "badge": "",
+     "summary": "Makes images bigger and sharper",
+     "source": "Flathub",
+     "hover": {
+      "what": "Makes images bigger and sharper with AI.",
+      "pro": "Runs locally, private.",
+      "con": "Needs a GPU with Vulkan.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Material Maker",
+     "recommended": false,
+     "badge": "",
+     "summary": "Procedural materials",
+     "source": "Flathub",
+     "hover": {
+      "what": "Creates textures and materials for 3D.",
+      "pro": "Node-based, exports to game engines.",
+      "con": "Niche tool.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "digiKam",
+     "recommended": false,
+     "badge": "",
+     "summary": "KDE's photo library.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "KDE's photo library: faces, tags, maps, RAW and editing.",
+      "pro": "Handles huge collections, face recognition.",
+      "con": "Big app with many settings.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "ArtCraft",
+   "kind": "apps",
+   "intro": "",
+   "banner": {
+    "h": "New, built with AI, early development",
+    "x": "ArtCraft is a new suite of creative and office apps – photo, vector, video, design, documents and CAD. It was built with heavy help from AI and is in early development: try it out and have fun, but expect missing features and bugs, and keep important work in proven apps for now. All apps are installed and updated through the ArtCraft Launcher.",
+    "tone": "amber"
+   },
+   "extra": null,
+   "apps": [
+    {
+     "name": "ArtCraft Launcher",
+     "recommended": false,
+     "badge": "",
+     "summary": "Installs and updates them all.",
+     "source": "",
+     "hover": {
+      "what": "Installs and updates all ArtCraft apps.",
+      "pro": "One place for the whole suite.",
+      "con": "Early development.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "PhotoCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Photos, like Photoshop.",
+     "source": "",
+     "hover": {
+      "what": "Photo editing in the style of Photoshop.",
+      "pro": "Familiar layout for Photoshop users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "VectorCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Vectors, like Illustrator.",
+     "source": "",
+     "hover": {
+      "what": "Vector illustration in the style of Illustrator.",
+      "pro": "Familiar layout for Illustrator users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "LightCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "RAW photos, like Lightroom.",
+     "source": "",
+     "hover": {
+      "what": "RAW photos and library, like Lightroom.",
+      "pro": "Familiar layout for Lightroom users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "FilmCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Video, like Premiere.",
+     "source": "",
+     "hover": {
+      "what": "Video editing, like Premiere.",
+      "pro": "Familiar layout for Premiere users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "EffectCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Effects, like After Effects.",
+     "source": "",
+     "hover": {
+      "what": "Motion graphics, like After Effects.",
+      "pro": "Familiar layout for After Effects users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "FigCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "UI design, like Figma.",
+     "source": "",
+     "hover": {
+      "what": "Interface design, like Figma.",
+      "pro": "Works offline.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "DesignCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Layout, like InDesign.",
+     "source": "",
+     "hover": {
+      "what": "Page layout, like InDesign.",
+      "pro": "Familiar layout for InDesign users.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "MaterialCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Materials for 3D.",
+     "source": "",
+     "hover": {
+      "what": "Materials for 3D scenes.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "TextureCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Textures for 3D and games.",
+     "source": "",
+     "hover": {
+      "what": "Textures for 3D and games.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "AniCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "2D animation.",
+     "source": "",
+     "hover": {
+      "what": "2D animation.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "WordCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Documents, like Word.",
+     "source": "",
+     "hover": {
+      "what": "Documents, like Word.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "GridCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Spreadsheets, like Excel.",
+     "source": "",
+     "hover": {
+      "what": "Spreadsheets, like Excel.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "DeckCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Slides, like PowerPoint.",
+     "source": "",
+     "hover": {
+      "what": "Slides, like PowerPoint.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "PdfCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "Edit and sign PDFs.",
+     "source": "",
+     "hover": {
+      "what": "Edit and sign PDFs.",
+      "pro": "Part of the ArtCraft suite.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "CADCraft",
+     "recommended": false,
+     "badge": "",
+     "summary": "2D CAD, like AutoCAD.",
+     "source": "",
+     "hover": {
+      "what": "2D CAD, like AutoCAD.",
+      "pro": "DWG-style drafting.",
+      "con": "Early development, built with AI.",
+      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     }
+    }
+   ]
+  },
+  {
+   "title": "CAD",
+   "kind": "apps",
+   "intro": "Technical drawings, real 3D parts and electronics.",
+   "banner": null,
+   "extra": {
+    "title": "New and experimental",
+    "text": "These CAD apps are new. Most of them were written largely with the help of AI, and all of them are in early development – expect missing features and bugs, and keep backups of important drawings."
+   },
+   "apps": [
+    {
+     "name": "FreeCAD",
+     "recommended": false,
+     "badge": "",
+     "summary": "Parametric 3D CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "Parametric 3D CAD for real parts.",
+      "pro": "The most complete open-source CAD.",
+      "con": "Interface takes time to learn.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "KiCad",
+     "recommended": false,
+     "badge": "",
+     "summary": "Electronics design",
+     "source": "Flathub",
+     "hover": {
+      "what": "Electronics design: circuits and PCBs.",
+      "pro": "Professional quality, free.",
+      "con": "Only for electronics.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "LibreCAD",
+     "recommended": false,
+     "badge": "",
+     "summary": "2D CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "2D drawings and plans.",
+      "pro": "Light, DXF native.",
+      "con": "2D only; DWG support limited.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "OpenSCAD",
+     "recommended": false,
+     "badge": "",
+     "summary": "Code-based 3D CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "3D models written as code.",
+      "pro": "Precise, easy to change with numbers.",
+      "con": "You write code instead of drawing.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Sweet Home 3D",
+     "recommended": false,
+     "badge": "",
+     "summary": "Interior design",
+     "source": "Flathub",
+     "hover": {
+      "what": "Plan rooms and furniture in 2D, see them in 3D.",
+      "pro": "Easy, big furniture library.",
+      "con": "Not for technical drawings.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "SolveSpace",
+     "recommended": false,
+     "badge": "",
+     "summary": "Parametric 2D/3D CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "Small parametric 2D/3D CAD.",
+      "pro": "Tiny and fast.",
+      "con": "Limited for big projects.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Dune 3D",
+     "recommended": false,
+     "badge": "",
+     "summary": "Parametric 3D CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "New parametric 3D CAD.",
+      "pro": "Simple and fast.",
+      "con": "Young project.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "LeoCAD",
+     "recommended": false,
+     "badge": "",
+     "summary": "LEGO CAD",
+     "source": "Flathub",
+     "hover": {
+      "what": "Build virtual LEGO models.",
+      "pro": "Huge LEGO parts library.",
+      "con": "LEGO only.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "SolidCraft",
+     "recommended": false,
+     "badge": "New · built with AI",
+     "summary": "Parametric 3D CAD, on the desktop or in the browser.",
+     "source": "GitHub release",
+     "hover": {
+      "what": "New parametric 3D CAD, also in the browser.",
+      "pro": "Modern, AI agents can drive it.",
+      "con": "Early development, built with AI.",
+      "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "Open CAD Studio",
+     "recommended": false,
+     "badge": "New · built with AI",
+     "summary": "2D and 3D CAD that opens and saves DWG and DXF.",
+     "source": "GitHub release",
+     "hover": {
+      "what": "New 2D and 3D CAD with native DWG/DXF.",
+      "pro": "Opens AutoCAD files without converters.",
+      "con": "Early development, built with AI – keep backups.",
+      "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     }
+    },
+    {
+     "name": "MitCad",
+     "recommended": false,
+     "badge": "New",
+     "summary": "Parametric 3D CAD for parts and 3D printing.",
+     "source": "GitHub release",
+     "hover": {
+      "what": "New parametric 3D CAD for parts and 3D printing.",
+      "pro": "Imports STEP, IGES, STL and 3MF.",
+      "con": "Young project.",
+      "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     }
+    }
+   ]
+  },
+  {
+   "title": "3D printing",
+   "kind": "apps",
+   "intro": "Slicers turn a 3D model into a print job for your printer.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "OrcaSlicer",
+     "recommended": false,
+     "badge": "",
+     "summary": "Slicer for many printers",
+     "source": "Flathub",
+     "hover": {
+      "what": "Slicer for many 3D printers.",
+      "pro": "Bambu, Prusa, Creality, QIDI, Voron and more.",
+      "con": "Many settings.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Bambu Studio",
+     "recommended": false,
+     "badge": "",
+     "summary": "Slicer for Bambu Lab",
+     "source": "Flathub",
+     "hover": {
+      "what": "Slicer for Bambu Lab printers.",
+      "pro": "Best for Bambu printers and their cloud.",
+      "con": "Made for Bambu printers.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "PrusaSlicer",
+     "recommended": false,
+     "badge": "",
+     "summary": "Slicer from Prusa",
+     "source": "Flathub",
+     "hover": {
+      "what": "Slicer from Prusa.",
+      "pro": "Excellent profiles for Prusa printers.",
+      "con": "Best with Prusa printers.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "UltiMaker Cura",
+     "recommended": false,
+     "badge": "",
+     "summary": "Slicer",
+     "source": "Flathub",
+     "hover": {
+      "what": "Classic slicer for many printers.",
+      "pro": "Huge plugin library.",
+      "con": "Slower than newer slicers.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Lychee Slicer",
+     "recommended": false,
+     "badge": "",
+     "summary": "Resin slicer",
+     "source": "Flathub",
+     "hover": {
+      "what": "Slicer for resin printers.",
+      "pro": "Very good supports for resin.",
+      "con": "Proprietary; best features paid.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "MeshLab",
+     "recommended": false,
+     "badge": "",
+     "summary": "Mesh tool",
+     "source": "Flathub",
+     "hover": {
+      "what": "Inspect and repair 3D meshes.",
+      "pro": "Fixes broken STL files.",
+      "con": "Technical interface.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Music & video",
+   "kind": "apps",
+   "intro": "Play, cut and make music and video.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Video Trimmer",
+     "recommended": false,
+     "badge": "",
+     "summary": "Cuts the start and end of a video.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Cuts the start and end of a video in seconds.",
+      "pro": "No re-encoding – instant and lossless.",
+      "con": "Only trims; no other editing.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Mixxx",
+     "recommended": false,
+     "badge": "",
+     "summary": "DJ software.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "DJ software that works with most DJ controllers.",
+      "pro": "Professional features, free.",
+      "con": "Some controllers need a mapping.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "MuseScore",
+     "recommended": false,
+     "badge": "",
+     "summary": "Write and play sheet music.",
+     "source": "Flathub",
+     "hover": {
+      "what": "Write, play and print sheet music.",
+      "pro": "The best free notation app; huge score library online.",
+      "con": "The Flatpak is built by the community, not by MuseScore.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Blanket",
+     "recommended": false,
+     "badge": "",
+     "summary": "Background sounds for focus and sleep.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Background sounds like rain, café and waves.",
+      "pro": "Simple and calming; mix your own sounds.",
+      "con": "Just sounds – nothing more.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "System tools",
+   "kind": "apps",
+   "intro": "Small helpers that keep your files in order. Gear Lever is already installed.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "FSearch",
+     "recommended": false,
+     "badge": "",
+     "summary": "Instant file-name search, like Everything.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Finds files by name instantly, like Everything on Windows.",
+      "pro": "Results as you type, wildcards and RegEx.",
+      "con": "Searches names only, not text inside files.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Czkawka",
+     "recommended": false,
+     "badge": "",
+     "summary": "Finds duplicates and junk files.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Finds duplicate files, similar photos, big and empty files.",
+      "pro": "Very fast; frees disk space safely.",
+      "con": "Check before deleting – it shows candidates, you decide.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Frog",
+     "recommended": false,
+     "badge": "",
+     "summary": "Copies text out of pictures.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Copies the text out of any screenshot or picture (OCR).",
+      "pro": "Instant – grab text you cannot select.",
+      "con": "Works best with clear, printed text.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Windows apps",
+   "kind": "apps",
+   "intro": "",
+   "banner": {
+    "tone": "amber",
+    "h": "Run Windows programs on Avola",
+    "x": "Bottles runs many Windows programs without Windows. WinBoat and WinPodX run a real Windows in the background and show its programs as normal windows here – for the ones Bottles can't handle, like Microsoft 365 or Adobe apps. Avola does not include Windows: WinBoat and WinPodX download it from Microsoft during their setup, and you need your own Windows licence. They need virtualisation switched on in the BIOS, about 4 GB of free memory and 32 GB of disk space. Everything else they need is already part of Avola dx."
+   },
+   "extra": null,
+   "apps": [
+    {
+     "name": "Bottles",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Runs many Windows programs without Windows.",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "Runs Windows programs with Wine, each in its own tidy “bottle”.",
+      "pro": "No Windows licence needed; light, fast and sandboxed. Good for small tools and older games.",
+      "con": "Some programs don't run – for example Microsoft 365, Adobe Creative Cloud and games with anti-cheat.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "WinBoat",
+     "recommended": false,
+     "badge": "Beta",
+     "summary": "Real Windows in the background; its programs open as normal windows.",
+     "source": "GitHub release · checksum checked",
+     "hover": {
+      "what": "Runs a real Windows inside a container and shows each Windows program as its own window on your desktop.",
+      "pro": "Almost every Windows program works; friendly setup window; your home folder is shared with Windows.",
+      "con": "Needs a Windows licence, 32 GB of disk and 4 GB of memory. No graphics acceleration. Still in beta.",
+      "how": "AppImage from WinBoat's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Podman, KVM and FreeRDP, which are already in Avola dx."
+     }
+    },
+    {
+     "name": "WinPodX",
+     "recommended": false,
+     "badge": "Early development",
+     "summary": "Real Windows, deeply blended into the desktop. Built for Podman.",
+     "source": "GitHub release · checksum checked",
+     "hover": {
+      "what": "Runs Windows in a Podman container and blends its programs into Linux: taskbar icons, file types, a grouped app menu.",
+      "pro": "Made for Podman, like Avola. Opens Windows files straight from Dolphin.",
+      "con": "Needs a Windows licence and disk space. Young project that changes quickly.",
+      "how": "AppImage from WinPodX's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Avola's Podman and KVM."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Software development",
+   "kind": "apps",
+   "intro": "Editors and developer tools. Podman and Claude Code are already set up.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Kate",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Code editor",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "KDE's code editor.",
+      "pro": "Fast, many languages, fits KDE.",
+      "con": "May already be installed.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "VSCodium",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Code editor",
+     "source": "Flathub",
+     "hover": {
+      "what": "VS Code without Microsoft's telemetry.",
+      "pro": "Same editor, no tracking.",
+      "con": "Some Microsoft extensions are not available.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Podman Desktop",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Container GUI",
+     "source": "Flathub",
+     "hover": {
+      "what": "Window for containers.",
+      "pro": "Manage Podman containers and images visually.",
+      "con": "Heavy for a few containers.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Zed",
+     "recommended": false,
+     "badge": "",
+     "summary": "Code editor",
+     "source": "Flathub",
+     "hover": {
+      "what": "Very fast code editor with AI features.",
+      "pro": "Extremely fast, collaboration built in.",
+      "con": "Fewer extensions than VS Code.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "DistroShelf",
+     "recommended": false,
+     "badge": "",
+     "summary": "Distrobox GUI",
+     "source": "Flathub",
+     "hover": {
+      "what": "Window for Distrobox.",
+      "pro": "Run other Linux distros' apps easily.",
+      "con": "Distrobox basics help.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "DBeaver",
+     "recommended": false,
+     "badge": "",
+     "summary": "SQL tool",
+     "source": "Flathub",
+     "hover": {
+      "what": "Tool for SQL databases.",
+      "pro": "Works with almost every database.",
+      "con": "Heavy (Java).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "GitHub Desktop",
+     "recommended": false,
+     "badge": "",
+     "summary": "Git GUI",
+     "source": "Flathub",
+     "hover": {
+      "what": "Git with a window.",
+      "pro": "Easy for GitHub repositories.",
+      "con": "Not made by GitHub for Linux.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Bruno",
+     "recommended": false,
+     "badge": "",
+     "summary": "API client",
+     "source": "Flathub · verified",
+     "hover": {
+      "what": "API client.",
+      "pro": "Open source, no account, Git-friendly.",
+      "con": "Fewer team features than Postman.",
+      "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Godot",
+     "recommended": false,
+     "badge": "",
+     "summary": "Game engine",
+     "source": "Flathub",
+     "hover": {
+      "what": "Game engine for 2D and 3D.",
+      "pro": "Free, light, open source.",
+      "con": "Fewer ready assets than Unity.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Android Studio",
+     "recommended": false,
+     "badge": "",
+     "summary": "Android IDE",
+     "source": "Flathub",
+     "hover": {
+      "what": "Android app development.",
+      "pro": "Google's official tool.",
+      "con": "Very heavy.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Arduino IDE",
+     "recommended": false,
+     "badge": "",
+     "summary": "Arduino IDE",
+     "source": "Flathub",
+     "hover": {
+      "what": "Program Arduino boards.",
+      "pro": "Official, many examples.",
+      "con": "Only for microcontrollers.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Sublime Text",
+     "recommended": false,
+     "badge": "",
+     "summary": "Code editor",
+     "source": "Flathub",
+     "hover": {
+      "what": "Fast code editor.",
+      "pro": "Very fast, polished.",
+      "con": "Paid licence (free to try).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "App icons",
+   "kind": "icons",
+   "intro": "",
+   "banner": {
+    "tone": "blue",
+    "h": "Icons in your theme's colours – if you like",
+    "x": "Portal can make copies of your app icons in the colours of your theme, so they blend into your desktop. The shapes stay the same, so you still recognise every app. Your apps are not changed and the original icons stay on your system – switch back here at any time, or choose your icon theme in System Settings → Icons. When you change your theme, the icons follow; new apps are included if “All apps” is on."
+   },
+   "extra": null,
+   "apps": []
+  },
+  {
+   "title": "More apps",
+   "kind": "more",
+   "intro": "Search everything on Flathub – for apps that are not in Portal's lists.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Kdenlive",
+     "recommended": false,
+     "badge": "",
+     "summary": "KDE's video editor",
+     "source": "Flathub · verified · 35,584 installs last month",
+     "hover": {
+      "what": "KDE's video editor",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    },
+    {
+     "name": "Shotcut",
+     "recommended": false,
+     "badge": "",
+     "summary": "Video editor",
+     "source": "Flathub · verified · 15,134 installs last month",
+     "hover": {
+      "what": "Video editor",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    },
+    {
+     "name": "OpenShot Video Editor",
+     "recommended": false,
+     "badge": "",
+     "summary": "An easy to use, quick to learn, and surprisingly powerful video editor",
+     "source": "Flathub · 5,799 installs last month",
+     "hover": {
+      "what": "An easy to use, quick to learn, and surprisingly powerful video editor",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    },
+    {
+     "name": "LosslessCut",
+     "recommended": false,
+     "badge": "",
+     "summary": "Losslessly trim audio and video",
+     "source": "Flathub · 7,143 installs last month",
+     "hover": {
+      "what": "Losslessly trim audio and video",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    },
+    {
+     "name": "Pitivi",
+     "recommended": false,
+     "badge": "",
+     "summary": "Create and edit your own movies",
+     "source": "Flathub · verified · 1,387 installs last month",
+     "hover": {
+      "what": "Create and edit your own movies",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    },
+    {
+     "name": "Flowblade",
+     "recommended": false,
+     "badge": "",
+     "summary": "Video Editor – Fast, Precise, Stable",
+     "source": "Flathub · verified · 1,373 installs last month",
+     "hover": {
+      "what": "Video Editor – Fast, Precise, Stable",
+      "pro": "",
+      "con": "",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     }
+    }
+   ]
+  }
+ ]
+}
