@@ -64,7 +64,9 @@ ApplicationWindow {
         const now = Date.now()
         const what = ev.task === "pulling" || /pull|fetch|download/i.test(ev.description || "")
                      ? qsTr("Downloading") : (ev.description || qsTr("Working"))
-        if (ev.bytesTotal > 0) {
+        if (ev.task === "staging" && !(ev.bytesTotal > 0)) {   // after the download: no numbers
+            prog = { fraction: -1, text: ev.description || qsTr("Installing for the next start") }
+        } else if (ev.bytesTotal > 0) {
             const b = ev.bytes || 0
             progSamples = progSamples.concat([{ t: now, b: b }]).filter(x => now - x.t < 20000)
             const first = progSamples[0]
@@ -413,7 +415,7 @@ ApplicationWindow {
                 Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
                 visible: win.busy !== "" && win.longJob
                 spacing: Math.round(4 * win.s)
-                ProgressBar {
+                ProgressLine {
                     Layout.fillWidth: true
                     from: 0; to: 1
                     indeterminate: !win.prog || win.prog.fraction < 0

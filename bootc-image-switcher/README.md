@@ -188,6 +188,18 @@ experimental JSON-lines progress: pulling → importing → staging) and passes 
 `@@progress {json}` line; the window takes those lines out of the output and shows
 "Downloading · 640 MB of 1.9 GB · about 3 min left · 34 %". The time left comes from the
 download speed over the last 20 seconds. Steps without byte counts (importing, staging) show
-"step 2 of 3". Without numbers (older bootc that doesn't know the option, or rpm-ostree systems)
-the bar just moves. The option is detected with `bootc upgrade --progress-fd 1 --help`, so a
-bootc without it is never handed an unknown option.
+"step 2 of 3". The option is detected with `bootc upgrade --progress-fd 3 --help` (bootc refuses
+fds 0–2), so a bootc without it is never handed an unknown option.
+
+**Update on Fedora Atomic (VM 2026-12-20: the bar only said "Preparing …" until the end):** Update ran
+`rpm-ostree upgrade`, which has no progress fd. Now Update uses `bootc upgrade --progress-fd`
+whenever bootc may update the system – no rpm-ostree changes of its own (layered or replaced packages,
+removals; the same rule Universal Blue's uupd uses). With such changes it stays `rpm-ostree upgrade`,
+and `helper` reads its printed layer lines ("layers needed: N (X MB)", one "Fetching … (Y MB)… done"
+per layer) and turns them into the same bar (bytes of finished layers, time left); after the download
+"Installing for the next start" without numbers.
+
+**Colours (Markus 2026-12-20: "move in a neighbouring colour, easier to see"):** `qml/ProgressLine.qml` –
+the filled part in the desktop's accent; what moves (stripes while there are no numbers yet, a soft
+band over the filled part once there are) in a neighbouring colour of the accent (hue 30° away,
+a little lighter). Colours only from the desktop palette.

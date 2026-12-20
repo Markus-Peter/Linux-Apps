@@ -233,11 +233,76 @@ def v_remove(cs):
     run(["ostree", "admin", "undeploy", str(find(cs)["ostreeIndex"])])
 
 
+def layered():
+    """True when the booted deployment has rpm-ostree changes of its own (layered or replaced
+    packages, removals) – bootc refuses to update those, rpm-ostree must."""
+    try:
+        r = subprocess.run(["rpm-ostree", "status", "--json", "--booted"], capture_output=True,
+                           text=True, timeout=60)
+        d = next(x for x in json.loads(r.stdout)["deployments"] if x.get("booted"))
+    except (OSError, ValueError, StopIteration, KeyError, subprocess.TimeoutExpired):
+        return True                                  # unsure: rpm-ostree is always right
+    return any(d.get(k) for k in ("requested-packages", "requested-local-packages",
+                                  "requested-base-removals", "requested-base-local-replacements",
+                                  "base-removals", "base-local-replacements",
+                                  "requested-local-fileoverride-packages"))
+
+
+LAYERS = re.compile(r"layers needed:\s*(\d+)\s*\(([\d.]+)\s*([kMG]B)\)")
+FETCH = re.compile(r"Fetching\b.*?\(([\d.]+)\s*([kMG]B)\)")
+UNIT = {"kB": 1e3, "MB": 1e6, "GB": 1e9}
+
+
+def run_rpmostree(argv):
+    """rpm-ostree upgrade with a progress bar: it prints "layers needed: N (X MB)" and one
+    "Fetching … (Y MB)… done" per layer – turned into "@@progress" lines (bytes of finished layers)."""
+    print("$ " + " ".join(argv), flush=True)
+    proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            errors="replace", bufsize=1)
+    total = steps = 0
+    done_bytes = cur = 0.0
+    for raw in proc.stdout:
+        for line in raw.replace("\r", "\n").splitlines():
+            if not line.strip():
+                continue
+            print(line, flush=True)
+            m = LAYERS.search(line)
+            if m:
+                # "ostree chunk layers needed: N (X)" and "custom layers needed: M (Y)" – add up
+                steps += int(m.group(1))
+                total += float(m.group(2)) * UNIT[m.group(3)]
+                ev = {"type": "ProgressBytes", "task": "pulling", "description": "Downloading",
+                      "bytes": int(done_bytes), "bytesTotal": int(total), "steps": 0, "stepsTotal": steps}
+                print(progress_line(ev), flush=True)
+                continue
+            f = FETCH.search(line)
+            if f and total:
+                cur = float(f.group(1)) * UNIT[f.group(2)]
+            if total and line.rstrip().endswith("done") and cur:
+                done_bytes += cur
+                cur = 0
+                ev = {"type": "ProgressBytes", "task": "pulling", "description": "Downloading",
+                      "bytes": int(min(done_bytes, total)), "bytesTotal": int(total)}
+                print(progress_line(ev), flush=True)
+            elif total and done_bytes >= total and re.search(r"Staging|Writing|Checking out|Merging", line):
+                print(progress_line({"type": "ProgressSteps", "task": "staging",
+                                     "description": "Installing for the next start", "steps": 1,
+                                     "stepsTotal": 2}), flush=True)
+    code = proc.wait()
+    if code != 0:
+        die(f"{argv[0]} failed (exit {code})")
+    return code
+
+
 def v_upgrade():
     if c.load_state()["locked"]:
         die("an image is locked – unlock it before updating")
-    if c.tool() == "rpm-ostree":
-        run(["rpm-ostree", "upgrade"])
+    # VM 2026-12-20: the update showed only "Preparing …" – on Fedora Atomic it ran rpm-ostree,
+    # which has no progress fd. Now bootc (with --progress-fd) whenever it may update this system
+    # (no rpm-ostree changes of its own – the same rule Universal Blue's uupd uses), else
+    # rpm-ostree with its printed layer progress.
+    if c.tool() == "rpm-ostree" and (layered() or not bootc_has_progress() or not c.have("bootc")):
+        run_rpmostree(["rpm-ostree", "upgrade"])
     else:
         run_progress(["bootc", "upgrade"])
 
