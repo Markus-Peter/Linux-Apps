@@ -152,7 +152,9 @@ def state_of(a, have):
     elif m == "dropbox":
         installed = (HOME / ".dropbox-dist").is_dir()
     elif m == "image":
-        installed = bool(shutil.which(w.get("command", "")))
+        # part of the image: its command, or its rpm (VM 2026-12-20: Proton VPN on dx showed no state)
+        installed = bool(w.get("command") and shutil.which(w["command"])) or \
+            bool(w.get("package") and sh("rpm", "-q", "--quiet", w["package"])[0] == 0)
     if installed:
         return True, False, ""
     if missing and needs.get("edition"):
@@ -162,7 +164,7 @@ def state_of(a, have):
     if m == "image":
         return False, False, "needs:" + needs.get("why", "Part of another Avola image.")
     if m == "home" and w["id"] not in have.get("known", {}):
-        return False, False, "later:comes with the next Avola image (its home installer)"
+        return False, False, "soon:Comes with the next Avola image (its home installer). Update the system, then it can be ticked."
     if m in ("brew-setup",) and not shutil.which("avola-brew"):
         return False, False, "later:needs Avola's avola-brew"
     if m == "flatpak" and not shutil.which("flatpak"):
@@ -192,6 +194,7 @@ def status():
                 "requires": [slug(r) for r in a.get("requires", [])],
                 "requiresNames": a.get("requires", []),
                 "method": w.get("method", "later"), "installed": inst, "can": can,
+                "partOfImage": w.get("method") == "image",
                 "why": why.split(":", 1)[1] if why else "", "whyKind": why.split(":", 1)[0] if why else "",
                 "icon": appstream_icon(w["id"]) if w.get("method") == "flatpak" else "",
             })
@@ -262,6 +265,13 @@ def install_dropbox(key):
         say(key, "line", "The dropbox launcher is not in this image")
         return 1
     code = stream(["dropbox", "start", "-i"], key)
+    # the menu entry at once (the image hides Fedora's dropbox.desktop until Dropbox is installed;
+    # avola-user-setup would bring it back only at the next login)
+    src = Path("/usr/share/avola/dropbox/dropbox.desktop")
+    if code == 0 and src.is_file():
+        APPS.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, APPS / "dropbox.desktop")
+        sh("update-desktop-database", str(APPS))
     # Dolphin: switch on KDE's own Dropbox plugin (dolphin-plugins) – only switched, KDE's setting
     if shutil.which("kreadconfig6") and shutil.which("kwriteconfig6"):
         cur = subprocess.run(["kreadconfig6", "--file", "dolphinrc", "--group", "VersionControl",

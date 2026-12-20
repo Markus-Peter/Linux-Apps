@@ -1,6 +1,6 @@
 {
  "format": 2,
- "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README. Format 2 (2026-12-20, PTLA-portal app v1): every app has 'way' – how PTLA installs it: flatpak (id), home (avola-app id), brew-setup, brew (formula), script (official installer url + the command it gives), webapp (url), dropbox, image (part of the image, command), later (not in v1; why). The old free-text install notes are 'installNote'.",
+ "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README. Format 2 (2026-12-20, PTLA-portal app v1): every app has 'way' – how PTLA installs it: flatpak (id), home (avola-app id), brew-setup, brew (formula), script (official installer url + the command it gives), webapp (url), dropbox, image (part of the image, command), later (not in v1; why). The old free-text install notes are 'installNote'. 2026-12-20 20:10: Bluefin dx apps added (restic, rclone, BorgBackup, tmux, gum, numactl, podman-tui, fastfetch, wl-clipboard via Homebrew; Flatpak Builder, Piper); 'image' ways may name the rpm 'package' (installed = the command or the package).",
  "pages": [
   {
    "title": "Browsers",
@@ -345,11 +345,12 @@
       "commands": [
        "protonvpn-app"
       ],
-      "why": "Proton VPN is part of the Avola dx image (from Proton's signed repository); Avola mini can't add system packages."
+      "why": "Proton VPN is part of the Avola dx image for TUXEDO and ROG (from Proton's signed repository); Avola mini can't add system packages."
      },
      "way": {
       "method": "image",
-      "command": "protonvpn-app"
+      "command": "protonvpn-app",
+      "package": "proton-vpn-gnome-desktop"
      }
     },
     {
@@ -580,6 +581,66 @@
      "way": {
       "method": "flatpak",
       "id": "app.drey.Warp"
+     }
+    },
+    {
+     "name": "restic",
+     "recommended": false,
+     "badge": "",
+     "summary": "Fast, encrypted backups from the command line",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Backs up folders into an encrypted repository – on a disk, a server or cloud storage.",
+      "pro": "Encrypted and de-duplicated; restores single files; very reliable.",
+      "con": "Command line only (Pika Backup or Vorta are the friendly windows).",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "restic"
+     }
+    },
+    {
+     "name": "rclone",
+     "recommended": false,
+     "badge": "",
+     "summary": "Sync and mount cloud storage from the command line",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Copies, syncs and mounts more than 70 kinds of cloud storage (Google Drive, OneDrive, S3, WebDAV, Proton Drive …).",
+      "pro": "Works with almost every cloud; `rclone mount` shows a cloud as a folder.",
+      "con": "Command line; setting up a remote takes a few questions.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps. `rclone mount` uses the system's FUSE 3, which Avola already has."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "rclone"
+     }
+    },
+    {
+     "name": "BorgBackup",
+     "recommended": false,
+     "badge": "",
+     "summary": "Encrypted, de-duplicated backups – the engine behind Vorta",
+     "source": "Homebrew",
+     "hover": {
+      "what": "The backup program Vorta drives: encrypted, compressed backups that only store what changed.",
+      "pro": "Small backups, fast; works with Vorta and BorgBase.",
+      "con": "Command line on its own – Vorta (in this list) is its window.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "borgbackup"
      }
     }
    ]
@@ -2004,6 +2065,70 @@
       "method": "flatpak",
       "id": "com.github.tenderowl.frog"
      }
+    },
+    {
+     "name": "fastfetch",
+     "recommended": false,
+     "badge": "",
+     "summary": "Shows your system at a glance in the terminal",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.",
+      "pro": "Fast; nice for screenshots and support questions.",
+      "con": "Just information – changes nothing.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "fastfetch"
+     }
+    },
+    {
+     "name": "wl-clipboard",
+     "recommended": false,
+     "badge": "",
+     "summary": "Copy and paste from the command line (Wayland)",
+     "source": "Homebrew",
+     "hover": {
+      "what": "`wl-copy` and `wl-paste`: use the clipboard from scripts and the terminal.",
+      "pro": "Pipe any output into the clipboard.",
+      "con": "Command line only – Klipper stays the desktop clipboard.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "wl-clipboard"
+     }
+    },
+    {
+     "name": "Piper",
+     "recommended": false,
+     "badge": "",
+     "summary": "Set up gaming mice – buttons, DPI, lights",
+     "source": "Flathub",
+     "hover": {
+      "what": "Configures gaming mice from Logitech, Razer, SteelSeries and others: button mapping, DPI steps, LED colours.",
+      "pro": "No vendor software needed; settings are stored in the mouse.",
+      "con": "Only for supported mice (libratbag's list).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in PTLA-portal → Your apps. Talks to ratbagd, the mouse service in Avola dx."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "ratbagctl"
+      ],
+      "why": "Piper needs ratbagd, the mouse service that is part of the Avola dx image."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.freedesktop.Piper"
+     }
     }
    ]
   },
@@ -2045,16 +2170,15 @@
       "what": "Runs a real Windows inside a container and shows each Windows program as its own window on your desktop.",
       "pro": "Almost every Windows program works; friendly setup window; your home folder is shared with Windows.",
       "con": "Needs a Windows licence, 32 GB of disk and 4 GB of memory. No graphics acceleration. Still in beta.",
-      "how": "AppImage from WinBoat's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Podman, KVM and FreeRDP, which are already in Avola dx."
+      "how": "AppImage from WinBoat's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Podman or Docker, KVM and FreeRDP, which are already in Avola dx."
      },
      "needs": {
       "edition": "dx",
       "commands": [
-       "podman",
        "podman-compose",
        "xfreerdp"
       ],
-      "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
+      "why": "Runs Windows in a Podman or Docker container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
      },
      "way": {
       "method": "later",
@@ -2340,6 +2464,103 @@
      "way": {
       "method": "home",
       "id": "sublime-text"
+     }
+    },
+    {
+     "name": "tmux",
+     "recommended": false,
+     "badge": "",
+     "summary": "Terminal multiplexer – many terminals in one, sessions that keep running",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Splits one terminal into panes and windows and keeps sessions running after you close the window.",
+      "pro": "Great over SSH; sessions survive a closed terminal.",
+      "con": "Keyboard shortcuts to learn.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "tmux"
+     }
+    },
+    {
+     "name": "gum",
+     "recommended": false,
+     "badge": "",
+     "summary": "Pretty prompts and menus for your shell scripts",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Small building blocks for shell scripts: choose lists, input fields, confirmations, spinners.",
+      "pro": "Makes scripts friendly in a few lines.",
+      "con": "Only useful if you write shell scripts.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "gum"
+     }
+    },
+    {
+     "name": "numactl",
+     "recommended": false,
+     "badge": "",
+     "summary": "Control which CPUs and memory a program uses",
+     "source": "Homebrew",
+     "hover": {
+      "what": "Runs a program on chosen CPU cores and memory nodes; shows the computer's NUMA layout.",
+      "pro": "Useful for benchmarks and big local AI models.",
+      "con": "For developers and tuning – most people never need it.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "numactl"
+     }
+    },
+    {
+     "name": "podman-tui",
+     "recommended": false,
+     "badge": "",
+     "summary": "Podman in the terminal – containers, images, pods",
+     "source": "Homebrew",
+     "hover": {
+      "what": "A terminal window for Podman: start, stop and inspect containers, images, pods and volumes.",
+      "pro": "Quick overview without remembering commands.",
+      "con": "Terminal only (Podman Desktop is the window version).",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "podman-tui"
+     }
+    },
+    {
+     "name": "Flatpak Builder",
+     "recommended": false,
+     "badge": "",
+     "summary": "Build and test Flatpak apps",
+     "source": "Flathub",
+     "hover": {
+      "what": "The tool that builds Flatpak apps from a manifest – the same one Flathub uses.",
+      "pro": "Build your own apps or test a Flathub change locally.",
+      "con": "Only for people who package apps.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in PTLA-portal → Your apps. Run it as `flatpak run org.flatpak.Builder`."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.flatpak.Builder"
      }
     }
    ]

@@ -107,7 +107,7 @@ Rectangle {
             }
             Label {
                 visible: !!card.app.installed
-                text: qsTr("Installed ✓")
+                text: card.app.partOfImage ? qsTr("Part of Avola ✓") : qsTr("Installed ✓")
                 color: sp.highlight
                 font.weight: Font.Medium
             }
@@ -150,6 +150,7 @@ Rectangle {
             font.pixelSize: Math.round(Qt.application.font.pixelSize * 0.85 * card.s)
             text: card.app.whyKind === "needs"
                   ? qsTr("Needs Avola dx – switch first. %1").arg(card.app.why || "")
+                  : card.app.whyKind === "soon" ? (card.app.why || "")
                   : qsTr("Comes with the next PTLA-portal version – %1.").arg(card.app.why || "")
             background: Rectangle { color: sp.window; opacity: 0.85; radius: 4 }
         }

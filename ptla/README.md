@@ -45,6 +45,17 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 
 - **App colours:** only the desktop palette; buttons and cards follow Avola's Roundness.
 
+### Added 2026-12-20 evening (build chat's Bluefin dx list, `claude/bluefin-dx-apps-shell-handover.md`)
+- **Homebrew:** restic, rclone, BorgBackup (Backup & sync); tmux, gum, numactl, podman-tui (Software
+  development); fastfetch, wl-clipboard (System tools). Each pulls Homebrew in.
+- **Flatpak:** Flatpak Builder (Software development); Piper (System tools, dx only – needs `ratbagctl`).
+- **Part of the image:** an `image` way may name its rpm (`package`); installed = its command or its rpm,
+  shown as "Part of Avola ✓" (Proton VPN on dx).
+- **WinBoat:** Podman or Docker (dx has Docker CE now). Nothing in the list pulls ROCm (local AI uses Vulkan).
+- **Dropbox:** after `dropbox start -i` the image's original entry (`/usr/share/avola/dropbox/dropbox.desktop`)
+  is copied to `~/.local/share/applications/` – the menu entry shows at once.
+- A home install the image's `avola-app` doesn't know yet reads "Comes with the next Avola image".
+
 ### Version 1 – not yet (greyed with "Comes with the next PTLA-portal version")
 - AppImages:
   - ArtCraft;
