@@ -45,8 +45,9 @@ bird are not Firefox, Thunderbird or Brave).
   Checked 2026-12-20 – needs dx: **WinBoat, WinPodX** (Podman Compose, FreeRDP 3, KVM),
   **Proton VPN** (an rpm in the dx image; mini can't add system packages), **DistroShelf**
   (Distrobox), More apps results that exist **only as Fedora packages** (Distrobox).
-  **ClamUI** needs ClamAV on the system (`clamscan`, `freshclam`), which no Avola image has yet –
-  marked dx, waiting for Markus's decision to add ClamAV to dx.
+  **ClamUI** needs ClamAV on the system (`clamscan`, `freshclam`): dx gets ClamAV in the image
+  (Markus 2026-12-20), the daemon and automatic updates off – scans and updates only when started
+  from ClamUI; mini has none, so ClamUI is greyed out there.
   Everything else works on mini: all other Flatpaks bring what they need (Podman Desktop uses the
   `podman` of the Kinoite base), Proton Pass/Mail/Authenticator and the AppImages (ArtCraft, the
   new CAD apps) are home installs (`avola-app`, Gear Lever).

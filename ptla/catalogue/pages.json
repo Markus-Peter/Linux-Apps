@@ -218,7 +218,7 @@
        "clamscan",
        "freshclam"
       ],
-      "why": "Needs the ClamAV scanner on the system (clamscan, freshclam) – ClamUI does not bring it along."
+      "why": "Needs the ClamAV scanner on the system – it is part of Avola dx (off until you scan), not of mini."
      }
     },
     {
