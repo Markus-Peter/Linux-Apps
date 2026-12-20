@@ -84,8 +84,11 @@ def extract_icon(appimage, work):
     """→ (bytes, 'svg'|'png') or (None, why). Never runs the AppImage."""
     off = squashfs_offset(appimage)
     out = work / "sq"
+    # the top level, plus where many AppImages keep the real files (the top-level ones are often
+    # links into usr/share – Open CAD Studio, MitCad, WinBoat on 2026-12-21)
     r = subprocess.run(["unsquashfs", "-q", "-n", "-o", str(off), "-d", str(out), str(appimage),
-                        ".DirIcon", "*.desktop", "*.png", "*.svg"],
+                        ".DirIcon", "*.desktop", "*.png", "*.svg",
+                        "usr/share/applications", "usr/share/icons/hicolor", "usr/share/pixmaps"],
                        capture_output=True, text=True)
     if not out.is_dir():
         return None, "unsquashfs: " + (r.stderr or r.stdout).strip()[-120:]
@@ -96,12 +99,25 @@ def extract_icon(appimage, work):
         d = (out / t) if not os.path.isabs(t) else out / t.lstrip("/")
     if d.is_file():
         cands.append(d)
-    for desk in out.glob("*.desktop"):
-        m = re.search(r"^Icon=(.+)$", desk.read_text(errors="replace"), re.M)
+    names = []
+    for desk in list(out.glob("*.desktop")) + list(out.glob("usr/share/applications/*.desktop")):
+        try:
+            m = re.search(r"^Icon=(.+)$", desk.resolve().read_text(errors="replace"), re.M)
+        except OSError:                                        # a link to a file not extracted
+            continue
         if m:
-            name = m.group(1).strip()
-            cands += [out / f"{name}.svg", out / f"{name}.png"]
+            names.append(Path(m.group(1).strip()).stem)
+    hic = out / "usr/share/icons/hicolor"
+    def size_of(f):
+        m = re.match(r"(\d+)x", f.parent.parent.name)
+        return int(m.group(1)) if m else (10000 if f.parent.parent.name == "scalable" else 0)
+    for name in names:
+        cands += [out / f"{name}.svg", out / f"{name}.png"]
+        cands += sorted(list(hic.glob(f"*/apps/{name}.svg")) + list(hic.glob(f"*/apps/{name}.png")),
+                        key=size_of, reverse=True)
+        cands += [out / f"usr/share/pixmaps/{name}.svg", out / f"usr/share/pixmaps/{name}.png"]
     cands += sorted(out.glob("*.svg")) + sorted(out.glob("*.png"))
+    cands += sorted(list(hic.glob("*/apps/*.svg")) + list(hic.glob("*/apps/*.png")), key=size_of, reverse=True)
     for c in cands:
         try:
             c = c.resolve()
