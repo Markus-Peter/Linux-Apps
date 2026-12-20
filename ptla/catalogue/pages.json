@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "Draft catalogue from the PTLA design (2026-12-20). Ids, edition needs and install methods per app still to be added – see README.",
+ "note": "Draft catalogue from the PTLA design (2026-12-20). `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
  "pages": [
   {
    "title": "Browsers",
@@ -211,6 +211,14 @@
       "pro": "Checks files before you pass them on.",
       "con": "Linux rarely needs it; scans are slow.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "clamscan",
+       "freshclam"
+      ],
+      "why": "Needs the ClamAV scanner on the system (clamscan, freshclam) – ClamUI does not bring it along."
      }
     },
     {
@@ -263,6 +271,13 @@
       "pro": "Free plan, kill switch, ad blocking (NetShield).",
       "con": "Fastest servers need a paid plan.",
       "how": "Installed from Proton's own repository. Proton's signature and checksums are checked first; updates are checked the same way."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "protonvpn-app"
+      ],
+      "why": "Proton VPN is part of the Avola dx image (from Proton's signed repository); Avola mini can't add system packages."
      }
     },
     {
@@ -1560,6 +1575,15 @@
       "pro": "Almost every Windows program works; friendly setup window; your home folder is shared with Windows.",
       "con": "Needs a Windows licence, 32 GB of disk and 4 GB of memory. No graphics acceleration. Still in beta.",
       "how": "AppImage from WinBoat's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Podman, KVM and FreeRDP, which are already in Avola dx."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "podman",
+       "podman-compose",
+       "xfreerdp"
+      ],
+      "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
      }
     },
     {
@@ -1573,6 +1597,15 @@
       "pro": "Made for Podman, like Avola. Opens Windows files straight from Dolphin.",
       "con": "Needs a Windows licence and disk space. Young project that changes quickly.",
       "how": "AppImage from WinPodX's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Avola's Podman and KVM."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "podman",
+       "podman-compose",
+       "xfreerdp"
+      ],
+      "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
      }
     }
    ]
@@ -1647,6 +1680,13 @@
       "pro": "Run other Linux distros' apps easily.",
       "con": "Distrobox basics help.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "needs": {
+      "edition": "dx",
+      "commands": [
+       "distrobox"
+      ],
+      "why": "Manages Distrobox containers – Distrobox is only in Avola dx."
      }
     },
     {
@@ -1839,7 +1879,13 @@
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
      }
     }
-   ]
+   ],
+   "needs_rule": {
+    "rpm_only": {
+     "edition": "dx",
+     "why": "Only available as a Fedora package – Avola dx installs it into a Distrobox; mini has no Distrobox."
+    }
+   }
   }
  ]
 }

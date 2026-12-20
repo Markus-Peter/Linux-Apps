@@ -179,3 +179,15 @@ look like the Avola menu's.
   as there is no look.
 - Tested offscreen with Fusion (no look, roundness 0, 60, 100; 880 px and 1760 px windows); still
   to check on Plasma with KDE's style in the VM.
+
+## Progress bar (2026-12-20)
+
+Update and Switch show a bar under the status line instead of only the spinning circle
+(Markus 2026-12-20). `helper` runs `bootc upgrade|switch` with `--progress-fd` (bootc's
+experimental JSON-lines progress: pulling → importing → staging) and passes each event on as one
+`@@progress {json}` line; the window takes those lines out of the output and shows
+"Downloading · 640 MB of 1.9 GB · about 3 min left · 34 %". The time left comes from the
+download speed over the last 20 seconds. Steps without byte counts (importing, staging) show
+"step 2 of 3". Without numbers (older bootc that doesn't know the option, or rpm-ostree systems)
+the bar just moves. The option is detected with `bootc upgrade --progress-fd 1 --help`, so a
+bootc without it is never handed an unknown option.

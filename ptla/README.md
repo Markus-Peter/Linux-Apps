@@ -37,8 +37,19 @@ bird are not Firefox, Thunderbird or Brave).
   checked against the release checksum, managed by Gear Lever; home installs via the build's
   `avola-app`. Proton note: no ties to Proton, no kickbacks; chosen for open code, a full suite
   and Swiss privacy law.
-- **Each entry lists what it needs** (edition, commands). Entries whose needs are missing are
-  hidden – e.g. WinBoat/WinPodX only on dx (FreeRDP 3, Podman, podman-compose, KVM in the image).
+- **Each entry lists what it needs** (`needs`: edition, commands, why). On an edition that can't
+  run it, the entry stays **visible but greyed out** and can't be ticked (Markus 2026-12-20); its
+  card says "Needs Avola dx – switch to the dx image first" with the reason from `why` and an
+  "Open Image Switcher" button. Same in Review (nothing greyed can get there) and in Your apps
+  (an app installed on dx that no longer works after a switch to mini is marked "needs dx").
+  Checked 2026-12-20 – needs dx: **WinBoat, WinPodX** (Podman Compose, FreeRDP 3, KVM),
+  **Proton VPN** (an rpm in the dx image; mini can't add system packages), **DistroShelf**
+  (Distrobox), More apps results that exist **only as Fedora packages** (Distrobox).
+  **ClamUI** needs ClamAV on the system (`clamscan`, `freshclam`), which no Avola image has yet –
+  marked dx, waiting for Markus's decision to add ClamAV to dx.
+  Everything else works on mini: all other Flatpaks bring what they need (Podman Desktop uses the
+  `podman` of the Kinoite base), Proton Pass/Mail/Authenticator and the AppImages (ArtCraft, the
+  new CAD apps) are home installs (`avola-app`, Gear Lever).
 - **Your apps:** every installed app once, with how it is installed: image, Flatpak (also those
   from Discover – same Flatpak database), home install, AppImage, Distrobox export, Homebrew.
   Remove the way it came in ("Also delete settings and data" off by default); "Installed twice"
@@ -63,7 +74,7 @@ bird are not Firefox, Thunderbird or Brave).
 Each app in `pages.json` gets: `id` (one per app, used for the duplicate check), `ways` (all
 known install ways with how to detect each: `rpm`, `flatpak:<id>`, `home:<avola-app id>`,
 `appimage:<repo>`, `distrobox:<exported name>`, `brew:<formula>`), `install` (the way PTLA uses),
-`needs` (`edition: dx`, commands), optional `prefer` per edition.
+`needs` (`edition: dx`, `commands`, `why` – already filled in for the dx-only apps), optional `prefer` per edition.
 
 ## Install (later)
 

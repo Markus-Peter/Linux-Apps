@@ -45,6 +45,39 @@ ApplicationWindow {
     function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
     property var jobs: ({})            // id -> callback(code, text)
+    // Progress of a download (bootc --progress-fd, passed on by `helper` as "@@progress {json}")
+    property var prog: null            // { fraction (0..1 or -1), text }
+    property var progSamples: []       // [{t, b}] for the speed over the last ~20 s
+    property string outBuf: ""
+    property bool longJob: false       // update or switch: show the progress bar
+    function fmtBytes(b) {
+        return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.round(b / 1e6) + " MB"
+             : Math.round(b / 1e3) + " kB"
+    }
+    function fmtLeft(sec) {
+        if (!isFinite(sec) || sec <= 0) return ""
+        if (sec < 60) return qsTr("less than a minute left")
+        if (sec < 3600) return qsTr("about %1 min left").arg(Math.round(sec / 60))
+        return qsTr("about %1 h %2 min left").arg(Math.floor(sec / 3600)).arg(Math.round(sec % 3600 / 60))
+    }
+    function onProgress(ev) {
+        const now = Date.now()
+        const what = ev.task === "pulling" || /pull|fetch|download/i.test(ev.description || "")
+                     ? qsTr("Downloading") : (ev.description || qsTr("Working"))
+        if (ev.bytesTotal > 0) {
+            const b = ev.bytes || 0
+            progSamples = progSamples.concat([{ t: now, b: b }]).filter(x => now - x.t < 20000)
+            const first = progSamples[0]
+            const rate = now > first.t + 2000 ? (b - first.b) / ((now - first.t) / 1000) : 0
+            const left = rate > 0 ? fmtLeft((ev.bytesTotal - b) / rate) : qsTr("estimating time …")
+            prog = { fraction: Math.min(1, b / ev.bytesTotal),
+                     text: what + " · " + qsTr("%1 of %2").arg(fmtBytes(b)).arg(fmtBytes(ev.bytesTotal))
+                           + (left ? " · " + left : "") }
+        } else if (ev.stepsTotal > 0) {
+            prog = { fraction: Math.min(1, (ev.steps || 0) / ev.stepsTotal),
+                     text: what + " · " + qsTr("step %1 of %2").arg((ev.steps || 0)).arg(ev.stepsTotal) }
+        }
+    }
 
     function call(argv, done) {
         const id = runner.run(argv)
@@ -52,7 +85,18 @@ ApplicationWindow {
     }
     Connections {
         target: runner
-        function onOutput(id, text) { if (jobs[id] && jobs[id].live) win.log += text }
+        function onOutput(id, text) {
+            if (!(jobs[id] && jobs[id].live)) return
+            const lines = (win.outBuf + text).split("\n")
+            win.outBuf = lines.pop()                        // keep a half line for the next chunk
+            for (const l of lines) {
+                if (l.startsWith("@@progress ")) {
+                    try { win.onProgress(JSON.parse(l.slice(11))) } catch (e) {}
+                } else {
+                    win.log += l + "\n"
+                }
+            }
+        }
         function onFinished(id, code, text) {
             const f = jobs[id]; delete jobs[id]
             if (f) f(code, text)
@@ -108,10 +152,15 @@ ApplicationWindow {
     function change(what, args, after) {
         if (busy) return
         busy = what
+        prog = null; progSamples = []; outBuf = ""
+        longJob = args[0] === "upgrade" || args[0] === "switch"
         const argv = ["pkexec", runner.libexec + "/helper"].concat(args)
         log += "\n$ " + argv.slice(1).join(" ") + "\n"
         const done = function (code, text) {
             busy = ""
+            prog = null; progSamples = []; longJob = false
+            if (outBuf && !outBuf.startsWith("@@progress ")) log += outBuf + "\n"
+            outBuf = ""
             msg = code === 0 ? what + " – " + qsTr("done.")
                 : code === 126 || code === 127 ? qsTr("Cancelled – no password given.")
                 : what + " – " + qsTr("failed. See the output below.")
@@ -356,6 +405,25 @@ ApplicationWindow {
                     text: win.showLog ? qsTr("Hide output") : qsTr("Show output")
                     visible: win.log !== ""
                     onClicked: win.showLog = !win.showLog
+                }
+            }
+            // Progress bar while a change runs: with numbers and time left once bootc reports
+            // them (download), a moving bar before that and for steps without numbers.
+            ColumnLayout {
+                Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                visible: win.busy !== "" && win.longJob
+                spacing: Math.round(4 * win.s)
+                ProgressBar {
+                    Layout.fillWidth: true
+                    from: 0; to: 1
+                    indeterminate: !win.prog || win.prog.fraction < 0
+                    value: win.prog && win.prog.fraction >= 0 ? win.prog.fraction : 0
+                }
+                Label {
+                    Layout.fillWidth: true
+                    opacity: 0.8
+                    text: win.prog ? win.prog.text + (win.prog.fraction >= 0 ? " · " + Math.round(win.prog.fraction * 100) + " %" : "")
+                                   : qsTr("Preparing …")
                 }
             }
             TextArea {

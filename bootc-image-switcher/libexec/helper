@@ -45,6 +45,54 @@ def run(argv, check=True):
     return r.returncode
 
 
+def bootc_has_progress():
+    """bootc can report progress as JSON lines on a file descriptor (--progress-fd)."""
+    # The option may be hidden from --help (experimental), so ask clap directly: a known option
+    # followed by --help prints the help (exit 0), an unknown one is an error.
+    r = subprocess.run(["bootc", "upgrade", "--progress-fd", "1", "--help"], capture_output=True)
+    return r.returncode == 0
+
+
+def progress_line(ev):
+    """One bootc progress event -> one short line the window reads ("@@progress {json}")."""
+    if not isinstance(ev, dict):
+        return None
+    out = {"type": str(ev.get("type", "")), "task": str(ev.get("task", "")),
+           "description": str(ev.get("description", ""))[:120]}
+    for k in ("bytes", "bytesTotal", "bytesCached", "steps", "stepsTotal", "stepsCached"):
+        v = ev.get(k)
+        if isinstance(v, (int, float)):
+            out[k] = v
+    if len(out) == 3 and not out["type"]:
+        return None
+    return "@@progress " + json.dumps(out, separators=(",", ":"))
+
+
+def run_progress(argv):
+    """Like run(), but for bootc upgrade/switch: passes a pipe as --progress-fd and turns the
+    events into "@@progress" lines for the window's progress bar. Without the option (older
+    bootc) it simply runs the command; the window then shows a moving bar without numbers."""
+    if not bootc_has_progress():
+        return run(argv)
+    rfd, wfd = os.pipe()
+    full = argv + ["--progress-fd", str(wfd)]
+    print("$ " + " ".join(argv), flush=True)
+    proc = subprocess.Popen(full, pass_fds=(wfd,))
+    os.close(wfd)
+    with os.fdopen(rfd, "r", errors="replace") as fh:
+        for raw in fh:
+            try:
+                line = progress_line(json.loads(raw))
+            except ValueError:
+                line = None
+            if line:
+                print(line, flush=True)
+    code = proc.wait()
+    if code != 0:
+        die(f"{argv[0]} failed (exit {code})")
+    return code
+
+
 def save_state(st):
     c.STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = c.STATE_FILE.with_suffix(".tmp")
@@ -186,7 +234,10 @@ def v_remove(cs):
 def v_upgrade():
     if c.load_state()["locked"]:
         die("an image is locked – unlock it before updating")
-    run(["rpm-ostree", "upgrade"] if c.tool() == "rpm-ostree" else ["bootc", "upgrade"])
+    if c.tool() == "rpm-ostree":
+        run(["rpm-ostree", "upgrade"])
+    else:
+        run_progress(["bootc", "upgrade"])
 
 
 def v_switch(image, tag):
@@ -200,7 +251,7 @@ def v_switch(image, tag):
     if c.load_state()["locked"]:
         die("an image is locked – unlock it before switching")
     ref = f"{cfg['registry']}/{image}:{tag}"
-    run(["bootc", "switch", "--enforce-container-sigpolicy", ref])
+    run_progress(["bootc", "switch", "--enforce-container-sigpolicy", ref])
 
 
 def v_expire():
