@@ -1,11 +1,16 @@
-# PTLA – Portal to Lovely Apps
+# PTLA-portal – Portal to Lovely Apps
 
 Avola's app home: pick apps from a hand-picked list, see everything installed on the computer
 (however it got there), remove or switch apps, give app icons the theme's colours, and search all
 of Flathub. "Portal is Avola's home for apps." The name pairs with AVOLA (A Vault Of Lovely Apps).
 
+**Name (Markus 2026-12-20): PTLA-portal** – where people read it (app menu, window title, docs, the
+"first-boot helper" name is gone everywhere). Technical id stays `ptla` (folder `ptla/`, command `ptla`,
+desktop file `io.github.markuspeter.PTLA`), so nothing that builds on it has to change.
+
 **Status (2026-12-20): design finished and chosen by Markus – not built yet.**
-Design (all pages, three themes): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
+Design "PTLA-portal – design" (all pages, every theme): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
+App list "PTLA-portal – app list" (sheet): https://claude.ai/artifact/M7bM78AwA6DfdhfQEKGeq3 · catalogue page "PTLA-portal": https://claude.ai/artifact/JkCz4Cwd28BT8QVnf6HUAs
 Decisions and build notes: project doc `claude/welcome-helper-windows-apps-handover.md`.
 
 ## What is in this folder now
@@ -26,7 +31,7 @@ bird are not Firefox, Thunderbird or Brave).
 - **Welcome:** first start – big logo left, PTLA + "Portal to Lovely Apps", short introduction,
   the four parts in a small list. From the second start on the page menu is always on the left.
   Opens by itself only at the first login ("Open again at next login" is off); always in the app
-  menu as PTLA.
+  menu as PTLA-portal.
 - **Add apps:** 15 groups (Browsers, Security & passwords, Proton, Backup & sync, Communication,
   Office, Artwork & photo, ArtCraft, CAD, 3D printing, Music & video, System tools, Windows apps,
   Software development, AI), then App icons, More apps, Review & install. Nothing is ticked by
