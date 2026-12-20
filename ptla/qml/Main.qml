@@ -127,9 +127,19 @@ ApplicationWindow {
         const path = (Qt.platform.os === "linux" ? "/tmp/ptla-logo-" : "") + Date.now() + ".svg";
         run(["logo", String(sp.highlight), String(sp.windowText), path], (code, text) => { if (code === 0) logoPath = "file://" + path; });
     }
+    // `ptla --page mine|icons|more|review|<group title>` opens on that page (e.g. after an image switch)
+    readonly property string startPage: {
+        const a = Qt.application.arguments, i = a.indexOf("--page");
+        return i >= 0 && i + 1 < a.length ? a[i + 1] : "";
+    }
+    property bool startDone: false
+    onPageListChanged: if (startPage && !startDone && pages.length) {
+        const i = pageList.findIndex(p => p.kind === startPage || p.title === startPage);
+        if (i >= 0) { startDone = true; welcomeOnly = false; page = i; }
+    }
     Component.onCompleted: {
         refresh();
-        run(["welcome-state"], (code, text) => { welcomeOnly = text.trim() === "new"; });
+        run(["welcome-state"], (code, text) => { welcomeOnly = text.trim() === "new" && !startPage; });
     }
 
     function install() {
@@ -249,7 +259,7 @@ ApplicationWindow {
                         }
                         Repeater {
                             model: [[qsTr("Add apps"), qsTr("hand-picked groups, each app explained when you point at it")],
-                                    [qsTr("App icons"), qsTr("your icons in the theme's colours (coming next)")],
+                                    [qsTr("App icons"), qsTr("your icons in the theme's colours, if you like")],
                                     [qsTr("More apps"), qsTr("search all of Flathub")],
                                     [qsTr("Your apps"), qsTr("everything installed, removed the way it came in")]]
                             RowLayout {
@@ -316,18 +326,14 @@ ApplicationWindow {
                 }
             }
 
-            // ---- App icons (next version) ----
-            ColumnLayout {
+            // ---- App icons ----
+            IconsPage {
+                id: iconsPage
                 anchors.fill: parent
                 anchors.margins: win.m
                 visible: win.cur.kind === "icons"
-                spacing: win.gap
-                Label { text: qsTr("App icons"); font.pixelSize: Math.round(24 * win.s); font.weight: Font.DemiBold }
-                Label {
-                    Layout.fillWidth: true; wrapMode: Text.WordWrap; opacity: 0.8
-                    text: qsTr("Coming with the next PTLA-portal version: give your app icons the theme's colours – Original or Theme colours, for all apps or the ones you choose, each in its own style (Shaded, Flat, Inverted, Two accents, Hue shift, Soft mono). Only your own copy on this computer is tinted; the apps and their logos stay as they are.")
-                }
-                Item { Layout.fillHeight: true }
+                win: win
+                onVisibleChanged: if (visible) load()
             }
 
             // ---- More apps: Flathub search ----
@@ -481,7 +487,7 @@ ApplicationWindow {
                 Label { text: qsTr("Your apps"); font.pixelSize: Math.round(24 * win.s); font.weight: Font.DemiBold }
                 Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; opacity: 0.8
                         text: qsTr("Everything installed on this computer, once, with how it got there – also apps from Discover. Remove an app the way it came in. Apps that are part of the system image stay; hide them from the menu in KDE's menu editor.") }
-                CheckBox { id: alsoData; text: qsTr("Also delete settings and data when removing a Flatpak"); checked: false }
+                CheckBox { id: alsoData; text: qsTr("Also delete settings and data when removing (Flatpaks, Podman services)"); checked: false }
                 ListView {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -499,8 +505,17 @@ ApplicationWindow {
                         RowLayout {
                             anchors.fill: parent
                             anchors.margins: Math.round(8 * win.s)
-                            Image { source: modelData.icon ? "file://" + modelData.icon : ""; sourceSize: Qt.size(64, 64)
-                                    Layout.preferredWidth: Math.round(34 * win.s); Layout.preferredHeight: Layout.preferredWidth }
+                            Item {
+                                Layout.preferredWidth: Math.round(34 * win.s); Layout.preferredHeight: Layout.preferredWidth
+                                Image { anchors.fill: parent; visible: !!modelData.icon
+                                        source: modelData.icon ? "file://" + modelData.icon : ""; sourceSize: Qt.size(64, 64) }
+                                Rectangle {
+                                    anchors.fill: parent; visible: !modelData.icon
+                                    radius: width * 0.22; color: win.tint(sp.highlight, 0.22)
+                                    Label { anchors.centerIn: parent; text: (modelData.name || "?").charAt(0).toUpperCase()
+                                            font.pixelSize: parent.height * 0.5; font.weight: Font.DemiBold }
+                                }
+                            }
                             ColumnLayout {
                                 Layout.fillWidth: true; spacing: 0
                                 Label { text: modelData.name; font.weight: Font.DemiBold }

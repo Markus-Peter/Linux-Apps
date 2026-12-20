@@ -13,6 +13,8 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 
+#include "icontint.h"
+
 class Runner : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString libexec READ libexec CONSTANT)
@@ -63,6 +65,12 @@ int main(int argc, char *argv[]) {
     app.setApplicationDisplayName(QStringLiteral("PTLA-portal"));
     app.setDesktopFileName(QStringLiteral("io.github.markuspeter.PTLA"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-software-install")));
+    // --retint: redraw the tinted app icons in the current colours (the shell calls this after a
+    // theme or accent change); no window
+    if (app.arguments().contains(QStringLiteral("--retint"))) {
+        IconTinter t;
+        return t.retint() ? 0 : 0;
+    }
     // --first-login (the autostart entry): open by itself only until the welcome was seen once
     const bool firstLogin = app.arguments().contains(QStringLiteral("--first-login"));
     if (firstLogin) {
@@ -95,6 +103,8 @@ int main(int argc, char *argv[]) {
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("runner"), &runner);
     engine.rootContext()->setContextProperty(QStringLiteral("firstLogin"), firstLogin);
+    IconTinter tinter;
+    engine.rootContext()->setContextProperty(QStringLiteral("tinter"), &tinter);
     const QString dir = qEnvironmentVariable("PTLA_QML_DIR");         // for trying from a checkout
     engine.load(dir.isEmpty() ? QUrl(QStringLiteral("qrc:/qml/Main.qml"))
                               : QUrl::fromLocalFile(dir + QStringLiteral("/Main.qml")));

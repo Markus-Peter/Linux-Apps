@@ -1,0 +1,460 @@
+"""PTLA-portal – the install ways beyond Flatpak / Homebrew / home installs (2026-12-20):
+
+  appimage   from a GitHub release (sha256 = GitHub's asset digest or the release's checksum file)
+             or a vendor's fixed URL; Gear Lever integrates it (menu entry, updates)
+  script     a vendor's official installer, saved to a file first and run without a terminal
+             (stdin closed, so every question it asks is answered "no")
+  npm        a global npm package into ~/.local, with Homebrew's Node
+  quadlet    an official container image as the user's own Podman service (Podman Quadlet)
+
+Everything goes into the home folder; nothing asks for the admin password.
+Every step prints "@@app <key> line <text>" so the window shows it.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+HOME = Path.home()
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "avola"
+APPS = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "applications"
+QUADLETS = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "containers/systemd"
+RECORD = STATE / "ptla-installed.json"
+APPIMAGES = HOME / "AppImages"                       # Gear Lever's default folder
+GEARLEVER = "it.mijorus.gearlever"
+BREW_BIN = Path("/home/linuxbrew/.linuxbrew/bin")
+UA = {"User-Agent": "PTLA-portal (Avola OS)", "Accept": "application/vnd.github+json"}
+
+
+def say(key, state, text=""):
+    print(f"@@app {key} {state} {text}", flush=True)
+
+
+def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
+    """Run a command, pass each output line on; returns the exit code."""
+    try:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                             errors="replace", bufsize=1, stdin=stdin, env=env)
+    except OSError as e:
+        say(key, "line", str(e))
+        return 127
+    last = ""
+    for raw in p.stdout:
+        for line in raw.replace("\r", "\n").splitlines():
+            line = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", line).strip()
+            if line and line != last:
+                last = line
+                say(key, "line", line[-160:])
+    return p.wait()
+
+
+# --- PTLA's own record of what it installed these ways -----------------------------------------
+def record():
+    try:
+        return json.loads(RECORD.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def remember(key, info):
+    r = record()
+    if info is None:
+        r.pop(key, None)
+    else:
+        r[key] = info
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = RECORD.with_suffix(".tmp")
+    tmp.write_text(json.dumps(r, indent=1) + "\n")
+    tmp.replace(RECORD)
+
+
+# --- Gear Lever --------------------------------------------------------------------------------
+def gearlever(*args):
+    return ["flatpak", "run", GEARLEVER, *args]
+
+
+def has_gearlever():
+    return shutil.which("flatpak") and subprocess.run(
+        ["flatpak", "info", GEARLEVER], capture_output=True).returncode == 0
+
+
+def gearlever_list():
+    """[{name, path, desktop_id}] of every integrated AppImage (Gear Lever's own list)."""
+    if not has_gearlever():
+        return []
+    try:
+        r = subprocess.run(gearlever("--list-installed", "--json"), capture_output=True, text=True, timeout=60)
+        start = r.stdout.find("{")
+        return json.loads(r.stdout[start:]).get("installed", []) if start >= 0 else []
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return []
+
+
+def fuse2():
+    """Old-style AppImages (Electron's) need libfuse.so.2; Avola mini may not have it."""
+    for d in ("/usr/lib64", "/usr/lib", "/lib64"):
+        if Path(d, "libfuse.so.2").exists():
+            return True
+    return False
+
+
+# --- downloading ------------------------------------------------------------------------------
+def fetch_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def download(url, dest, key, label="Downloading"):
+    """Download with progress lines; returns the sha256 of what arrived."""
+    h = hashlib.sha256()
+    req = urllib.request.Request(url, headers={"User-Agent": UA["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=60) as r, open(dest, "wb") as f:
+        total = int(r.headers.get("Content-Length") or 0)
+        got, last = 0, 0.0
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            f.write(chunk)
+            h.update(chunk)
+            got += len(chunk)
+            now = time.monotonic()
+            if now - last > 0.7:
+                last = now
+                mb = got / 1e6
+                say(key, "line", f"{label} · {mb:.0f} MB" + (f" of {total / 1e6:.0f} MB · {got * 100 // total} %" if total else ""))
+    return h.hexdigest()
+
+
+ARCH_BAD = re.compile(r"(aarch64|arm64|armhf|armv7|i386|i686)", re.I)
+ARCH_GOOD = re.compile(r"(x86[_-]64|amd64|x64)", re.I)
+
+
+def pick_asset(assets, pattern=None):
+    imgs = [a for a in assets if a.get("name", "").lower().endswith(".appimage")
+            and not ARCH_BAD.search(a["name"])]
+    if pattern:
+        imgs = [a for a in imgs if re.search(pattern, a["name"])] or imgs
+    imgs.sort(key=lambda a: (not ARCH_GOOD.search(a["name"]), len(a["name"])))
+    return imgs[0] if imgs else None
+
+
+def github_release(repo, pattern=None):
+    """The newest release of repo that has a Linux x86-64 AppImage (stable first, else the newest
+    pre-release). Returns (release, asset)."""
+    try:
+        rel = fetch_json(f"https://api.github.com/repos/{repo}/releases/latest")
+        a = pick_asset(rel.get("assets", []), pattern)
+        if a:
+            return rel, a
+    except Exception:
+        pass
+    for rel in fetch_json(f"https://api.github.com/repos/{repo}/releases?per_page=15"):
+        if rel.get("draft"):
+            continue
+        a = pick_asset(rel.get("assets", []), pattern)
+        if a:
+            return rel, a
+    return None, None
+
+
+def expected_sha(rel, asset):
+    """sha256 GitHub keeps for every uploaded file (asset "digest"), else the release's own
+    checksum file (SHA256SUMS, *.sha256, checksums.txt)."""
+    d = asset.get("digest") or ""
+    if d.startswith("sha256:"):
+        return d.split(":", 1)[1].lower(), "GitHub's checksum of the release file"
+    for a in rel.get("assets", []):
+        n = a["name"].lower()
+        if n in (asset["name"].lower() + ".sha256", asset["name"].lower() + ".sha256sum") or \
+                re.search(r"(sha256sums|checksums?)(\.txt)?$", n):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(
+                        a["browser_download_url"], headers={"User-Agent": UA["User-Agent"]}), timeout=30) as r:
+                    txt = r.read().decode(errors="replace")
+            except Exception:
+                continue
+            for line in txt.splitlines():
+                m = re.match(r"([0-9a-fA-F]{64})\s+\*?(.+)$", line.strip())
+                if m and (m.group(2).strip() == asset["name"] or n.endswith(".sha256")):
+                    return m.group(1).lower(), f"the release's {a['name']}"
+            m = re.search(r"\b([0-9a-fA-F]{64})\b", txt)
+            if m and n.endswith((".sha256", ".sha256sum")):
+                return m.group(1).lower(), f"the release's {a['name']}"
+    return None, None
+
+
+def update_url(repo, name):
+    """Gear Lever's GitHub update source: the file name with the version replaced by *."""
+    pat = re.sub(r"v?\d+(?:\.\d+)+(?:-(?:rc|beta|alpha|pre|nightly)[0-9A-Za-z.]*)?", "*", name)
+    return f"https://github.com/{repo}/releases/download/*/{pat}"
+
+
+def integrate(path, key, upd=None):
+    cmd = gearlever("--integrate", str(path), "-y", "--replace")
+    if upd:
+        cmd += ["--update-url", upd]
+    return run(cmd, key)
+
+
+def find_integrated(before, name_hint):
+    """The Gear Lever entry that is new (or matches the app's name)."""
+    now = gearlever_list()
+    old = {e.get("path") for e in before}
+    new = [e for e in now if e.get("path") not in old]
+    if new:
+        return new[0]
+    hint = re.sub(r"[^a-z0-9]", "", name_hint.lower())
+    for e in now:
+        if hint and hint in re.sub(r"[^a-z0-9]", "", (e.get("name") or "").lower() + Path(e.get("path", "")).name.lower()):
+            return e
+    return None
+
+
+def no_fuse_fix(entry, key):
+    """Without FUSE 2: the menu entry runs the AppImage by unpacking it each start (slower, but it
+    starts). Only the Exec lines of the entry Gear Lever wrote are changed."""
+    if fuse2() or not entry or not entry.get("desktop_id"):
+        return
+    f = APPS / entry["desktop_id"]
+    if not f.is_file():
+        return
+    txt = f.read_text()
+    new = re.sub(r"^Exec=(?!env APPIMAGE_EXTRACT_AND_RUN)", "Exec=env APPIMAGE_EXTRACT_AND_RUN=1 ", txt, flags=re.M)
+    if new != txt:
+        f.write_text(new)
+        say(key, "line", "No FUSE 2 on this system – the app unpacks itself at each start (a little slower)")
+
+
+def install_appimage(key, a, w):
+    name = a["name"]
+    if not has_gearlever():
+        say(key, "line", "Gear Lever is missing – installing it first")
+        if run(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", GEARLEVER], key):
+            return 1, "Gear Lever could not be installed"
+    APPIMAGES.mkdir(parents=True, exist_ok=True)
+    tmpdir = APPIMAGES / ".ptla-download"
+    tmpdir.mkdir(exist_ok=True)
+    note = ""
+    if w.get("repo"):
+        say(key, "line", f"Looking up the newest release of {w['repo']}")
+        try:
+            rel, asset = github_release(w["repo"], w.get("asset"))
+        except Exception as e:
+            return 1, f"GitHub didn't answer ({e})"
+        if not asset:
+            return 1, "the newest releases have no Linux AppImage"
+        want, how = expected_sha(rel, asset)
+        if not want:
+            return 1, "the release publishes no checksum – not installed"
+        dest = tmpdir / asset["name"]
+        got = download(asset["browser_download_url"], dest, key)
+        if got != want:
+            dest.unlink(missing_ok=True)
+            return 1, "checksum does not match – the download was deleted"
+        say(key, "line", f"Checksum OK ({how}) · {rel.get('tag_name', '')}")
+        upd = update_url(w["repo"], asset["name"])
+        version = rel.get("tag_name", "")
+    else:
+        dest = tmpdir / (w.get("file") or re.sub(r"[^A-Za-z0-9]+", "-", name) + ".AppImage")
+        download(w["url"], dest, key)
+        note = w.get("note", "")
+        upd, version = w.get("update_url"), ""
+    dest.chmod(0o755)
+    before = gearlever_list()
+    code = integrate(dest, key, upd)
+    shutil.rmtree(tmpdir, ignore_errors=True)
+    if code:
+        return code, "Gear Lever could not add it"
+    entry = find_integrated(before, name)
+    no_fuse_fix(entry, key)
+    remember(key, {"way": "appimage", "name": name, "path": (entry or {}).get("path", ""),
+                   "version": version, "source": w.get("repo") or w.get("url")})
+    return 0, note or "in the app menu · Gear Lever keeps it updated"
+
+
+# --- official installer scripts ---------------------------------------------------------------
+def expand(p):
+    return Path(os.path.expanduser(p)) if p else None
+
+
+def install_script(key, a, w):
+    tmp = STATE / f".ptla-{key}-installer.sh"
+    STATE.mkdir(parents=True, exist_ok=True)
+    say(key, "line", f"Getting the official installer from {w['url'].split('/')[2]}")
+    download(w["url"], tmp, key, "Getting the installer")
+    env = dict(os.environ)
+    for k, v in (w.get("env") or {}).items():
+        env[k] = os.path.expanduser(v)
+        if k.endswith("_DIR"):
+            Path(env[k]).mkdir(parents=True, exist_ok=True)
+    code = run(["bash", str(tmp)], key, env=env)
+    tmp.unlink(missing_ok=True)
+    chk = expand(w.get("path"))
+    ok = (chk.exists() if chk else False) or (w.get("check") and shutil.which(w["check"])) or \
+        (w.get("check") and (HOME / ".local/bin" / w["check"]).exists())
+    if not ok:
+        return code or 1, "the installer did not finish"
+    remember(key, {"way": "script", "name": a["name"], "check": w.get("check", ""), "path": w.get("path", ""),
+                   "remove": w.get("remove", [])})
+    return 0, w.get("note", "")
+
+
+# --- npm with Homebrew's Node ------------------------------------------------------------------
+def install_npm(key, a, w):
+    brew = BREW_BIN / "brew"
+    if not brew.exists():
+        return 1, "needs Homebrew first"
+    if not (BREW_BIN / "npm").exists():
+        say(key, "line", "Installing Node.js with Homebrew")
+        if run([str(brew), "install", "node"], key):
+            return 1, "Node.js could not be installed"
+    env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
+    cmd = [str(BREW_BIN / "npm"), "install", "-g", "--prefix", str(HOME / ".local"), w["package"]] + w.get("args", [])
+    code = run(cmd, key, env=env)
+    if code or not (HOME / ".local/bin" / w["check"]).exists():
+        return code or 1, "npm could not install it"
+    remember(key, {"way": "npm", "name": a["name"], "package": w["package"].split("@latest")[0],
+                   "check": w["check"]})
+    return 0, w.get("note", "")
+
+
+# --- Podman Quadlets ---------------------------------------------------------------------------
+def quadlet_text(a, w):
+    lines = ["# Written by PTLA-portal – " + a["name"] + " as your own Podman service.",
+             "# Remove it in PTLA-portal → Your apps (or delete this file and run",
+             "# systemctl --user daemon-reload).",
+             "[Unit]", f"Description={a['name']} (PTLA-portal)", "",
+             "[Container]", f"Image={w['image']}", f"ContainerName=ptla-{w['unit']}", "AutoUpdate=registry"]
+    lines += [f"PublishPort={p}" for p in w.get("ports", [])]
+    lines += [f"Volume={v}" for v in w.get("volumes", [])]
+    lines += [f"Environment={e}" for e in w.get("env", [])]
+    if w.get("network"):
+        lines.append(f"Network={w['network']}")
+    lines += ["", "[Service]", "Restart=on-failure", "TimeoutStartSec=300", "",
+              "[Install]", "WantedBy=default.target", ""]
+    return "\n".join(lines)
+
+
+def systemctl(*a):
+    return subprocess.run(["systemctl", "--user", *a], capture_output=True, text=True)
+
+
+def install_quadlet(key, a, w):
+    if not shutil.which("podman"):
+        return 1, "needs Podman"
+    say(key, "line", f"Getting {w['image']}")
+    if run(["podman", "pull", w["image"]], key):
+        return 1, "the container image could not be downloaded"
+    QUADLETS.mkdir(parents=True, exist_ok=True)
+    (QUADLETS / f"ptla-{w['unit']}.container").write_text(quadlet_text(a, w))
+    systemctl("daemon-reload")
+    r = systemctl("start", f"ptla-{w['unit']}.service")
+    if r.returncode:
+        say(key, "line", (r.stderr or r.stdout).strip()[-160:])
+        return 1, "the service did not start"
+    if w.get("open"):                                  # a menu entry that opens its page
+        APPS.mkdir(parents=True, exist_ok=True)
+        (APPS / f"ptla-web-{key}.desktop").write_text(
+            "[Desktop Entry]\nType=Application\n"
+            f"Name={a['name']}\nComment={a.get('summary', '')}\n"
+            f"Exec=xdg-open {w['open']}\nIcon=internet-web-browser\nCategories=Network;Development;\n"
+            "X-PTLA=quadlet\n")
+    remember(key, {"way": "quadlet", "name": a["name"], "unit": w["unit"], "volumes": w.get("volumes", [])})
+    return 0, f"running · opens at {w['open']}" if w.get("open") else "running"
+
+
+# --- what is installed / removing --------------------------------------------------------------
+def installed_by_way(key, w, gl=None):
+    m = w.get("method")
+    rec = record().get(key)
+    if m == "appimage":
+        if rec and rec.get("path") and Path(rec["path"]).exists():
+            return True
+        gl = gl if gl is not None else gearlever_list()
+        hint = re.sub(r"[^a-z0-9]", "", (w.get("match") or key).lower())
+        return any(hint and hint in re.sub(r"[^a-z0-9]", "", (e.get("name") or "").lower() + Path(e.get("path", "")).name.lower())
+                   for e in gl)
+    if m == "script":
+        p = expand(w.get("path"))
+        return bool((p and p.exists()) or (w.get("check") and ((HOME / ".local/bin" / w["check"]).exists()
+                                                              or shutil.which(w["check"]))))
+    if m == "npm":
+        return (HOME / ".local/bin" / w["check"]).exists()
+    if m == "quadlet":
+        return (QUADLETS / f"ptla-{w['unit']}.container").exists()
+    return False
+
+
+def your_apps(names):
+    """Your apps entries for these ways (Gear Lever's whole list, so AppImages added outside PTLA
+    show too)."""
+    res = []
+    for e in gearlever_list():
+        res.append({"kind": "appimage", "id": e.get("path", ""), "name": e.get("name") or Path(e.get("path", "")).stem,
+                    "how": "AppImage · Gear Lever" + (f" · {e['current_version']}" if e.get("current_version") else ""),
+                    "icon": "", "removable": True, "data": False})
+    for key, r in record().items():
+        if r.get("way") == "script" and (expand(r.get("path")) or Path("/nonexistent")).exists() or \
+                r.get("way") == "script" and r.get("check") and (HOME / ".local/bin" / r["check"]).exists():
+            res.append({"kind": "script", "id": key, "name": r["name"], "how": "Home install · official installer",
+                        "icon": "", "removable": True, "data": False})
+        elif r.get("way") == "npm" and (HOME / ".local/bin" / r["check"]).exists():
+            res.append({"kind": "npm", "id": key, "name": r["name"], "how": "npm · Homebrew's Node · in ~/.local",
+                        "icon": "", "removable": True, "data": False})
+        elif r.get("way") == "quadlet" and (QUADLETS / f"ptla-{r['unit']}.container").exists():
+            act = systemctl("is-active", f"ptla-{r['unit']}.service").stdout.strip()
+            res.append({"kind": "quadlet", "id": key, "name": r["name"],
+                        "how": f"Podman service · {'running' if act == 'active' else act or 'stopped'}",
+                        "icon": "", "removable": True, "data": True})
+    return res
+
+
+def remove(kind, ident, data=False):
+    if kind == "appimage":
+        r = subprocess.run(gearlever("--remove", ident, "--delete", "-y"), capture_output=True, text=True)
+        print((r.stdout + r.stderr).strip()[-300:])
+        for k, rec in list(record().items()):
+            if rec.get("path") == ident:
+                remember(k, None)
+        return r.returncode
+    rec = record().get(ident) or {}
+    if kind == "script":
+        for p in rec.get("remove", []) or []:
+            p = expand(p)
+            if p and p.is_dir():
+                shutil.rmtree(p, ignore_errors=True)
+            elif p:
+                p.unlink(missing_ok=True)
+        if rec.get("check"):
+            (HOME / ".local/bin" / rec["check"]).unlink(missing_ok=True)
+        remember(ident, None)
+        return 0
+    if kind == "npm":
+        env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
+        r = subprocess.run([str(BREW_BIN / "npm"), "uninstall", "-g", "--prefix", str(HOME / ".local"),
+                            rec.get("package", ident)], capture_output=True, text=True, env=env)
+        print((r.stdout + r.stderr).strip()[-300:])
+        if r.returncode == 0:
+            remember(ident, None)
+        return r.returncode
+    if kind == "quadlet":
+        unit = rec.get("unit", ident)
+        systemctl("stop", f"ptla-{unit}.service")
+        (QUADLETS / f"ptla-{unit}.container").unlink(missing_ok=True)
+        systemctl("daemon-reload")
+        (APPS / f"ptla-web-{ident}.desktop").unlink(missing_ok=True)
+        if data:
+            for v in rec.get("volumes", []):
+                vol = v.split(":")[0]
+                if vol and "/" not in vol:
+                    subprocess.run(["podman", "volume", "rm", "-f", vol], capture_output=True)
+        remember(ident, None)
+        return 0
+    print("can't remove this here")
+    return 1

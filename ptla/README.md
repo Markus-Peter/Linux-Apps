@@ -8,7 +8,8 @@ of Flathub. "Portal is Avola's home for apps." The name pairs with AVOLA (A Vaul
 "first-boot helper" name is gone everywhere). Technical id stays `ptla` (folder `ptla/`, command `ptla`,
 desktop file `io.github.markuspeter.PTLA`), so nothing that builds on it has to change.
 
-**Status (2026-12-20): version 1 built** (Markus 16:50: "build the first part"). Design "PTLA-portal – design"
+**Status (2026-12-20): version 2 built** – every catalogue app installs, App icons work (see below).
+Version 1 built (Markus 16:50: "build the first part"). Design "PTLA-portal – design"
 (all pages, every theme): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
 App list "PTLA-portal – app list" (sheet): https://claude.ai/artifact/M7bM78AwA6DfdhfQEKGeq3 · catalogue page "PTLA-portal": https://claude.ai/artifact/JkCz4Cwd28BT8QVnf6HUAs
 Decisions and build notes: project doc `claude/welcome-helper-windows-apps-handover.md`.
@@ -56,25 +57,46 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
   is copied to `~/.local/share/applications/` – the menu entry shows at once.
 - A home install the image's `avola-app` doesn't know yet reads "Comes with the next Avola image".
 
-### Version 1 – not yet (greyed with "Comes with the next PTLA-portal version")
-- AppImages:
-  - ArtCraft;
-  - SolidCraft, Open CAD Studio, MitCad;
-  - WinBoat, WinPodX;
-  - LM Studio, ComfyUI, AnythingLLM.
-- OpenClaw (npm), Hermes Agent (installer), n8n / Open WebUI (Podman Quadlets).
-- App icons tinting (`tools/icon-tint.py` is the prototype).
-- "Switch to …", the watcher for new installs, the after-switch check.
-- **Decided (Markus 2026-12-20):**
-  - **GitHub Desktop → GitHub Desktop Plus** (`org.desktop_plus.desktop-plus`, an up-to-date fork), because
-    Flathub no longer maintains the GitHub Desktop Flatpak.
-  - **Sublime Text:** a home install like VS Code (`avola-app` entry `sublime-text`, Sublime HQ's own
-    download), because its Flatpak is no longer maintained.
-  - **The image's "… – click to install" menu entries go:** PTLA-portal is the one place for adding apps.
-- **Renamed on Flathub:**
-  - Minder → `io.github.phase1geo.minder`;
-  - OrcaSlicer → `com.orcaslicer.OrcaSlicer`;
-  - Lychee Slicer → `io.mango3d.LycheeSlicer`.
+### Version 2 (2026-12-20 evening, Markus: "finish it") – every app installs
+Nothing in the catalogue is greyed for "next version" any more. New ways (`libexec/ways.py`):
+
+| Way | What it does | Apps |
+|---|---|---|
+| `appimage` + `repo` | newest GitHub release with a Linux x86-64 AppImage (stable first, else the newest pre-release); **sha256 = GitHub's digest of the file** (or the release's checksum file) – no checksum, no install; Gear Lever integrates it (`--integrate -y --replace --update-url …/releases/download/*/<name with * for the version>`) | the 15 ArtCraft apps + ArtCraft Launcher (`storytold/*`), SolidCraft (`tangency-labs/solidcraft`), Open CAD Studio (`HakanSeven12/OpenCADStudio`), MitCad (`mitcad/Mitcad`), WinBoat (`TibixDev/winboat`), WinPodX (`kernalix7/winpodx`), ComfyUI (`Comfy-Org/Comfy-Desktop`) |
+| `appimage` + `url` | the vendor's fixed HTTPS download (no checksum published – said so in the card) | LM Studio |
+| `script` | the vendor's installer, saved to a file and run with stdin closed (every question → "no") | AnythingLLM (its installer checks its own checksum; into `~/AppImages`), Hermes Agent (`hermesagent.com/install.sh`) |
+| `npm` | `npm install -g --prefix ~/.local` with Homebrew's Node (installed first) | OpenClaw (then `openclaw onboard --install-daemon` in a terminal) |
+| `quadlet` | `podman pull`, a Quadlet `~/.config/containers/systemd/ptla-<unit>.container` (AutoUpdate=registry, starts at login), a menu entry that opens its page | n8n (`localhost:5678`), Open WebUI (`localhost:3000`, host network, talks to Ollama) |
+
+- **No FUSE 2** (`libfuse.so.2` missing – Avola mini today): Gear Lever's menu entry gets
+  `env APPIMAGE_EXTRACT_AND_RUN=1`, so old-style AppImages still start (they unpack each start). The
+  build chat's proposal to add `fuse` + `fuse-libs` to mini makes that unnecessary.
+- **Your apps** also lists every Gear Lever AppImage (also ones added outside PTLA – Gear Lever's own
+  list), installer apps, npm apps and Podman services (with running/stopped); removes each the way
+  it came in (Gear Lever `--remove --delete`, npm uninstall, stop + remove the Quadlet; the data
+  volume only with "Also delete settings and data").
+- PTLA's own record: `~/.local/state/avola/ptla-installed.json`.
+- **`ptla --page <mine|icons|more|review|group title>`** opens on that page.
+
+### App icons (version 2)
+- Original | Theme colours; All apps | Choose …; a drop-down per app: Shaded (default), Flat, Inverted,
+  Two accents, Hue shift, Soft mono; a live preview (original → tinted) on every card.
+- C++ (`src/icontint.*`, port of `tools/icon-tint.py`): renders each app's icon from the user's own icon
+  theme, tints it, writes `~/.local/share/icons/Avola-Tinted-A|B` (32–256 px, `Inherits=` the user's
+  theme), switches KDE's icon setting with KDE's `plasma-changeicons`. Menu entries that name their icon
+  by a full path (Gear Lever's AppImages) get `Icon=ptla-tint-<id>` with the old value kept in
+  `X-PTLA-OriginalIcon` (a system entry gets a user copy, as KDE's menu editor does).
+  "Original" puts everything back and switches to the user's theme again.
+- Second accent: Avola's partner colour (`avola-partner json`), else the opposite hue.
+- Choices: `~/.local/state/avola/icons.json`. **`ptla --retint`** redraws in the current colours – the
+  shell's `avola-colours` runs it after every theme / accent change.
+
+### Still to come
+- "Switch to …" (move an app from one way to another with its settings), the watcher that notices a
+  second copy installed outside PTLA, the check after an edition switch (`ptla --page mine`).
+- **Renamed on Flathub (done):** Minder → `io.github.phase1geo.minder`; OrcaSlicer → `com.orcaslicer.OrcaSlicer`;
+  Lychee Slicer → `io.mango3d.LycheeSlicer`. **Decided 20 Dec:** GitHub Desktop → GitHub Desktop Plus;
+  Sublime Text → home install; the image's "click to install" entries are gone.
 
 ### Build and install
 ```
@@ -183,12 +205,13 @@ bird are not Firefox, Thunderbird or Brave).
 - **Security:** system-wide changes only through polkit with the admin password every time
   (system Flatpaks use Flatpak's own prompt, as in Discover). No "allow without asking".
 
-## Catalogue format (to finish when building)
-
-Each app in `pages.json` gets: `id` (one per app, used for the duplicate check), `ways` (all
-known install ways with how to detect each: `rpm`, `flatpak:<id>`, `home:<avola-app id>`,
-`appimage:<repo>`, `distrobox:<exported name>`, `brew:<formula>`), `install` (the way PTLA uses),
-`needs` (`edition: dx`, `commands`, `why` – already filled in for the dx-only apps), optional `prefer` per edition.
+## Catalogue format
+`pages.json` format 2: per app `name`, `badge`, `summary`, `source`, `hover` (what, pro, con, how),
+optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps, by name), and `way`:
+`flatpak` (`id`), `home` (`id`), `brew-setup`, `brew` (`formula`), `script` (`url`, `check` | `path`,
+`env`, `remove`, `note`), `webapp` (`url`), `dropbox`, `image` (`command`, `package`), `appimage`
+(`repo` [+ `asset` regex] | `url` [+ `file`, `update_url`, `note`], `match`), `npm` (`package`,
+`args`, `check`, `note`), `quadlet` (`image`, `unit`, `ports`, `volumes`, `env`, `network`, `open`).
 
 ## Install (later)
 

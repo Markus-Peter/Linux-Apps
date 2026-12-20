@@ -24,6 +24,8 @@ from pathlib import Path
 
 HOME = Path.home()
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))       # ways.py next to it (root-owned /usr/libexec/ptla when installed)
+import ways  # noqa: E402
 DATA = Path(os.environ.get("PTLA_DATA") or "/usr/share/ptla")
 if not (DATA / "catalogue/pages.json").exists():                  # a checkout: libexec/../
     DATA = HERE.parent
@@ -145,12 +147,14 @@ def state_of(a, have):
         installed = Path(BREW).exists()
     elif m == "brew":
         installed = w["formula"] in have["brew"]
-    elif m == "script":
-        installed = claude_code() if w.get("check") == "claude" else bool(shutil.which(w.get("check", "")))
+    elif m == "script" and w.get("check") == "claude":
+        installed = claude_code()
     elif m == "webapp":
         installed = slug(a["name"]) in have["web"]
     elif m == "dropbox":
         installed = (HOME / ".dropbox-dist").is_dir()
+    elif m in ("appimage", "script", "npm", "quadlet") and not (m == "script" and w.get("check") == "claude"):
+        installed = ways.installed_by_way(slug(a["name"]), w, have.get("gl"))
     elif m == "image":
         # part of the image: its command, or its rpm (VM 2026-12-20: Proton VPN on dx showed no state)
         installed = bool(w.get("command") and shutil.which(w["command"])) or \
@@ -167,6 +171,8 @@ def state_of(a, have):
         return False, False, "soon:Comes with the next Avola image (its home installer). Update the system, then it can be ticked."
     if m in ("brew-setup",) and not shutil.which("avola-brew"):
         return False, False, "later:needs Avola's avola-brew"
+    if m == "quadlet" and not shutil.which("podman"):
+        return False, False, "later:needs Podman"
     if m == "flatpak" and not shutil.which("flatpak"):
         return False, False, "later:Flatpak is not installed"
     return False, True, ""
@@ -176,7 +182,7 @@ def status():
     cfg = config()
     known = home_known()
     have = {"flatpak": flatpaks(), "home": {k: v for k, v in known.items() if v not in ("", "-")},
-            "known": known, "brew": brew_formulae(), "web": webapps()}
+            "known": known, "brew": brew_formulae(), "web": webapps(), "gl": ways.gearlever_list()}
     cat = catalogue()
     pages = []
     for p in cat["pages"]:
@@ -311,10 +317,19 @@ def install_one(key):
             say(key, "failed", "needs Homebrew first")
             return False
         code = stream([BREW, "install", w["formula"]], key)
-    elif m == "script":
+    elif m == "script" and w.get("check") == "claude":
         code = stream(["bash", "-c", f"set -o pipefail; curl -fsSL {w['url']} | bash"], key)
-        if w.get("check") == "claude":
-            code = 0 if claude_code() else (code or 1)
+        code = 0 if claude_code() else (code or 1)
+    elif m in ("appimage", "script", "npm", "quadlet"):
+        fn = {"appimage": ways.install_appimage, "script": ways.install_script,
+              "npm": ways.install_npm, "quadlet": ways.install_quadlet}[m]
+        try:
+            code, note = fn(key, a, w)
+        except Exception as e:                     # network errors and the like: say what happened
+            code, note = 1, str(e)[:160]
+        if code:
+            say(key, "failed", note or f"stopped (code {code})")
+            return False
     elif m == "webapp":
         code, note = install_webapp(a, w["url"])
     elif m == "dropbox":
@@ -342,7 +357,7 @@ def install(keys):
             order.append(k)
     known = home_known()
     have = {"flatpak": flatpaks(), "home": {k: v for k, v in known.items() if v not in ("", "-")},
-            "known": known, "brew": brew_formulae(), "web": webapps()}
+            "known": known, "brew": brew_formulae(), "web": webapps(), "gl": ways.gearlever_list()}
     ok = True
     skip = set()
     for k in order:
@@ -396,6 +411,7 @@ def installed():
     for key, (name, f) in webapps().items():
         res.append({"kind": "webapp", "id": key, "name": name, "how": "Web app · a menu entry",
                     "icon": "", "removable": True, "data": False})
+    res += ways.your_apps(names)
     # the same app twice (e.g. Flatpak and home install)
     seen = {}
     for r in res:
@@ -420,6 +436,8 @@ def remove(kind, app_id, data=False):
     if kind == "webapp":
         (APPS / f"ptla-web-{app_id}.desktop").unlink(missing_ok=True)
         return 0
+    if kind in ("appimage", "script", "npm", "quadlet"):
+        return ways.remove(kind, app_id, data)
     if kind == "claude-code":
         (HOME / ".local/bin/claude").unlink(missing_ok=True)
         shutil.rmtree(HOME / ".local/share/claude", ignore_errors=True)

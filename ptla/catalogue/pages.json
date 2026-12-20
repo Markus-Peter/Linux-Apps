@@ -1,6 +1,6 @@
 {
  "format": 2,
- "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README. Format 2 (2026-12-20, PTLA-portal app v1): every app has 'way' – how PTLA installs it: flatpak (id), home (avola-app id), brew-setup, brew (formula), script (official installer url + the command it gives), webapp (url), dropbox, image (part of the image, command), later (not in v1; why). The old free-text install notes are 'installNote'. 2026-12-20 20:10: Bluefin dx apps added (restic, rclone, BorgBackup, tmux, gum, numactl, podman-tui, fastfetch, wl-clipboard via Homebrew; Flatpak Builder, Piper); 'image' ways may name the rpm 'package' (installed = the command or the package).",
+ "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README. Format 2 (2026-12-20, PTLA-portal app v1): every app has 'way' – how PTLA installs it: flatpak (id), home (avola-app id), brew-setup, brew (formula), script (official installer url + the command it gives), webapp (url), dropbox, image (part of the image, command), later (not in v1; why). The old free-text install notes are 'installNote'. 2026-12-20 20:10: Bluefin dx apps added (restic, rclone, BorgBackup, tmux, gum, numactl, podman-tui, fastfetch, wl-clipboard via Homebrew; Flatpak Builder, Piper); 'image' ways may name the rpm 'package' (installed = the command or the package). 2026-12-20 21:00: ways appimage (repo|url, Gear Lever), script (installer file, path/check/remove/env), npm (package, check), quadlet (image, unit, ports, volumes, env, network, open).",
  "pages": [
   {
    "title": "Browsers",
@@ -1342,7 +1342,7 @@
    "intro": "",
    "banner": {
     "h": "New, built with AI, early development",
-    "x": "ArtCraft is a new suite of creative and office apps – photo, vector, video, design, documents and CAD. It was built with heavy help from AI and is in early development: try it out and have fun, but expect missing features and bugs, and keep important work in proven apps for now. All apps are installed and updated through the ArtCraft Launcher.",
+    "x": "ArtCraft is a new suite of creative and office apps – photo, vector, video, design, documents and CAD. It was built with heavy help from AI and is in early development: try it out and have fun, but expect missing features and bugs, and keep important work in proven apps for now. PTLA-portal installs each app from ArtCraft's GitHub releases; the ArtCraft Launcher is optional.",
     "tone": "amber"
    },
    "extra": null,
@@ -1352,16 +1352,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Installs and updates them all.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Installs and updates all ArtCraft apps.",
       "pro": "One place for the whole suite.",
       "con": "Early development.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's GitHub release, checked against GitHub's checksum of the file; Gear Lever adds it to the app menu. From the launcher you can install and update every ArtCraft app."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/craft-launcher",
+      "match": "craftlauncher"
      }
     },
     {
@@ -1369,16 +1370,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Photos, like Photoshop.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Photo editing in the style of Photoshop.",
       "pro": "Familiar layout for Photoshop users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/photocraft",
+      "match": "photocraft"
      }
     },
     {
@@ -1386,16 +1388,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Vectors, like Illustrator.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Vector illustration in the style of Illustrator.",
       "pro": "Familiar layout for Illustrator users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/vectorcraft",
+      "match": "vectorcraft"
      }
     },
     {
@@ -1403,16 +1406,17 @@
      "recommended": false,
      "badge": "",
      "summary": "RAW photos, like Lightroom.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "RAW photos and library, like Lightroom.",
       "pro": "Familiar layout for Lightroom users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/lightcraft",
+      "match": "lightcraft"
      }
     },
     {
@@ -1420,16 +1424,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Video, like Premiere.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Video editing, like Premiere.",
       "pro": "Familiar layout for Premiere users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/filmcraft",
+      "match": "filmcraft"
      }
     },
     {
@@ -1437,16 +1442,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Effects, like After Effects.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Motion graphics, like After Effects.",
       "pro": "Familiar layout for After Effects users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/effectcraft",
+      "match": "effectcraft"
      }
     },
     {
@@ -1454,16 +1460,17 @@
      "recommended": false,
      "badge": "",
      "summary": "UI design, like Figma.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Interface design, like Figma.",
       "pro": "Works offline.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/figcraft",
+      "match": "figcraft"
      }
     },
     {
@@ -1471,16 +1478,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Layout, like InDesign.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Page layout, like InDesign.",
       "pro": "Familiar layout for InDesign users.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/designcraft",
+      "match": "designcraft"
      }
     },
     {
@@ -1488,16 +1496,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Materials for 3D.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Materials for 3D scenes.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/materialcraft",
+      "match": "materialcraft"
      }
     },
     {
@@ -1505,16 +1514,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Textures for 3D and games.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Textures for 3D and games.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/texturecraft",
+      "match": "texturecraft"
      }
     },
     {
@@ -1522,16 +1532,17 @@
      "recommended": false,
      "badge": "",
      "summary": "2D animation.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "2D animation.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/anicraft",
+      "match": "anicraft"
      }
     },
     {
@@ -1539,16 +1550,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Documents, like Word.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Documents, like Word.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/wordcraft",
+      "match": "wordcraft"
      }
     },
     {
@@ -1556,16 +1568,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Spreadsheets, like Excel.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Spreadsheets, like Excel.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/gridcraft",
+      "match": "gridcraft"
      }
     },
     {
@@ -1573,16 +1586,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Slides, like PowerPoint.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Slides, like PowerPoint.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/deckcraft",
+      "match": "deckcraft"
      }
     },
     {
@@ -1590,16 +1604,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Edit and sign PDFs.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "Edit and sign PDFs.",
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/pdfcraft",
+      "match": "pdfcraft"
      }
     },
     {
@@ -1607,16 +1622,17 @@
      "recommended": false,
      "badge": "",
      "summary": "2D CAD, like AutoCAD.",
-     "source": "",
+     "source": "GitHub release · checksum checked",
      "hover": {
       "what": "2D CAD, like AutoCAD.",
       "pro": "DWG-style drafting.",
       "con": "Early development, built with AI.",
-      "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+      "how": "AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too)."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "storytold/cadcraft",
+      "match": "cadcraft"
      }
     }
    ]
@@ -1780,8 +1796,10 @@
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "tangency-labs/solidcraft",
+      "asset": "^solidcraft-linux-x86_64\\.AppImage$",
+      "match": "solidcraft"
      }
     },
     {
@@ -1797,8 +1815,10 @@
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "HakanSeven12/OpenCADStudio",
+      "asset": "linux-x86_64\\.AppImage$",
+      "match": "opencadstudio"
      }
     },
     {
@@ -1814,8 +1834,9 @@
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "mitcad/Mitcad",
+      "match": "mitcad"
      }
     }
    ]
@@ -2181,8 +2202,9 @@
       "why": "Runs Windows in a Podman or Docker container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "TibixDev/winboat",
+      "match": "winboat"
      }
     },
     {
@@ -2207,8 +2229,9 @@
       "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
      },
      "way": {
-      "method": "later",
-      "why": "an AppImage from the project's GitHub release, checksum checked"
+      "method": "appimage",
+      "repo": "kernalix7/winpodx",
+      "match": "winpodx"
      }
     }
    ]
@@ -2802,12 +2825,16 @@
       "what": "The best-known desktop app for local AI models.",
       "pro": "Easy model browser, GPU support, local server for other apps.",
       "con": "Closed source (free to use); big models need lots of memory.",
-      "how": "AppImage downloaded from LM Studio, managed by Gear Lever, which keeps it up to date."
+      "how": "LM Studio's AppImage from lmstudio.ai (LM Studio publishes no checksum, so only their own HTTPS download is used). Gear Lever adds it to the app menu and keeps it updated."
      },
      "installNote": "appimage:lmstudio (newest build from LM Studio's download redirect, Gear Lever)",
      "way": {
-      "method": "later",
-      "why": "an AppImage, kept up to date by Gear Lever"
+      "method": "appimage",
+      "url": "https://lmstudio.ai/download/latest/linux/x64?format=AppImage",
+      "file": "LM-Studio-x64.AppImage",
+      "update_url": "https://lmstudio.ai/download/latest/linux/x64?format=AppImage",
+      "match": "lmstudio",
+      "note": "from lmstudio.ai over HTTPS – LM Studio publishes no checksum"
      }
     },
     {
@@ -2890,8 +2917,13 @@
      ],
      "installNote": "npm -g openclaw with Homebrew's node, prefix in home; gateway as systemd user unit",
      "way": {
-      "method": "later",
-      "why": "an npm package with Homebrew's Node"
+      "method": "npm",
+      "package": "openclaw@latest",
+      "args": [
+       "--allow-scripts=openclaw"
+      ],
+      "check": "openclaw",
+      "note": "set it up in a terminal: openclaw onboard --install-daemon"
      }
     },
     {
@@ -2904,12 +2936,17 @@
       "what": "Open-source agent that remembers, learns skills and runs scheduled tasks.",
       "pro": "MIT licence; works with many providers or local models.",
       "con": "Needs a provider account or a local model.",
-      "how": "Nous Research's official installer puts it into ~/.local/bin (needs only git, which Avola has). Updates with `hermes update`."
+      "how": "Nous Research's official installer (hermesagent.com) puts it into your home folder (~/.hermes, command in ~/.local/bin). Updates with `hermes update`."
      },
      "installNote": "official-installer (hermes-agent.nousresearch.com/install.sh → ~/.local/bin)",
      "way": {
-      "method": "later",
-      "why": "its official installer"
+      "method": "script",
+      "url": "https://hermesagent.com/install.sh",
+      "check": "hermes",
+      "remove": [
+       "~/.hermes"
+      ],
+      "note": "set it up in a terminal: hermes"
      }
     },
     {
@@ -2922,12 +2959,13 @@
       "what": "Comfy Desktop: node-based image, video and 3D generation on your own GPU.",
       "pro": "The most capable local image tool; huge community.",
       "con": "Needs a strong GPU; takes time to learn.",
-      "how": "Comfy Desktop's AppImage, kept in your home folder; it updates itself."
+      "how": "Comfy Desktop's official AppImage from its GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu."
      },
      "installNote": "appimage:comfy-desktop (self-updating, kept in a user-writable folder)",
      "way": {
-      "method": "later",
-      "why": "an AppImage, kept up to date by Gear Lever"
+      "method": "appimage",
+      "repo": "Comfy-Org/Comfy-Desktop",
+      "match": "comfy"
      }
     },
     {
@@ -2940,12 +2978,23 @@
       "what": "Workflow automation: connect apps and add AI steps.",
       "pro": "Self-hosted; hundreds of integrations.",
       "con": "Runs in the browser at a local address; some features need a licence.",
-      "how": "The official n8n image runs in Podman as your own background service (a Podman Quadlet in your home folder). Updated by pulling the new image."
+      "how": "The official n8n image runs in Podman as your own background service (a Podman Quadlet in your home folder), opens at http://localhost:5678. Updated by Podman's auto-update."
      },
      "installNote": "podman-quadlet:docker.n8n.io/n8nio/n8n (user unit)",
      "way": {
-      "method": "later",
-      "why": "a Podman container as a user service"
+      "method": "quadlet",
+      "image": "docker.n8n.io/n8nio/n8n:latest",
+      "unit": "n8n",
+      "ports": [
+       "127.0.0.1:5678:5678"
+      ],
+      "volumes": [
+       "ptla-n8n-data:/home/node/.n8n"
+      ],
+      "env": [
+       "GENERIC_TIMEZONE=Europe/Vienna"
+      ],
+      "open": "http://localhost:5678"
      }
     },
     {
@@ -2958,12 +3007,22 @@
       "what": "Web interface for Ollama and other model servers, with chats, documents and users.",
       "pro": "Feels like ChatGPT, fully local with Ollama.",
       "con": "Opens in the browser at a local address.",
-      "how": "The official image runs in Podman as your own background service (Podman Quadlet in your home folder). Updated by pulling the new image."
+      "how": "The official image runs in Podman as your own background service (a Podman Quadlet in your home folder), opens at http://localhost:3000 and talks to Ollama on this computer. Updated by Podman's auto-update."
      },
      "installNote": "podman-quadlet:ghcr.io/open-webui/open-webui:main (user unit)",
      "way": {
-      "method": "later",
-      "why": "a Podman container as a user service"
+      "method": "quadlet",
+      "image": "ghcr.io/open-webui/open-webui:main",
+      "unit": "open-webui",
+      "network": "host",
+      "volumes": [
+       "ptla-open-webui-data:/app/backend/data"
+      ],
+      "env": [
+       "PORT=3000",
+       "OLLAMA_BASE_URL=http://127.0.0.1:11434"
+      ],
+      "open": "http://localhost:3000"
      }
     },
     {
@@ -3030,12 +3089,21 @@
       "what": "All-in-one app: your documents, local or cloud models, agents.",
       "pro": "Easy document chat; many providers.",
       "con": "Large download.",
-      "how": "AppImage from Mintplex Labs, managed by Gear Lever."
+      "how": "Mintplex Labs' own installer puts the AppImage into ~/AppImages and checks it against their published checksum; it adds the menu entry itself."
      },
      "installNote": "appimage:anythingllm (Gear Lever)",
      "way": {
-      "method": "later",
-      "why": "an AppImage, kept up to date by Gear Lever"
+      "method": "script",
+      "url": "https://cdn.anythingllm.com/latest/installer.sh",
+      "env": {
+       "ANYTHING_LLM_INSTALL_DIR": "~/AppImages"
+      },
+      "path": "~/AppImages/AnythingLLMDesktop.AppImage",
+      "remove": [
+       "~/AppImages/AnythingLLMDesktop.AppImage",
+       "~/.local/share/applications/anythingllmdesktop.desktop"
+      ],
+      "note": "AnythingLLM's installer checked the download against its published checksum"
      }
     },
     {

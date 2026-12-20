@@ -5,10 +5,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_AUTOMOC ON)
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2)
 
-qt_add_executable(ptla src/main.cpp)
+qt_add_executable(ptla src/main.cpp src/icontint.cpp src/icontint.h)
 qt_add_resources(ptla "qml"
     PREFIX "/"
-    FILES qml/Main.qml qml/AppCard.qml qml/Btn.qml qml/Tag.qml)
+    FILES qml/Main.qml qml/AppCard.qml qml/Btn.qml qml/Tag.qml qml/IconsPage.qml)
 target_compile_definitions(ptla PRIVATE
     PTLA_LIBEXEC="${CMAKE_INSTALL_PREFIX}/libexec/ptla")
 target_link_libraries(ptla PRIVATE
@@ -16,6 +16,7 @@ target_link_libraries(ptla PRIVATE
 
 install(TARGETS ptla RUNTIME DESTINATION bin)
 install(PROGRAMS libexec/backend DESTINATION libexec/ptla)
+install(FILES libexec/ways.py DESTINATION libexec/ptla)
 install(FILES catalogue/pages.json DESTINATION share/ptla/catalogue)
 install(FILES data/logo/ptla-logo-template.svg DESTINATION share/ptla/data/logo)
 install(FILES data/io.github.markuspeter.PTLA.desktop DESTINATION share/applications)
