@@ -10,6 +10,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLockFile>
 #include <QPainter>
 #include <QPalette>
 #include <QProcess>
@@ -293,20 +294,43 @@ static void overrideIcon(const QString &id, const QString &oldIcon, const QStrin
     if (w.open(QIODevice::WriteOnly | QIODevice::Truncate)) w.write(txt.toUtf8());
 }
 
+// The untinted original of a renamed icon (ptla-tint-<id>) in the user's hicolor folder: when the
+// tinted theme isn't the active one (a theme change put its own icon set in, or the tinted theme is
+// being rewritten) KDE finds the app's real logo there instead of a blank page (VM 2026-12-21).
+static QString hicolorDir() { return iconsDir() + QStringLiteral("/hicolor"); }
+static void removeFallbacks() {
+    QDirIterator it(hicolorDir(), {QStringLiteral("ptla-tint-*.png")}, QDir::Files, QDirIterator::Subdirectories);
+    while (it.hasNext()) QFile::remove(it.next());
+}
+
 QString IconTinter::apply(const QVariantMap &stIn) {
+    // one at a time: a theme change starts `ptla --retint` more than once, and two runs rewriting
+    // the same folder made every app lose its icons for a moment (VM 2026-12-21)
+    QDir().mkpath(QFileInfo(stateFile()).path());
+    QLockFile lock(stateFile() + QStringLiteral(".lock"));
+    lock.setStaleLockTime(120000);
+    if (!lock.tryLock(120000)) return QStringLiteral("Another icon update is still running.");
     QVariantMap st = stIn;
     if (!m_base.isEmpty()) st[QStringLiteral("base")] = m_base;
-    writeJson(st);
     const QString cur = kread(QStringLiteral("kdeglobals"), QStringLiteral("Icons"), QStringLiteral("Theme"));
     if (st.value(QStringLiteral("mode")).toString() != QStringLiteral("theme")) {
+        writeJson(st);
         restoreOverrides();
         if (cur.startsWith(QStringLiteral("Avola-Tinted"))) changeIcons(m_base);
         for (const QString &n : {QStringLiteral("Avola-Tinted-A"), QStringLiteral("Avola-Tinted-B")})
             QDir(iconsDir() + u'/' + n).removeRecursively();
+        removeFallbacks();
         return QStringLiteral("Icons are KDE's original ones again.");
     }
-    const QString target = cur == QStringLiteral("Avola-Tinted-A") ? QStringLiteral("Avola-Tinted-B") : QStringLiteral("Avola-Tinted-A");
-    const QString dir = iconsDir() + u'/' + target;
+    // Never rewrite the slot apps may still be using: the one KDE has now, and the one written last
+    // (a theme change may have put another icon set into kdeglobals while apps still show it).
+    const QString last = st.value(QStringLiteral("slot")).toString();
+    const QString inUse = cur.startsWith(QStringLiteral("Avola-Tinted")) ? cur : last;
+    const QString target = inUse == QStringLiteral("Avola-Tinted-A") ? QStringLiteral("Avola-Tinted-B") : QStringLiteral("Avola-Tinted-A");
+    st[QStringLiteral("slot")] = target;
+    writeJson(st);
+    const QString slotDir = iconsDir() + u'/' + target;
+    const QString dir = slotDir + QStringLiteral(".tmp");        // built here, swapped in when complete
     QDir(dir).removeRecursively();
     const QList<int> sizes{32, 48, 64, 128, 256};
     QStringList dirs;
@@ -337,6 +361,11 @@ QString IconTinter::apply(const QVariantMap &stIn) {
             const QImage img = render(icon, s);
             if (img.isNull()) continue;
             tint(img, style, acc, dark, light, acc2).save(dir + QStringLiteral("/%1x%1/apps/").arg(s) + name + QStringLiteral(".png"));
+            if (path) {                                      // the untinted fallback (removeFallbacks)
+                const QString fb = hicolorDir() + QStringLiteral("/%1x%1/apps/").arg(s);
+                QDir().mkpath(fb);
+                img.save(fb + name + QStringLiteral(".png"));
+            }
             any = true;
         }
         if (!any) continue;
@@ -351,8 +380,12 @@ QString IconTinter::apply(const QVariantMap &stIn) {
         for (int s : sizes) t += QStringLiteral("\n[%1x%1/apps]\nSize=%1\nContext=Applications\nType=Fixed\n").arg(s);
         idx.write(t.toUtf8());
     }
+    idx.close();
+    // swap the finished folder in (target is not in use, see above), then switch KDE to it; the
+    // other slot stays until the next run, so apps still reloading never find a missing folder
+    QDir(slotDir).removeRecursively();
+    QDir().rename(dir, slotDir);
     changeIcons(target);
-    QDir(iconsDir() + u'/' + (target == QStringLiteral("Avola-Tinted-A") ? QStringLiteral("Avola-Tinted-B") : QStringLiteral("Avola-Tinted-A"))).removeRecursively();
     return QStringLiteral("%1 icons in the theme's colours.").arg(n);
 }
 

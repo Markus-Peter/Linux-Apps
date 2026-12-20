@@ -217,3 +217,12 @@ optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps
 
 The build pins a commit of this repo and installs `ptla/` (app, catalogue, logo). Config the
 build ships: edition (mini/dx), theme colours come from KDE's colour scheme.
+
+## App icons – safe rewrite (VM 2026-12-21)
+A theme change started `ptla --retint` twice; both rewrote `Avola-Tinted-A` while it was active, so every
+KDE app logged "Icon theme not found" and the Claude entry (`Icon=ptla-tint-…`) showed a blank page.
+Now: one run at a time (`icons.json.lock`); the new set is built in `Avola-Tinted-X.tmp` and renamed into
+the slot that is neither active nor written last (`icons.json` → `slot`), then KDE is switched; the other
+slot stays until the next run. Renamed icons also get their untinted original in
+`~/.local/share/icons/hicolor/<size>/apps/ptla-tint-<id>.png`, so another icon set shows the real logo;
+"Original" removes those.
