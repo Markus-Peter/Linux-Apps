@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PTLA-portal
+GenericName=Portal to Lovely Apps
+Comment=Add apps, see everything installed, remove apps the way they came in
+Exec=ptla
+Icon=system-software-install
+Categories=System;PackageManager;
+Keywords=apps;install;flatpak;flathub;remove;portal;ptla;

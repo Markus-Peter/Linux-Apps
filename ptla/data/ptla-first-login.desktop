@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PTLA-portal (first login)
+Comment=Shows the PTLA-portal welcome once, at the first login
+Exec=ptla --first-login
+Icon=system-software-install
+NoDisplay=true
+X-KDE-autostart-phase=2
+OnlyShowIn=KDE;

@@ -8,16 +8,92 @@ of Flathub. "Portal is Avola's home for apps." The name pairs with AVOLA (A Vaul
 "first-boot helper" name is gone everywhere). Technical id stays `ptla` (folder `ptla/`, command `ptla`,
 desktop file `io.github.markuspeter.PTLA`), so nothing that builds on it has to change.
 
-**Status (2026-12-20): design finished and chosen by Markus – not built yet.**
-Design "PTLA-portal – design" (all pages, every theme): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
+**Status (2026-12-20): version 1 built** (Markus 16:50: "build the first part"). Design "PTLA-portal – design"
+(all pages, every theme): https://claude.ai/artifact/P2E33yi9HJrxEVd5Q5fWkv
 App list "PTLA-portal – app list" (sheet): https://claude.ai/artifact/M7bM78AwA6DfdhfQEKGeq3 · catalogue page "PTLA-portal": https://claude.ai/artifact/JkCz4Cwd28BT8QVnf6HUAs
 Decisions and build notes: project doc `claude/welcome-helper-windows-apps-handover.md`.
+
+### Version 1 – what it does
+- **Welcome** (first start: big logo in the desktop's accent, no menu; from then on the page menu is on the
+  left). Opens by itself only at the first login (`ptla --first-login` from the autostart entry exits once the
+  welcome was seen – `~/.local/state/avola/ptla-welcome.done`).
+- **The 15 groups** with every app: icon (Flathub's AppStream icon when the computer has it, else a letter tile),
+  badge, one line, source, hover card (what, plus, minus, how). Nothing ticked by default.
+  - Greyed with the reason: "Needs Avola dx – switch first" (+ "Open Image Switcher").
+  - Or "Comes with the next PTLA-portal version – …" for the ways v1 can't install yet.
+  - `requires`: ticking Ollama adds Homebrew ("added – another app needs it"), installed first.
+- **Review & install:** the list, one button, a bar over all apps, the state of each (its last output line).
+- **Your apps:** every Flatpak (system and user, also from Discover), home installs (`avola-app list`), Claude
+  Code, Homebrew formulae (`brew leaves`), PTLA's web apps.
+  - Remove the way it came in; "Also delete settings and data" is off by default.
+  - "Open in Discover".
+  - The same name twice → "Installed twice – keep one?".
+- **More apps:** Flathub search in the local AppStream data (`flatpak search`, the same list Discover shows);
+  ticked results go to Review.
+- **Install ways in v1** (`way` in `catalogue/pages.json`, format 2):
+
+| Way | What it does | Apps |
+|---|---|---|
+| `flatpak` | `flatpak install --system flathub <id>` – Flatpak's own prompt, as in Discover | 101 apps; ids checked against Flathub, 2026-12-20 |
+| `home` | `avola-app install <id>` | Claude Desktop, VS Code, Proton Pass / Mail / Authenticator |
+| `brew-setup` | `avola-brew setup` in a Konsole window – it asks for the password once | Homebrew |
+| `brew` | `brew install <formula>` | Ollama, Codex CLI, Gemini CLI, OpenCode |
+| `script` | the official installer | Claude Code: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| `webapp` | a menu entry: own window in a Chromium-based Flatpak browser if one is installed, else the default browser | Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney |
+| `dropbox` | `dropbox start -i` (Dropbox's own download) + KDE's Dolphin Dropbox plugin switched on; the sidebar entries come from the image's `avola-user-setup` at the next login | Dropbox |
+| `image` | part of the dx image | Proton VPN |
+
+- **App colours:** only the desktop palette; buttons and cards follow Avola's Roundness.
+
+### Version 1 – not yet (greyed with "Comes with the next PTLA-portal version")
+- AppImages:
+  - ArtCraft;
+  - SolidCraft, Open CAD Studio, MitCad;
+  - WinBoat, WinPodX;
+  - LM Studio, ComfyUI, AnythingLLM.
+- ChatGPT: needs an `avola-app` entry.
+- OpenClaw (npm), Hermes Agent (installer), n8n / Open WebUI (Podman Quadlets).
+- App icons tinting (`tools/icon-tint.py` is the prototype).
+- "Switch to …", the watcher for new installs, the after-switch check.
+- **Flathub no longer maintains these two (EOL)** – Markus to decide:
+  - **GitHub Desktop:** Flathub suggests Desktop Plus instead.
+  - **Sublime Text:** Sublime's own repository would be a system package.
+- **Renamed on Flathub:**
+  - Minder → `io.github.phase1geo.minder`;
+  - OrcaSlicer → `com.orcaslicer.OrcaSlicer`;
+  - Lychee Slicer → `io.mango3d.LycheeSlicer`.
+
+### Build and install
+```
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build && cmake --install build
+```
+Needs Qt 6.4+ (Core, Gui, Network, Qml, Quick, QuickControls2), like the Bootc Image Switcher.
+
+| Installs | Where |
+|---|---|
+| `ptla` | `/usr/bin` |
+| `backend` | `/usr/libexec/ptla` |
+| catalogue + logo template | `/usr/share/ptla` |
+| menu entry `io.github.markuspeter.PTLA.desktop` | |
+| `/etc/xdg/autostart/ptla-first-login.desktop` | |
+
+- **Config the build ships:** `/usr/share/ptla/config.json` (or `/etc/ptla/config.json`), e.g. `{"edition": "dx"}`.
+  The edition only changes wording; whether a dx app can be ticked is decided by its `needs.commands`.
+- **Try from a checkout:**
+
+```
+PTLA_LIBEXEC=$PWD/libexec PTLA_QML_DIR=$PWD/qml build/ptla
+```
+
+  The backend finds the catalogue next to it.
 
 ## What is in this folder now
 
 | Path | What |
 |---|---|
-| `catalogue/pages.json` | Draft catalogue: 17 pages, 159 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
+| `catalogue/pages.json` | Catalogue (format 2): 17 pages, 159 apps with summary, badge, source, hover card, `needs`, `requires` and `way` (how v1 installs it). |
+| `src/`, `qml/`, `libexec/backend`, `CMakeLists.txt` | The app (v1). |
+| `data/*.desktop`, `data/config.example.json` | Menu entry, first-login autostart, config example. |
 | `data/logo/ptla-logo-template.svg` | The logo (B2): Avola's two arches, light from the door, a soft light carpet with a round end, app tiles and our own fox, lion and bird coming out. Colour placeholders `{ACCENT}`, `{OUTER}`, `{TINT..}`. |
 | `data/logo/ptla-logo-*.svg` | Ready versions: Avola dark, Avola light, Supernova neon magenta. |
 | `tools/ptla-logo.py` | Fills the template with a theme's accent (halo, carpet, inner arch) and text colour (outer arch). |

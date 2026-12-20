@@ -1,6 +1,6 @@
 {
- "format": 1,
- "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
+ "format": 2,
+ "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README. Format 2 (2026-12-20, PTLA-portal app v1): every app has 'way' – how PTLA installs it: flatpak (id), home (avola-app id), brew-setup, brew (formula), script (official installer url + the command it gives), webapp (url), dropbox, image (part of the image, command), later (not in v1; why). The old free-text install notes are 'installNote'.",
  "pages": [
   {
    "title": "Browsers",
@@ -20,6 +20,10 @@
       "pro": "Fast; blocks ads with no add-on; Chrome extensions work.",
       "con": "Ships its own crypto wallet and rewards – easy to switch off.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.brave.Browser"
      }
     },
     {
@@ -33,6 +37,10 @@
       "pro": "Vertical tabs, split view and workspaces built in.",
       "con": "Young project; some Firefox add-ons behave differently.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "app.zen_browser.zen"
      }
     },
     {
@@ -46,6 +54,10 @@
       "pro": "Very private out of the box, uBlock Origin included.",
       "con": "Strict settings can break some sites; no Firefox Sync by default.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.gitlab.librewolf-community"
      }
     },
     {
@@ -59,6 +71,10 @@
       "pro": "Chrome compatibility without Google tracking.",
       "con": "No Google sync; extensions need a manual setup.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.ungoogled_software.ungoogled_chromium"
      }
     },
     {
@@ -72,6 +88,10 @@
       "pro": "Best compatibility; Google account sync.",
       "con": "Closed source; sends data to Google.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.google.Chrome"
      }
     },
     {
@@ -85,6 +105,10 @@
       "pro": "Open source, Chrome-compatible.",
       "con": "Fewer privacy settings than Brave or Ungoogled Chromium.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.chromium.Chromium"
      }
     },
     {
@@ -98,6 +122,10 @@
       "pro": "Tab stacks, mail, calendar and notes built in.",
       "con": "Interface is closed source; many options to learn.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.vivaldi.Vivaldi"
      }
     },
     {
@@ -111,6 +139,10 @@
       "pro": "Works best with Microsoft 365 and Teams.",
       "con": "Closed source; tied to Microsoft services.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.microsoft.Edge"
      }
     },
     {
@@ -124,6 +156,10 @@
       "pro": "Strong protection against fingerprinting.",
       "con": "Deletes everything when closed – no saved logins.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "net.mullvad.MullvadBrowser"
      }
     },
     {
@@ -137,6 +173,10 @@
       "pro": "Hides who you are and where you are.",
       "con": "Slow; many sites block Tor.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.torproject.torbrowser-launcher"
      }
     },
     {
@@ -150,6 +190,10 @@
       "pro": "Sidebar, workspaces, many layout options.",
       "con": "Smaller team than Firefox.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "one.ablaze.floorp"
      }
     }
    ]
@@ -172,6 +216,10 @@
       "pro": "No cloud, no account; also makes 2FA codes.",
       "con": "Syncing between devices is up to you.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.keepassxc.KeePassXC"
      }
     },
     {
@@ -185,6 +233,10 @@
       "pro": "Free plan, all devices, audited.",
       "con": "Needs an account and a cloud.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.bitwarden.desktop"
      }
     },
     {
@@ -198,6 +250,10 @@
       "pro": "Simple, works offline.",
       "con": "No sync between devices.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.belmoussaoui.Authenticator"
      }
     },
     {
@@ -219,6 +275,10 @@
        "freshclam"
       ],
       "why": "Needs the ClamAV scanner on the system – it is part of Avola dx (off until you scan), not of mini."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.linx_systems.ClamUI"
      }
     },
     {
@@ -232,6 +292,10 @@
       "pro": "Works with every cloud that syncs a folder; open source and audited.",
       "con": "Vaults appear as an extra drive – one more step when opening files.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.cryptomator.Cryptomator"
      }
     },
     {
@@ -245,6 +309,10 @@
       "pro": "Open source, audited, syncs phone and PC.",
       "con": "Sync needs a free Ente account.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.ente.auth"
      }
     }
    ]
@@ -278,6 +346,10 @@
        "protonvpn-app"
       ],
       "why": "Proton VPN is part of the Avola dx image (from Proton's signed repository); Avola mini can't add system packages."
+     },
+     "way": {
+      "method": "image",
+      "command": "protonvpn-app"
      }
     },
     {
@@ -291,6 +363,10 @@
       "pro": "End-to-end encrypted, passkeys, email aliases.",
       "con": "Best with a Proton account; some features paid.",
       "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     },
+     "way": {
+      "method": "home",
+      "id": "proton-pass"
      }
     },
     {
@@ -304,6 +380,10 @@
       "pro": "Private mail from Switzerland.",
       "con": "Needs a Proton account; paid plan for the desktop app.",
       "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     },
+     "way": {
+      "method": "home",
+      "id": "proton-mail"
      }
     },
     {
@@ -317,6 +397,10 @@
       "pro": "Encrypted backup and sync; works without an account.",
       "con": "New app.",
       "how": "Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way."
+     },
+     "way": {
+      "method": "home",
+      "id": "proton-authenticator"
      }
     }
    ]
@@ -339,6 +423,10 @@
       "pro": "Fast, visual, great for USB drives and NAS.",
       "con": "As Flatpak it cannot run scripts from the host.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.freefilesync.FreeFileSync"
      }
     },
     {
@@ -352,6 +440,10 @@
       "pro": "Encrypted, deduplicated, fits KDE.",
       "con": "Needs a backup place set up first (disk or server).",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.borgbase.Vorta"
      }
     },
     {
@@ -365,6 +457,10 @@
       "pro": "Works with Windows, Mac, Android, iPhone.",
       "con": "Both devices must be on the same network.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.localsend.localsend_app"
      }
     },
     {
@@ -373,12 +469,15 @@
      "badge": "★ Recommended",
      "summary": "Dropbox's own app – syncs your Dropbox folder",
      "source": "From Dropbox · official app",
-     "install": "dropbox-official: 1) Dropbox's own download into ~/.dropbox-dist (the image's `dropbox` launcher from nautilus-dropbox), 2) Nautilus: the nautilus-dropbox extension (in the image) is active once the daemon runs, 3) Dolphin: switch on KDE's Dropbox plugin from dolphin-plugins (in the image) – Dolphin's own setting dolphinrc [VersionControl] enabledPlugins += Dropbox (KDE first: only switched, never replaced), 4) the Dropbox folder in both sidebars (as avola-user-setup does today). Removing undoes 3 and 4.",
      "hover": {
       "what": "Dropbox's own sync app.",
       "pro": "The official client; sync status and sharing right in Dolphin and Nautilus.",
       "con": "Closed source; needs a Dropbox account.",
       "how": "Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Installed together with the file manager integration: Dolphin's Dropbox plugin (sync status on files, share menu) and the Nautilus extension, plus the Dropbox folder in both sidebars."
+     },
+     "installNote": "dropbox-official: 1) Dropbox's own download into ~/.dropbox-dist (the image's `dropbox` launcher from nautilus-dropbox), 2) Nautilus: the nautilus-dropbox extension (in the image) is active once the daemon runs, 3) Dolphin: switch on KDE's Dropbox plugin from dolphin-plugins (in the image) – Dolphin's own setting dolphinrc [VersionControl] enabledPlugins += Dropbox (KDE first: only switched, never replaced), 4) the Dropbox folder in both sidebars (as avola-user-setup does today). Removing undoes 3 and 4.",
+     "way": {
+      "method": "dropbox"
      }
     },
     {
@@ -392,6 +491,10 @@
       "pro": "No cloud; your data stays with you.",
       "con": "Each device needs Syncthing.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.zocker_160.SyncThingy"
      }
     },
     {
@@ -405,6 +508,10 @@
       "pro": "Very easy to use.",
       "con": "GNOME look; fewer options than Vorta.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.gnome.World.PikaBackup"
      }
     },
     {
@@ -418,6 +525,10 @@
       "pro": "Set up in a minute; disk or cloud.",
       "con": "GNOME look; few options.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.gnome.DejaDup"
      }
     },
     {
@@ -431,6 +542,10 @@
       "pro": "Many clouds, snapshots, fast.",
       "con": "More settings to understand.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.kopia.KopiaUI"
      }
     },
     {
@@ -444,6 +559,10 @@
       "pro": "Your own cloud.",
       "con": "Only useful with a Nextcloud server.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.nextcloud.desktopclient.nextcloud"
      }
     },
     {
@@ -457,6 +576,10 @@
       "pro": "End-to-end encrypted, no account, works across networks.",
       "con": "Both sides need Warp (or a compatible Wormhole app).",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "app.drey.Warp"
      }
     }
    ]
@@ -479,6 +602,10 @@
       "pro": "Handles many accounts, encryption built in.",
       "con": "Heavy for one webmail account.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.mozilla.Thunderbird"
      }
     },
     {
@@ -492,6 +619,10 @@
       "pro": "End-to-end encrypted by default.",
       "con": "Needs the phone app first.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.signal.Signal"
      }
     },
     {
@@ -505,6 +636,10 @@
       "pro": "Where many gaming and open-source groups meet.",
       "con": "Closed source; collects usage data.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.discordapp.Discord"
      }
     },
     {
@@ -518,6 +653,10 @@
       "pro": "Fast, big groups, works on every device.",
       "con": "Chats are not end-to-end encrypted by default.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.telegram.desktop"
      }
     },
     {
@@ -531,6 +670,10 @@
       "pro": "Qt app that fits KDE; notifications.",
       "con": "Not made by WhatsApp; relies on WhatsApp Web.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.rtosta.zapzap"
      }
     },
     {
@@ -544,6 +687,10 @@
       "pro": "Open network, many communities.",
       "con": "Heavier than KDE's NeoChat.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "im.riot.Riot"
      }
     },
     {
@@ -557,6 +704,10 @@
       "pro": "What many companies use.",
       "con": "Closed source.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "us.zoom.Zoom"
      }
     },
     {
@@ -570,6 +721,10 @@
       "pro": "Works for most Teams meetings.",
       "con": "Not made by Microsoft.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.IsmaelMartinez.teams_for_linux"
      }
     },
     {
@@ -583,6 +738,10 @@
       "pro": "Widely used at work.",
       "con": "Closed source; heavy.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.slack.Slack"
      }
     },
     {
@@ -596,6 +755,10 @@
       "pro": "No account needed, open source.",
       "con": "Fewer features than Zoom.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.jitsi.jitsi-meet"
      }
     },
     {
@@ -609,6 +772,10 @@
       "pro": "Screen sharing with sound works better.",
       "con": "Unofficial client – against Discord's rules in theory.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "dev.vencord.Vesktop"
      }
     },
     {
@@ -622,6 +789,10 @@
       "pro": "Clean, fast, many sync services.",
       "con": "Only useful if you follow sites by RSS.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.gitlab.news_flash.NewsFlash"
      }
     }
    ]
@@ -639,12 +810,16 @@
      "badge": "★ Highly recommended",
      "summary": "Notes in plain Markdown files, linked like a wiki",
      "source": "Flathub",
-     "install": "flatpak:md.obsidian.Obsidian",
      "hover": {
       "what": "Notes, ideas and to-dos as plain Markdown files in a folder you choose.",
       "pro": "Your notes stay plain files; huge plugin library; Avola keeps its own app lists in it.",
       "con": "Closed source; sync between devices is a paid add-on (or use Syncthing).",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "installNote": "flatpak:md.obsidian.Obsidian",
+     "way": {
+      "method": "flatpak",
+      "id": "md.obsidian.Obsidian"
      }
     },
     {
@@ -658,6 +833,10 @@
       "pro": "Writer, Calc, Impress, Draw – free forever.",
       "con": "Complex Word files may look a bit different.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.libreoffice.LibreOffice"
      }
     },
     {
@@ -671,6 +850,10 @@
       "pro": "Very good with Word, Excel and PowerPoint files.",
       "con": "Fewer extras than LibreOffice.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.onlyoffice.desktopeditors"
      }
     },
     {
@@ -684,6 +867,10 @@
       "pro": "Simple and quick.",
       "con": "Does not edit the text inside PDFs.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.jeromerobert.pdfarranger"
      }
     },
     {
@@ -697,6 +884,10 @@
       "pro": "PDF, e-books, comics; notes and forms.",
       "con": "Probably already installed.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.okular"
      }
     },
     {
@@ -710,6 +901,10 @@
       "pro": "Converts and manages any e-book format.",
       "con": "Old-fashioned interface.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.calibre_ebook.calibre"
      }
     },
     {
@@ -723,6 +918,10 @@
       "pro": "Great with a pen tablet.",
       "con": "Little use without a pen.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.xournalpp.xournalpp"
      }
     },
     {
@@ -736,6 +935,10 @@
       "pro": "Quick to learn, exports many formats.",
       "con": "GNOME look.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.phase1geo.minder"
      }
     },
     {
@@ -749,6 +952,10 @@
       "pro": "Proven learning method, huge shared decks.",
       "con": "Takes some setup.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "net.ankiweb.Anki"
      }
     },
     {
@@ -762,6 +969,10 @@
       "pro": "Markdown, end-to-end encrypted sync.",
       "con": "Fewer plugins than Obsidian.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "net.cozic.joplin_desktop"
      }
     },
     {
@@ -775,6 +986,10 @@
       "pro": "Clean, Todoist sync.",
       "con": "GNOME look.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.alainm23.planify"
      }
     },
     {
@@ -788,6 +1003,10 @@
       "pro": "The standard for students and researchers; Word and LibreOffice plugins.",
       "con": "The Flatpak is built by the community, not by Zotero.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.zotero.Zotero"
      }
     },
     {
@@ -801,6 +1020,10 @@
       "pro": "Smooth pen input, endless canvas.",
       "con": "Little use without a pen or tablet.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.flxzt.rnote"
      }
     },
     {
@@ -814,6 +1037,10 @@
       "pro": "Encrypted sync on every device; free plan.",
       "con": "Sync needs an account.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.notesnook.Notesnook"
      }
     },
     {
@@ -827,6 +1054,10 @@
       "pro": "Works offline, your data stays local.",
       "con": "Younger than Notion; fewer templates.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.appflowy.AppFlowy"
      }
     },
     {
@@ -840,6 +1071,10 @@
       "pro": "Fast, private, optional sync server.",
       "con": "Bank import needs a sync server or files.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.actualbudget.actual"
      }
     },
     {
@@ -853,6 +1088,10 @@
       "pro": "Fits KDE, handles many accounts and currencies.",
       "con": "Takes time to set up.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.kmymoney"
      }
     }
    ]
@@ -875,6 +1114,10 @@
       "pro": "Powerful, many plugins.",
       "con": "Different workflow than Photoshop.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.gimp.GIMP"
      }
     },
     {
@@ -888,6 +1131,10 @@
       "pro": "Excellent brushes, great with a pen tablet.",
       "con": "Not meant for photo editing.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.krita"
      }
     },
     {
@@ -901,6 +1148,10 @@
       "pro": "Logos and illustrations, SVG native.",
       "con": "Can be slow with very large files.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.inkscape.Inkscape"
      }
     },
     {
@@ -914,6 +1165,10 @@
       "pro": "Industry-grade and free.",
       "con": "Steep learning curve.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.blender.Blender"
      }
     },
     {
@@ -927,6 +1182,10 @@
       "pro": "Lightroom-like, non-destructive.",
       "con": "Many modules to learn.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.darktable.Darktable"
      }
     },
     {
@@ -940,6 +1199,10 @@
       "pro": "Very good detail and colour tools.",
       "con": "No photo library.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.rawtherapee.RawTherapee"
      }
     },
     {
@@ -953,6 +1216,10 @@
       "pro": "Quick edits, easy to learn.",
       "con": "Few advanced tools.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.PintaProject.Pinta"
      }
     },
     {
@@ -966,6 +1233,10 @@
       "pro": "Runs locally, private.",
       "con": "Needs a GPU with Vulkan.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.upscayl.Upscayl"
      }
     },
     {
@@ -979,6 +1250,10 @@
       "pro": "Node-based, exports to game engines.",
       "con": "Niche tool.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.RodZill4.Material-Maker"
      }
     },
     {
@@ -992,6 +1267,10 @@
       "pro": "Handles huge collections, face recognition.",
       "con": "Big app with many settings.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.digikam"
      }
     }
    ]
@@ -1018,6 +1297,10 @@
       "pro": "One place for the whole suite.",
       "con": "Early development.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1031,6 +1314,10 @@
       "pro": "Familiar layout for Photoshop users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1044,6 +1331,10 @@
       "pro": "Familiar layout for Illustrator users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1057,6 +1348,10 @@
       "pro": "Familiar layout for Lightroom users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1070,6 +1365,10 @@
       "pro": "Familiar layout for Premiere users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1083,6 +1382,10 @@
       "pro": "Familiar layout for After Effects users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1096,6 +1399,10 @@
       "pro": "Works offline.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1109,6 +1416,10 @@
       "pro": "Familiar layout for InDesign users.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1122,6 +1433,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1135,6 +1450,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1148,6 +1467,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1161,6 +1484,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1174,6 +1501,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1187,6 +1518,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1200,6 +1535,10 @@
       "pro": "Part of the ArtCraft suite.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1213,6 +1552,10 @@
       "pro": "DWG-style drafting.",
       "con": "Early development, built with AI.",
       "how": "The ArtCraft Launcher downloads the app (AppImage) from the project's GitHub releases; Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     }
    ]
@@ -1238,6 +1581,10 @@
       "pro": "The most complete open-source CAD.",
       "con": "Interface takes time to learn.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.freecad.FreeCAD"
      }
     },
     {
@@ -1251,6 +1598,10 @@
       "pro": "Professional quality, free.",
       "con": "Only for electronics.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kicad.KiCad"
      }
     },
     {
@@ -1264,6 +1615,10 @@
       "pro": "Light, DXF native.",
       "con": "2D only; DWG support limited.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.librecad.librecad"
      }
     },
     {
@@ -1277,6 +1632,10 @@
       "pro": "Precise, easy to change with numbers.",
       "con": "You write code instead of drawing.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.openscad.OpenSCAD"
      }
     },
     {
@@ -1290,6 +1649,10 @@
       "pro": "Easy, big furniture library.",
       "con": "Not for technical drawings.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.sweethome3d.Sweethome3d"
      }
     },
     {
@@ -1303,6 +1666,10 @@
       "pro": "Tiny and fast.",
       "con": "Limited for big projects.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.solvespace.SolveSpace"
      }
     },
     {
@@ -1316,6 +1683,10 @@
       "pro": "Simple and fast.",
       "con": "Young project.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.dune3d.dune3d"
      }
     },
     {
@@ -1329,6 +1700,10 @@
       "pro": "Huge LEGO parts library.",
       "con": "LEGO only.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.leocad.LeoCAD"
      }
     },
     {
@@ -1342,6 +1717,10 @@
       "pro": "Modern, AI agents can drive it.",
       "con": "Early development, built with AI.",
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1355,6 +1734,10 @@
       "pro": "Opens AutoCAD files without converters.",
       "con": "Early development, built with AI – keep backups.",
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1368,6 +1751,10 @@
       "pro": "Imports STEP, IGES, STL and 3MF.",
       "con": "Young project.",
       "how": "AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     }
    ]
@@ -1390,6 +1777,10 @@
       "pro": "Bambu, Prusa, Creality, QIDI, Voron and more.",
       "con": "Many settings.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.orcaslicer.OrcaSlicer"
      }
     },
     {
@@ -1403,6 +1794,10 @@
       "pro": "Best for Bambu printers and their cloud.",
       "con": "Made for Bambu printers.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.bambulab.BambuStudio"
      }
     },
     {
@@ -1416,6 +1811,10 @@
       "pro": "Excellent profiles for Prusa printers.",
       "con": "Best with Prusa printers.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.prusa3d.PrusaSlicer"
      }
     },
     {
@@ -1429,6 +1828,10 @@
       "pro": "Huge plugin library.",
       "con": "Slower than newer slicers.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.ultimaker.cura"
      }
     },
     {
@@ -1442,6 +1845,10 @@
       "pro": "Very good supports for resin.",
       "con": "Proprietary; best features paid.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.mango3d.LycheeSlicer"
      }
     },
     {
@@ -1455,6 +1862,10 @@
       "pro": "Fixes broken STL files.",
       "con": "Technical interface.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "net.meshlab.MeshLab"
      }
     }
    ]
@@ -1477,6 +1888,10 @@
       "pro": "No re-encoding – instant and lossless.",
       "con": "Only trims; no other editing.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.gnome.gitlab.YaLTeR.VideoTrimmer"
      }
     },
     {
@@ -1490,6 +1905,10 @@
       "pro": "Professional features, free.",
       "con": "Some controllers need a mapping.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.mixxx.Mixxx"
      }
     },
     {
@@ -1503,6 +1922,10 @@
       "pro": "The best free notation app; huge score library online.",
       "con": "The Flatpak is built by the community, not by MuseScore.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.musescore.MuseScore"
      }
     },
     {
@@ -1516,6 +1939,10 @@
       "pro": "Simple and calming; mix your own sounds.",
       "con": "Just sounds – nothing more.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.rafaelmardojai.Blanket"
      }
     }
    ]
@@ -1538,6 +1965,10 @@
       "pro": "Results as you type, wildcards and RegEx.",
       "con": "Searches names only, not text inside files.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.cboxdoerfer.FSearch"
      }
     },
     {
@@ -1551,6 +1982,10 @@
       "pro": "Very fast; frees disk space safely.",
       "con": "Check before deleting – it shows candidates, you decide.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.qarmin.czkawka"
      }
     },
     {
@@ -1564,6 +1999,10 @@
       "pro": "Instant – grab text you cannot select.",
       "con": "Works best with clear, printed text.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.github.tenderowl.frog"
      }
     }
    ]
@@ -1590,6 +2029,10 @@
       "pro": "No Windows licence needed; light, fast and sandboxed. Good for small tools and older games.",
       "con": "Some programs don't run – for example Microsoft 365, Adobe Creative Cloud and games with anti-cheat.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.usebottles.bottles"
      }
     },
     {
@@ -1612,6 +2055,10 @@
        "xfreerdp"
       ],
       "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     },
     {
@@ -1634,6 +2081,10 @@
        "xfreerdp"
       ],
       "why": "Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx."
+     },
+     "way": {
+      "method": "later",
+      "why": "an AppImage from the project's GitHub release, checksum checked"
      }
     }
    ]
@@ -1651,12 +2102,16 @@
      "badge": "★ Highly recommended",
      "summary": "Microsoft's code editor",
      "source": "From Microsoft · into your home folder",
-     "install": "home:vscode (avola-app)",
      "hover": {
       "what": "Microsoft's code editor with the full extension marketplace.",
       "pro": "Every extension works, including Microsoft's own (Remote, Live Share).",
       "con": "Closed source build with telemetry – VSCodium is the open build.",
       "how": "Downloaded from Microsoft into your home folder by avola-app – Microsoft's licence doesn't allow it inside the image. Updated daily the same way."
+     },
+     "installNote": "home:vscode (avola-app)",
+     "way": {
+      "method": "home",
+      "id": "vscode"
      }
     },
     {
@@ -1665,12 +2120,15 @@
      "badge": "★ Highly recommended",
      "summary": "Command-line tools: Helix, Vim, Ollama, Codex …",
      "source": "Pinned Homebrew release · checked",
-     "install": "avola-brew setup",
      "hover": {
       "what": "Package manager for command-line tools, without touching the system.",
       "pro": "Thousands of up-to-date tools; nothing changes in the image.",
       "con": "Command line only; tools come after the system's on the PATH.",
       "how": "A pinned Homebrew release, checked before install, goes to /home/linuxbrew (avola-brew). Updated daily with Avola's app timer."
+     },
+     "installNote": "avola-brew setup",
+     "way": {
+      "method": "brew-setup"
      }
     },
     {
@@ -1684,6 +2142,10 @@
       "pro": "Fast, many languages, fits KDE.",
       "con": "May already be installed.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.kate"
      }
     },
     {
@@ -1697,6 +2159,10 @@
       "pro": "Same editor, no tracking.",
       "con": "Some Microsoft extensions are not available.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.vscodium.codium"
      }
     },
     {
@@ -1710,6 +2176,10 @@
       "pro": "Manage Podman containers and images visually.",
       "con": "Heavy for a few containers.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.podman_desktop.PodmanDesktop"
      }
     },
     {
@@ -1723,6 +2193,10 @@
       "pro": "Extremely fast, collaboration built in.",
       "con": "Fewer extensions than VS Code.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "dev.zed.Zed"
      }
     },
     {
@@ -1743,6 +2217,10 @@
        "distrobox"
       ],
       "why": "Manages Distrobox containers – Distrobox is only in Avola dx."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.ranfdev.DistroShelf"
      }
     },
     {
@@ -1756,6 +2234,10 @@
       "pro": "Works with almost every database.",
       "con": "Heavy (Java).",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.dbeaver.DBeaverCommunity"
      }
     },
     {
@@ -1769,6 +2251,10 @@
       "pro": "Easy for GitHub repositories.",
       "con": "Not made by GitHub for Linux.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "later",
+      "why": "no maintained Flatpak any more (Flathub suggests Desktop Plus)"
      }
     },
     {
@@ -1782,6 +2268,10 @@
       "pro": "Open source, no account, Git-friendly.",
       "con": "Fewer team features than Postman.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.usebruno.Bruno"
      }
     },
     {
@@ -1795,6 +2285,10 @@
       "pro": "Free, light, open source.",
       "con": "Fewer ready assets than Unity.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.godotengine.Godot"
      }
     },
     {
@@ -1808,6 +2302,10 @@
       "pro": "Google's official tool.",
       "con": "Very heavy.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.google.AndroidStudio"
      }
     },
     {
@@ -1821,6 +2319,10 @@
       "pro": "Official, many examples.",
       "con": "Only for microcontrollers.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "cc.arduino.IDE2"
      }
     },
     {
@@ -1834,6 +2336,10 @@
       "pro": "Very fast, polished.",
       "con": "Paid licence (free to try).",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "later",
+      "why": "the Flatpak is no longer maintained (Sublime's own repository would be a system package)"
      }
     }
    ]
@@ -1851,12 +2357,16 @@
      "badge": "★ Highly recommended",
      "summary": "Claude, Anthropic's assistant, in its own window",
      "source": "From Anthropic · into your home folder",
-     "install": "home:claude-desktop (avola-app)",
      "hover": {
       "what": "Anthropic's Claude as a desktop app: chat, projects, files and connectors.",
       "pro": "Same Claude as on the web, plus desktop extensions and your own folders.",
       "con": "Needs a Claude account; runs in Anthropic's cloud.",
       "how": "Downloaded from Anthropic into your home folder by avola-app – its licence doesn't allow it inside the image. Updated daily the same way."
+     },
+     "installNote": "home:claude-desktop (avola-app)",
+     "way": {
+      "method": "home",
+      "id": "claude-desktop"
      }
     },
     {
@@ -1865,12 +2375,17 @@
      "badge": "★ Highly recommended",
      "summary": "Claude in your terminal – reads, writes and runs code with you",
      "source": "From Anthropic · official installer",
-     "install": "official-installer (curl -fsSL https://claude.ai/install.sh | bash, as avola-user-setup does today)",
      "hover": {
       "what": "Anthropic's coding agent for the terminal.",
       "pro": "Works on whole projects; also opens from Avola's terminal table.",
       "con": "Needs a Claude plan or an API key.",
       "how": "Anthropic's official installer puts it into ~/.local/bin; it keeps itself up to date."
+     },
+     "installNote": "official-installer (curl -fsSL https://claude.ai/install.sh | bash, as avola-user-setup does today)",
+     "way": {
+      "method": "script",
+      "url": "https://claude.ai/install.sh",
+      "check": "claude"
      }
     },
     {
@@ -1879,12 +2394,16 @@
      "badge": "",
      "summary": "OpenAI's assistant – chat, work tasks and Codex in one app",
      "source": "From OpenAI · into your home folder · preview",
-     "install": "home:chatgpt (avola-app, OpenAI's rpm – preview)",
      "hover": {
       "what": "OpenAI's official desktop app for Linux (preview): ChatGPT, ChatGPT Work and Codex.",
       "pro": "The most used AI assistant; voice, images, Codex built in.",
       "con": "Preview release; closed source; needs an OpenAI account.",
       "how": "Downloaded from OpenAI (their rpm) into your home folder by avola-app, checked before install. Updated daily the same way."
+     },
+     "installNote": "home:chatgpt (avola-app, OpenAI's rpm – preview)",
+     "way": {
+      "method": "later",
+      "why": "needs a new avola-app entry (chatgpt)"
      }
     },
     {
@@ -1893,12 +2412,16 @@
      "badge": "",
      "summary": "Google's assistant, with your Google apps",
      "source": "Web app · gemini.google.com",
-     "install": "webapp:https://gemini.google.com",
      "hover": {
       "what": "Google's AI assistant, connected to Gmail, Drive and Calendar if you like.",
       "pro": "Strong at research and long documents; free plan.",
       "con": "No Linux app from Google yet – runs as a web app; needs a Google account.",
       "how": "A menu entry that opens gemini.google.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://gemini.google.com",
+     "way": {
+      "method": "webapp",
+      "url": "https://gemini.google.com"
      }
     },
     {
@@ -1907,12 +2430,16 @@
      "badge": "",
      "summary": "Microsoft's assistant",
      "source": "Web app · copilot.microsoft.com",
-     "install": "webapp:https://copilot.microsoft.com",
      "hover": {
       "what": "Microsoft's AI assistant, works with Microsoft 365.",
       "pro": "Free; good with Word, Excel and Outlook files.",
       "con": "No Linux app; tied to a Microsoft account.",
       "how": "A menu entry that opens copilot.microsoft.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://copilot.microsoft.com",
+     "way": {
+      "method": "webapp",
+      "url": "https://copilot.microsoft.com"
      }
     },
     {
@@ -1921,12 +2448,16 @@
      "badge": "",
      "summary": "Answers with sources from the web",
      "source": "Web app · perplexity.ai",
-     "install": "webapp:https://www.perplexity.ai",
      "hover": {
       "what": "AI search engine that answers with links to its sources.",
       "pro": "Every answer shows where it comes from.",
       "con": "Best features need a paid plan.",
       "how": "A menu entry that opens perplexity.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://www.perplexity.ai",
+     "way": {
+      "method": "webapp",
+      "url": "https://www.perplexity.ai"
      }
     },
     {
@@ -1935,12 +2466,16 @@
      "badge": "",
      "summary": "xAI's assistant",
      "source": "Web app · grok.com",
-     "install": "webapp:https://grok.com",
      "hover": {
       "what": "xAI's assistant, with live posts from X.",
       "pro": "Up-to-date with what is happening on X.",
       "con": "Needs an X or xAI account for most use.",
       "how": "A menu entry that opens grok.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://grok.com",
+     "way": {
+      "method": "webapp",
+      "url": "https://grok.com"
      }
     },
     {
@@ -1949,12 +2484,16 @@
      "badge": "",
      "summary": "Chinese assistant with open models",
      "source": "Web app · chat.deepseek.com",
-     "install": "webapp:https://chat.deepseek.com",
      "hover": {
       "what": "DeepSeek's chat; its models are also free to run locally (Ollama, LM Studio).",
       "pro": "Free, strong at maths and code.",
       "con": "Servers in China – mind what you share.",
       "how": "A menu entry that opens chat.deepseek.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://chat.deepseek.com",
+     "way": {
+      "method": "webapp",
+      "url": "https://chat.deepseek.com"
      }
     },
     {
@@ -1963,12 +2502,16 @@
      "badge": "",
      "summary": "Mistral's assistant – made in Europe",
      "source": "Web app · chat.mistral.ai",
-     "install": "webapp:https://chat.mistral.ai",
      "hover": {
       "what": "Mistral AI's assistant from France, under EU rules.",
       "pro": "European provider; fast; free plan.",
       "con": "Fewer extras than ChatGPT or Gemini.",
       "how": "A menu entry that opens chat.mistral.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://chat.mistral.ai",
+     "way": {
+      "method": "webapp",
+      "url": "https://chat.mistral.ai"
      }
     },
     {
@@ -1977,12 +2520,16 @@
      "badge": "",
      "summary": "Google's image maker and editor",
      "source": "Web app · inside Gemini",
-     "install": "webapp:https://gemini.google.com (image tool)",
      "hover": {
       "what": "Google's image model for making and editing pictures, used inside Gemini.",
       "pro": "Very good at editing photos while keeping faces and details.",
       "con": "Runs in Google's cloud; needs a Google account.",
       "how": "A menu entry that opens Gemini's image tool in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://gemini.google.com (image tool)",
+     "way": {
+      "method": "webapp",
+      "url": "https://gemini.google.com"
      }
     },
     {
@@ -1991,12 +2538,16 @@
      "badge": "",
      "summary": "The best-known AI image maker",
      "source": "Web app · midjourney.com",
-     "install": "webapp:https://www.midjourney.com",
      "hover": {
       "what": "Makes artwork and photos from text.",
       "pro": "Outstanding style and quality.",
       "con": "Paid plans only.",
       "how": "A menu entry that opens midjourney.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     },
+     "installNote": "webapp:https://www.midjourney.com",
+     "way": {
+      "method": "webapp",
+      "url": "https://www.midjourney.com"
      }
     },
     {
@@ -2005,7 +2556,6 @@
      "badge": "★ Recommended",
      "summary": "Runs AI models on your own computer",
      "source": "Homebrew",
-     "install": "brew:ollama (+ user service, off by default)",
      "hover": {
       "what": "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).",
       "pro": "Private and offline; Alpaca, Open WebUI and OpenClaw can use it.",
@@ -2014,7 +2564,12 @@
      },
      "requires": [
       "Homebrew"
-     ]
+     ],
+     "installNote": "brew:ollama (+ user service, off by default)",
+     "way": {
+      "method": "brew",
+      "formula": "ollama"
+     }
     },
     {
      "name": "LM Studio",
@@ -2022,12 +2577,16 @@
      "badge": "★ Recommended",
      "summary": "Find, download and chat with local models",
      "source": "From LM Studio · AppImage",
-     "install": "appimage:lmstudio (newest build from LM Studio's download redirect, Gear Lever)",
      "hover": {
       "what": "The best-known desktop app for local AI models.",
       "pro": "Easy model browser, GPU support, local server for other apps.",
       "con": "Closed source (free to use); big models need lots of memory.",
       "how": "AppImage downloaded from LM Studio, managed by Gear Lever, which keeps it up to date."
+     },
+     "installNote": "appimage:lmstudio (newest build from LM Studio's download redirect, Gear Lever)",
+     "way": {
+      "method": "later",
+      "why": "an AppImage, kept up to date by Gear Lever"
      }
     },
     {
@@ -2036,7 +2595,6 @@
      "badge": "",
      "summary": "OpenAI's coding agent for the terminal",
      "source": "Homebrew",
-     "install": "brew:codex",
      "hover": {
       "what": "OpenAI's coding agent in the terminal (also inside the ChatGPT app).",
       "pro": "Works on whole projects; ChatGPT plan or API key.",
@@ -2045,7 +2603,12 @@
      },
      "requires": [
       "Homebrew"
-     ]
+     ],
+     "installNote": "brew:codex",
+     "way": {
+      "method": "brew",
+      "formula": "codex"
+     }
     },
     {
      "name": "Gemini CLI",
@@ -2053,7 +2616,6 @@
      "badge": "",
      "summary": "Google's coding agent for the terminal",
      "source": "Homebrew",
-     "install": "brew:gemini-cli",
      "hover": {
       "what": "Google's open-source coding agent for the terminal.",
       "pro": "Open source; generous free use with a Google account.",
@@ -2062,7 +2624,12 @@
      },
      "requires": [
       "Homebrew"
-     ]
+     ],
+     "installNote": "brew:gemini-cli",
+     "way": {
+      "method": "brew",
+      "formula": "gemini-cli"
+     }
     },
     {
      "name": "OpenCode",
@@ -2070,7 +2637,6 @@
      "badge": "",
      "summary": "Open-source coding agent, any model",
      "source": "Homebrew",
-     "install": "brew:opencode",
      "hover": {
       "what": "Terminal coding agent that works with Claude, GPT, Gemini or local models.",
       "pro": "Open source; bring your own model or key.",
@@ -2079,7 +2645,12 @@
      },
      "requires": [
       "Homebrew"
-     ]
+     ],
+     "installNote": "brew:opencode",
+     "way": {
+      "method": "brew",
+      "formula": "opencode"
+     }
     },
     {
      "name": "OpenClaw",
@@ -2087,7 +2658,6 @@
      "badge": "",
      "summary": "Personal AI agent you reach from your chat apps",
      "source": "npm · with Homebrew's Node",
-     "install": "npm -g openclaw with Homebrew's node, prefix in home; gateway as systemd user unit",
      "hover": {
       "what": "Self-hosted agent: talks to you over Telegram, WhatsApp, Signal and others and does tasks for you.",
       "pro": "Open source; runs on your computer; any model.",
@@ -2096,7 +2666,12 @@
      },
      "requires": [
       "Homebrew"
-     ]
+     ],
+     "installNote": "npm -g openclaw with Homebrew's node, prefix in home; gateway as systemd user unit",
+     "way": {
+      "method": "later",
+      "why": "an npm package with Homebrew's Node"
+     }
     },
     {
      "name": "Hermes Agent",
@@ -2104,12 +2679,16 @@
      "badge": "",
      "summary": "Nous Research's agent with memory and skills",
      "source": "From Nous Research · official installer",
-     "install": "official-installer (hermes-agent.nousresearch.com/install.sh → ~/.local/bin)",
      "hover": {
       "what": "Open-source agent that remembers, learns skills and runs scheduled tasks.",
       "pro": "MIT licence; works with many providers or local models.",
       "con": "Needs a provider account or a local model.",
       "how": "Nous Research's official installer puts it into ~/.local/bin (needs only git, which Avola has). Updates with `hermes update`."
+     },
+     "installNote": "official-installer (hermes-agent.nousresearch.com/install.sh → ~/.local/bin)",
+     "way": {
+      "method": "later",
+      "why": "its official installer"
      }
     },
     {
@@ -2118,12 +2697,16 @@
      "badge": "",
      "summary": "Local image and video generation",
      "source": "From Comfy · AppImage",
-     "install": "appimage:comfy-desktop (self-updating, kept in a user-writable folder)",
      "hover": {
       "what": "Comfy Desktop: node-based image, video and 3D generation on your own GPU.",
       "pro": "The most capable local image tool; huge community.",
       "con": "Needs a strong GPU; takes time to learn.",
       "how": "Comfy Desktop's AppImage, kept in your home folder; it updates itself."
+     },
+     "installNote": "appimage:comfy-desktop (self-updating, kept in a user-writable folder)",
+     "way": {
+      "method": "later",
+      "why": "an AppImage, kept up to date by Gear Lever"
      }
     },
     {
@@ -2132,12 +2715,16 @@
      "badge": "",
      "summary": "Automations with AI steps (like Zapier)",
      "source": "Podman container",
-     "install": "podman-quadlet:docker.n8n.io/n8nio/n8n (user unit)",
      "hover": {
       "what": "Workflow automation: connect apps and add AI steps.",
       "pro": "Self-hosted; hundreds of integrations.",
       "con": "Runs in the browser at a local address; some features need a licence.",
       "how": "The official n8n image runs in Podman as your own background service (a Podman Quadlet in your home folder). Updated by pulling the new image."
+     },
+     "installNote": "podman-quadlet:docker.n8n.io/n8nio/n8n (user unit)",
+     "way": {
+      "method": "later",
+      "why": "a Podman container as a user service"
      }
     },
     {
@@ -2146,12 +2733,16 @@
      "badge": "",
      "summary": "ChatGPT-style web interface for local models",
      "source": "Podman container",
-     "install": "podman-quadlet:ghcr.io/open-webui/open-webui:main (user unit)",
      "hover": {
       "what": "Web interface for Ollama and other model servers, with chats, documents and users.",
       "pro": "Feels like ChatGPT, fully local with Ollama.",
       "con": "Opens in the browser at a local address.",
       "how": "The official image runs in Podman as your own background service (Podman Quadlet in your home folder). Updated by pulling the new image."
+     },
+     "installNote": "podman-quadlet:ghcr.io/open-webui/open-webui:main (user unit)",
+     "way": {
+      "method": "later",
+      "why": "a Podman container as a user service"
      }
     },
     {
@@ -2160,12 +2751,16 @@
      "badge": "",
      "summary": "Local chat with your documents",
      "source": "Flathub",
-     "install": "flatpak:io.gpt4all.gpt4all",
      "hover": {
       "what": "Nomic's app for chatting with local models and your own files.",
       "pro": "Runs on ordinary laptops, no GPU needed.",
       "con": "Smaller models than LM Studio.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "installNote": "flatpak:io.gpt4all.gpt4all",
+     "way": {
+      "method": "flatpak",
+      "id": "io.gpt4all.gpt4all"
      }
     },
     {
@@ -2174,12 +2769,16 @@
      "badge": "",
      "summary": "Offline AI assistant",
      "source": "Flathub",
-     "install": "flatpak:ai.jan.Jan",
      "hover": {
       "what": "ChatGPT-style assistant that runs models locally.",
       "pro": "Open source, offline, many models to download.",
       "con": "Big models need lots of memory and disk space.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "installNote": "flatpak:ai.jan.Jan",
+     "way": {
+      "method": "flatpak",
+      "id": "ai.jan.Jan"
      }
     },
     {
@@ -2188,12 +2787,16 @@
      "badge": "",
      "summary": "Chat with AI models running on your own computer",
      "source": "Flathub",
-     "install": "flatpak:com.jeffser.Alpaca",
      "hover": {
       "what": "Chat window for local AI models (Ollama built in).",
       "pro": "Private and offline – nothing leaves your computer.",
       "con": "Good models need a strong GPU or lots of memory.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "installNote": "flatpak:com.jeffser.Alpaca",
+     "way": {
+      "method": "flatpak",
+      "id": "com.jeffser.Alpaca"
      }
     },
     {
@@ -2202,12 +2805,16 @@
      "badge": "",
      "summary": "Chat with your documents – local or cloud",
      "source": "From Mintplex Labs · AppImage",
-     "install": "appimage:anythingllm (Gear Lever)",
      "hover": {
       "what": "All-in-one app: your documents, local or cloud models, agents.",
       "pro": "Easy document chat; many providers.",
       "con": "Large download.",
       "how": "AppImage from Mintplex Labs, managed by Gear Lever."
+     },
+     "installNote": "appimage:anythingllm (Gear Lever)",
+     "way": {
+      "method": "later",
+      "why": "an AppImage, kept up to date by Gear Lever"
      }
     },
     {
@@ -2216,12 +2823,16 @@
      "badge": "",
      "summary": "Offline dictation and read-aloud",
      "source": "Flathub",
-     "install": "flatpak:net.mkiol.SpeechNote",
      "hover": {
       "what": "Speech to text and text to speech, fully offline, many languages.",
       "pro": "Private; works in German and English.",
       "con": "Models take some disk space.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "installNote": "flatpak:net.mkiol.SpeechNote",
+     "way": {
+      "method": "flatpak",
+      "id": "net.mkiol.SpeechNote"
      }
     }
    ]
@@ -2256,6 +2867,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.kde.kdenlive"
      }
     },
     {
@@ -2269,6 +2884,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.shotcut.Shotcut"
      }
     },
     {
@@ -2282,6 +2901,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.openshot.OpenShot"
      }
     },
     {
@@ -2295,6 +2918,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "no.mifi.losslesscut"
      }
     },
     {
@@ -2308,6 +2935,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "org.pitivi.Pitivi"
      }
     },
     {
@@ -2321,6 +2952,10 @@
       "pro": "",
       "con": "",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "io.github.jliljebl.Flowblade"
      }
     }
    ],

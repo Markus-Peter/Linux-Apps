@@ -1,0 +1,485 @@
+#!/usr/bin/python3 -I
+"""PTLA-portal backend – everything the window asks for, as JSON (or progress lines).
+
+  backend status                 the catalogue with each app's state (installed, can be ticked, why not)
+  backend installed              "Your apps": every app on the computer once, with how it is installed
+  backend install <key>…         install apps in this order; prints "@@app <key> <state> <text>" lines
+  backend remove <kind> <id> [--data]   remove an app the way it came in (flatpak-system, flatpak-user,
+                                 home, brew, webapp, claude-code); --data also deletes its settings
+  backend search <words>         Flathub search in the local AppStream data (the same Discover uses)
+  backend logo <accent> <text> <out.svg>   the logo in the desktop's colours
+  backend welcome-done | welcome-state   the first-start welcome (opens by itself only once)
+
+Nothing here changes the system without the user's say: Flatpaks go through Flatpak's own prompt
+(as in Discover), everything else is installed into the home folder. Homebrew's first setup needs the
+admin password once (avola-brew setup, in a terminal window).
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+HERE = Path(__file__).resolve().parent
+DATA = Path(os.environ.get("PTLA_DATA") or "/usr/share/ptla")
+if not (DATA / "catalogue/pages.json").exists():                  # a checkout: libexec/../
+    DATA = HERE.parent
+CONFIG = [Path("/etc/ptla/config.json"), DATA / "config.json"]
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "avola"
+APPS = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "applications"
+BREW = "/home/linuxbrew/.linuxbrew/bin/brew"
+CHROMIUMS = ["com.brave.Browser", "com.google.Chrome", "org.chromium.Chromium", "com.vivaldi.Vivaldi",
+             "com.microsoft.Edge", "io.github.ungoogled_software.ungoogled_chromium"]
+
+
+def out(obj):
+    print(json.dumps(obj, ensure_ascii=False))
+
+
+def sh(*cmd, timeout=60):
+    if not shutil.which(cmd[0]) and not Path(cmd[0]).exists():
+        return 127, ""
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, r.stdout
+    except (subprocess.TimeoutExpired, OSError):
+        return 1, ""
+
+
+def config():
+    for c in CONFIG:
+        try:
+            return json.loads(c.read_text())
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+# --- what is on the computer -------------------------------------------------------------------
+def flatpaks():
+    """{app id: (installation, name, origin)} for system and user Flatpaks."""
+    res = {}
+    for inst in ("system", "user"):
+        code, txt = sh("flatpak", "list", "--app", f"--{inst}", "--columns=application,name,origin")
+        for line in txt.splitlines():
+            p = line.split("\t")
+            if len(p) >= 2 and p[0]:
+                res.setdefault(p[0], (inst, p[1], p[2] if len(p) > 2 else ""))
+    return res
+
+
+def home_apps():
+    code, txt = sh("avola-app", "list")
+    res = {}
+    for line in txt.splitlines():
+        p = line.split("\t")
+        if len(p) == 2 and p[1].strip() not in ("", "-"):
+            res[p[0].strip()] = p[1].strip()
+    return res
+
+
+def brew_formulae():
+    if not Path(BREW).exists():
+        return set()
+    code, txt = sh(BREW, "list", "--formula", "-1", timeout=30)
+    return set(txt.split())
+
+
+def webapps():
+    res = {}
+    for f in APPS.glob("ptla-web-*.desktop") if APPS.is_dir() else []:
+        name = ""
+        for line in f.read_text(errors="replace").splitlines():
+            if line.startswith("Name="):
+                name = line[5:]
+        res[f.stem[len("ptla-web-"):]] = (name, f)
+    return res
+
+
+def claude_code():
+    return (HOME / ".local/bin/claude").exists()
+
+
+def appstream_icon(app_id):
+    for base in ("/var/lib/flatpak/appstream/flathub", str(HOME / ".local/share/flatpak/appstream/flathub")):
+        for arch in ("x86_64", "aarch64"):
+            for size in ("128x128", "64x64"):
+                p = Path(base) / arch / "active/icons" / size / f"{app_id}.png"
+                if p.exists():
+                    return str(p)
+    for base in ("/var/lib/flatpak/exports/share/icons/hicolor", str(HOME / ".local/share/flatpak/exports/share/icons/hicolor")):
+        for size in ("128x128", "scalable"):
+            for ext in ("png", "svg"):
+                p = Path(base) / size / "apps" / f"{app_id}.{ext}"
+                if p.exists():
+                    return str(p)
+    return ""
+
+
+# --- the catalogue -----------------------------------------------------------------------------
+def catalogue():
+    return json.loads((DATA / "catalogue/pages.json").read_text())
+
+
+def state_of(a, have):
+    """installed, can (can be ticked), why (when not)."""
+    w = a.get("way") or {"method": "later", "why": ""}
+    m = w["method"]
+    needs = a.get("needs") or {}
+    missing = [c for c in needs.get("commands", []) if not shutil.which(c)]
+    installed = False
+    if m == "flatpak":
+        installed = w["id"] in have["flatpak"]
+    elif m == "home":
+        installed = w["id"] in have["home"]
+    elif m == "brew-setup":
+        installed = Path(BREW).exists()
+    elif m == "brew":
+        installed = w["formula"] in have["brew"]
+    elif m == "script":
+        installed = claude_code() if w.get("check") == "claude" else bool(shutil.which(w.get("check", "")))
+    elif m == "webapp":
+        installed = slug(a["name"]) in have["web"]
+    elif m == "dropbox":
+        installed = (HOME / ".dropbox-dist").is_dir()
+    elif m == "image":
+        installed = bool(shutil.which(w.get("command", "")))
+    if installed:
+        return True, False, ""
+    if missing and needs.get("edition"):
+        return False, False, "needs:" + needs.get("why", "")
+    if m == "later":
+        return False, False, "later:" + w.get("why", "")
+    if m == "image":
+        return False, False, "needs:" + needs.get("why", "Part of another Avola image.")
+    if m == "home" and not shutil.which("avola-app"):
+        return False, False, "later:needs Avola's avola-app"
+    if m in ("brew-setup",) and not shutil.which("avola-brew"):
+        return False, False, "later:needs Avola's avola-brew"
+    if m == "flatpak" and not shutil.which("flatpak"):
+        return False, False, "later:Flatpak is not installed"
+    return False, True, ""
+
+
+def status():
+    cfg = config()
+    have = {"flatpak": flatpaks(), "home": home_apps(), "brew": brew_formulae(), "web": webapps()}
+    cat = catalogue()
+    pages = []
+    for p in cat["pages"]:
+        page = {k: p.get(k) for k in ("title", "kind", "intro", "banner", "extra")}
+        apps = []
+        for a in p.get("apps", []):
+            if p["kind"] == "more":
+                continue                      # the More apps page searches Flathub itself
+            inst, can, why = state_of(a, have)
+            w = a.get("way") or {}
+            apps.append({
+                "key": slug(a["name"]), "name": a["name"], "badge": a.get("badge", ""),
+                "highly": "Highly" in a.get("badge", ""), "summary": a.get("summary", ""),
+                "source": a.get("source", ""), "hover": a.get("hover") or {},
+                "requires": [slug(r) for r in a.get("requires", [])],
+                "requiresNames": a.get("requires", []),
+                "method": w.get("method", "later"), "installed": inst, "can": can,
+                "why": why.split(":", 1)[1] if why else "", "whyKind": why.split(":", 1)[0] if why else "",
+                "icon": appstream_icon(w["id"]) if w.get("method") == "flatpak" else "",
+            })
+        page["apps"] = apps
+        pages.append(page)
+    rnd = 100
+    try:                      # Avola's Roundness (Avola settings → Desktop), for the buttons and cards
+        for line in (STATE / "bar-buttons").read_text().splitlines():
+            if line.startswith("radius="):
+                rnd = int(line.split("=", 1)[1])
+    except (OSError, ValueError):
+        pass
+    return {"edition": cfg.get("edition", ""), "pages": pages, "roundness": rnd,
+            "switcher": bool(shutil.which("bootc-image-switcher")),
+            "discover": bool(shutil.which("plasma-discover")),
+            "welcomeDone": (STATE / "ptla-welcome.done").exists()}
+
+
+def find_app(key):
+    for p in catalogue()["pages"]:
+        for a in p.get("apps", []):
+            if slug(a["name"]) == key and p["kind"] != "more":
+                return a
+    return None
+
+
+# --- installing --------------------------------------------------------------------------------
+def say(key, state, text=""):
+    print(f"@@app {key} {state} {text}", flush=True)
+
+
+def stream(cmd, key):
+    """Run a command, pass its lines on as progress; returns the exit code."""
+    try:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    except OSError as e:
+        say(key, "line", str(e))
+        return 127
+    last = ""
+    for line in p.stdout:
+        line = line.strip().replace("\r", " ")
+        if line and line != last:
+            last = line
+            say(key, "line", line[-160:])
+    return p.wait()
+
+
+def install_webapp(a, url):
+    APPS.mkdir(parents=True, exist_ok=True)
+    fl = flatpaks()
+    browser = next((b for b in CHROMIUMS if b in fl), "")
+    if browser:      # its own window, like an app
+        exe = f"flatpak run {browser} --app={url}"
+        note = "opens in its own window"
+    else:
+        exe = f"xdg-open {url}"
+        note = "opens in your browser (a Chromium browser such as Brave gives it its own window)"
+    f = APPS / f"ptla-web-{slug(a['name'])}.desktop"
+    f.write_text("[Desktop Entry]\nType=Application\n"
+                 f"Name={a['name']}\nComment={a.get('summary', '')}\n"
+                 f"Exec={exe}\nIcon=internet-web-browser\nCategories=Network;\n"
+                 "X-PTLA=webapp\n")
+    return 0, note
+
+
+def install_dropbox(key):
+    if not shutil.which("dropbox"):
+        say(key, "line", "The dropbox launcher is not in this image")
+        return 1
+    code = stream(["dropbox", "start", "-i"], key)
+    # Dolphin: switch on KDE's own Dropbox plugin (dolphin-plugins) – only switched, KDE's setting
+    if shutil.which("kreadconfig6") and shutil.which("kwriteconfig6"):
+        cur = subprocess.run(["kreadconfig6", "--file", "dolphinrc", "--group", "VersionControl",
+                              "--key", "enabledPlugins"], capture_output=True, text=True).stdout.strip()
+        plugins = [x for x in cur.split(",") if x]
+        if "Dropbox" not in plugins:
+            plugins.append("Dropbox")
+            subprocess.run(["kwriteconfig6", "--file", "dolphinrc", "--group", "VersionControl",
+                            "--key", "enabledPlugins", ",".join(plugins)])
+    return code
+
+
+def install_one(key):
+    a = find_app(key)
+    if not a:
+        say(key, "failed", "not in the catalogue")
+        return False
+    w = a.get("way") or {}
+    m = w.get("method")
+    say(key, "start", a["name"])
+    note = ""
+    if m == "flatpak":
+        code = stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", w["id"]], key)
+    elif m == "home":
+        code = stream(["avola-app", "install", w["id"]], key)
+    elif m == "brew-setup":
+        # sudo once (Homebrew's folder /home/linuxbrew) – in a terminal window, where the password is asked
+        term = shutil.which("konsole")
+        if not term:
+            say(key, "failed", "needs a terminal (Konsole)")
+            return False
+        code = stream([term, "--nofork", "-e", "bash", "-c",
+                       "avola-brew setup; echo; read -rp 'Press Enter to close this window '"], key)
+        code = 0 if Path(BREW).exists() else (code or 1)
+    elif m == "brew":
+        if not Path(BREW).exists():
+            say(key, "failed", "needs Homebrew first")
+            return False
+        code = stream([BREW, "install", w["formula"]], key)
+    elif m == "script":
+        code = stream(["bash", "-c", f"set -o pipefail; curl -fsSL {w['url']} | bash"], key)
+        if w.get("check") == "claude":
+            code = 0 if claude_code() else (code or 1)
+    elif m == "webapp":
+        code, note = install_webapp(a, w["url"])
+    elif m == "dropbox":
+        code = install_dropbox(key)
+    else:
+        say(key, "failed", "not in this version of PTLA-portal")
+        return False
+    if code == 0:
+        say(key, "done", note)
+        return True
+    say(key, "failed", f"stopped (code {code})")
+    return False
+
+
+def install(keys):
+    # what an app needs goes first (Homebrew before Ollama)
+    order = []
+    for k in keys:
+        a = find_app(k)
+        for r in (a or {}).get("requires", []):
+            rk = slug(r)
+            if rk not in order:
+                order.append(rk)
+        if k not in order:
+            order.append(k)
+    have = {"flatpak": flatpaks(), "home": home_apps(), "brew": brew_formulae(), "web": webapps()}
+    ok = True
+    skip = set()
+    for k in order:
+        if k in skip:
+            continue
+        a = find_app(k)
+        if a and state_of(a, have)[0]:
+            say(k, "done", "already installed")
+            continue
+        if not install_one(k):
+            ok = False
+            # an app whose requirement failed can't follow
+            for later in order[order.index(k) + 1:]:
+                la = find_app(later)
+                if la and k in [slug(r) for r in la.get("requires", [])]:
+                    say(later, "failed", f"needs {a['name'] if a else k}, which did not install")
+                    skip.add(later)
+    return ok
+
+
+# --- Your apps ---------------------------------------------------------------------------------
+def installed():
+    names = {}
+    for p in catalogue()["pages"]:
+        for a in p.get("apps", []):
+            w = a.get("way") or {}
+            if w.get("method") == "flatpak":
+                names[w["id"]] = a["name"]
+    res = []
+    for app_id, (inst, name, origin) in sorted(flatpaks().items(), key=lambda x: x[1][1].lower()):
+        res.append({"kind": f"flatpak-{inst}", "id": app_id, "name": names.get(app_id, name),
+                    "how": f"Flatpak · {origin or 'flathub'} · {'for everyone' if inst == 'system' else 'only you'}",
+                    "icon": appstream_icon(app_id), "removable": True, "data": True})
+    titles = {"claude-desktop": "Claude Desktop", "vscode": "Visual Studio Code", "proton-pass": "Proton Pass",
+              "proton-mail": "Proton Mail", "proton-authenticator": "Proton Authenticator"}
+    for app_id, ver in home_apps().items():
+        res.append({"kind": "home", "id": app_id, "name": titles.get(app_id, app_id),
+                    "how": f"Home install · version {ver}", "icon": "", "removable": True, "data": False})
+    if claude_code():
+        res.append({"kind": "claude-code", "id": "claude", "name": "Claude Code",
+                    "how": "Home install · Anthropic's installer", "icon": "", "removable": True, "data": False})
+    if Path(BREW).exists():
+        code, txt = sh(BREW, "leaves", timeout=30)
+        for f in txt.split():
+            res.append({"kind": "brew", "id": f, "name": f, "how": "Homebrew", "icon": "",
+                        "removable": True, "data": False})
+        res.append({"kind": "homebrew", "id": "homebrew", "name": "Homebrew", "how": "In /home/linuxbrew",
+                    "icon": "", "removable": False, "data": False,
+                    "note": "Remove it with Homebrew's own uninstall script in a terminal"})
+    for key, (name, f) in webapps().items():
+        res.append({"kind": "webapp", "id": key, "name": name, "how": "Web app · a menu entry",
+                    "icon": "", "removable": True, "data": False})
+    # the same app twice (e.g. Flatpak and home install)
+    seen = {}
+    for r in res:
+        seen.setdefault(r["name"].lower(), []).append(r)
+    for r in res:
+        r["twice"] = len(seen[r["name"].lower()]) > 1
+    return res
+
+
+def remove(kind, app_id, data=False):
+    if kind in ("flatpak-system", "flatpak-user"):
+        cmd = ["flatpak", "uninstall", "--" + kind.split("-")[1], "-y", "--noninteractive"]
+        if data:
+            cmd.append("--delete-data")
+        r = subprocess.run(cmd + [app_id], capture_output=True, text=True)
+        print((r.stdout + r.stderr).strip()[-300:])
+        return r.returncode
+    if kind == "home":
+        return subprocess.run(["avola-app", "remove", app_id]).returncode
+    if kind == "brew":
+        return subprocess.run([BREW, "uninstall", app_id]).returncode
+    if kind == "webapp":
+        (APPS / f"ptla-web-{app_id}.desktop").unlink(missing_ok=True)
+        return 0
+    if kind == "claude-code":
+        (HOME / ".local/bin/claude").unlink(missing_ok=True)
+        shutil.rmtree(HOME / ".local/share/claude", ignore_errors=True)
+        return 0
+    print("can't remove this here")
+    return 1
+
+
+# --- More apps: Flathub search -----------------------------------------------------------------
+def search(words):
+    code, txt = sh("flatpak", "search", "--columns=application,name,description,remotes", words, timeout=30)
+    fl = flatpaks()
+    res = []
+    for line in txt.splitlines():
+        p = line.split("\t")
+        if len(p) >= 3 and "." in p[0] and "flathub" in (p[3] if len(p) > 3 else "flathub"):
+            res.append({"id": p[0], "name": p[1], "summary": p[2], "icon": appstream_icon(p[0]),
+                        "installed": p[0] in fl})
+    return res[:60]
+
+
+def install_flatpak_ids(ids):
+    ok = True
+    for i in ids:
+        say(i, "start", i)
+        code = stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", i], i)
+        say(i, "done" if code == 0 else "failed", "" if code == 0 else f"stopped (code {code})")
+        ok = ok and code == 0
+    return ok
+
+
+# --- the logo ----------------------------------------------------------------------------------
+def logo(accent, text, dest):
+    def rgb(h):
+        h = h.lstrip("#")
+        return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+    def tint(c, t):
+        return "#%02X%02X%02X" % tuple(round(v * (1 - t) + 255 * t) for v in c)
+    acc = rgb(accent)
+    svg = (DATA / "data/logo/ptla-logo-template.svg").read_text() if (DATA / "data/logo").is_dir() \
+        else (DATA / "logo/ptla-logo-template.svg").read_text()
+    for key, val in {"{ACCENT}": "#%02X%02X%02X" % tuple(acc), "{OUTER}": "#" + text.lstrip("#").upper(),
+                     "{TINT78}": tint(acc, .78), "{TINT75}": tint(acc, .75), "{TINT88}": tint(acc, .88),
+                     "{TINT45}": tint(acc, .45), "{TINT80}": tint(acc, .80)}.items():
+        svg = svg.replace(key, val)
+    Path(dest).parent.mkdir(parents=True, exist_ok=True)
+    Path(dest).write_text(svg)
+    print(dest)
+
+
+def main(a):
+    if not a:
+        raise SystemExit(__doc__)
+    c = a[0]
+    if c == "status":
+        out(status())
+    elif c == "installed":
+        out(installed())
+    elif c == "install" and len(a) > 1:
+        sys.exit(0 if install(a[1:]) else 1)
+    elif c == "install-flatpak" and len(a) > 1:
+        sys.exit(0 if install_flatpak_ids(a[1:]) else 1)
+    elif c == "remove" and len(a) >= 3:
+        sys.exit(remove(a[1], a[2], "--data" in a))
+    elif c == "search" and len(a) > 1:
+        out(search(" ".join(a[1:])))
+    elif c == "logo" and len(a) == 4:
+        logo(a[1], a[2], a[3])
+    elif c == "welcome-done":
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "ptla-welcome.done").write_text("")
+    elif c == "welcome-state":
+        print("done" if (STATE / "ptla-welcome.done").exists() else "new")
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
