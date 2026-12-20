@@ -2241,20 +2241,20 @@
      }
     },
     {
-     "name": "GitHub Desktop",
+     "name": "GitHub Desktop Plus",
      "recommended": false,
      "badge": "",
-     "summary": "Git GUI",
+     "summary": "GitHub Desktop, kept up to date – a Git client for power users",
      "source": "Flathub",
      "hover": {
-      "what": "Git with a window.",
-      "pro": "Easy for GitHub repositories.",
-      "con": "Not made by GitHub for Linux.",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+      "what": "An up-to-date fork of GitHub Desktop with extra features: commit, branch, pull and push with clicks instead of commands.",
+      "pro": "Looks and works like GitHub Desktop, maintained and updated.",
+      "con": "Made by a community developer (Pol Rivero), not by GitHub itself.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time. (Markus 2026-12-20: replaces GitHub Desktop, whose Flatpak is no longer maintained.)"
      },
      "way": {
-      "method": "later",
-      "why": "no maintained Flatpak any more (Flathub suggests Desktop Plus)"
+      "method": "flatpak",
+      "id": "org.desktop_plus.desktop-plus"
      }
     },
     {
@@ -2330,16 +2330,16 @@
      "recommended": false,
      "badge": "",
      "summary": "Code editor",
-     "source": "Flathub",
+     "source": "From Sublime HQ · into your home folder",
      "hover": {
       "what": "Fast code editor.",
       "pro": "Very fast, polished.",
       "con": "Paid licence (free to try).",
-      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+      "how": "Sublime HQ's own Linux download, installed into your home folder by Avola (like VS Code) – nothing of it is in the image, it updates daily with Avola's app updates, removable any time. Paid software with a free evaluation."
      },
      "way": {
-      "method": "later",
-      "why": "the Flatpak is no longer maintained (Sublime's own repository would be a system package)"
+      "method": "home",
+      "id": "sublime-text"
      }
     }
    ]
@@ -2402,8 +2402,8 @@
      },
      "installNote": "home:chatgpt (avola-app, OpenAI's rpm – preview)",
      "way": {
-      "method": "later",
-      "why": "needs a new avola-app entry (chatgpt)"
+      "method": "home",
+      "id": "chatgpt"
      }
     },
     {

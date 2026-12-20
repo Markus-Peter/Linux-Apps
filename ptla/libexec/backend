@@ -75,14 +75,16 @@ def flatpaks():
     return res
 
 
-def home_apps():
+def home_known():
+    """Every app avola-app knows (installed or not) – a newer catalogue may name one the image's
+    avola-app doesn't have yet (Sublime Text, ChatGPT until the next image)."""
     code, txt = sh("avola-app", "list")
-    res = {}
-    for line in txt.splitlines():
-        p = line.split("\t")
-        if len(p) == 2 and p[1].strip() not in ("", "-"):
-            res[p[0].strip()] = p[1].strip()
-    return res
+    return {line.split("\t")[0].strip(): line.split("\t")[1].strip()
+            for line in txt.splitlines() if line.count("\t") == 1}
+
+
+def home_apps():
+    return {k: v for k, v in home_known().items() if v not in ("", "-")}
 
 
 def brew_formulae():
@@ -159,8 +161,8 @@ def state_of(a, have):
         return False, False, "later:" + w.get("why", "")
     if m == "image":
         return False, False, "needs:" + needs.get("why", "Part of another Avola image.")
-    if m == "home" and not shutil.which("avola-app"):
-        return False, False, "later:needs Avola's avola-app"
+    if m == "home" and w["id"] not in have.get("known", {}):
+        return False, False, "later:comes with the next Avola image (its home installer)"
     if m in ("brew-setup",) and not shutil.which("avola-brew"):
         return False, False, "later:needs Avola's avola-brew"
     if m == "flatpak" and not shutil.which("flatpak"):
@@ -170,7 +172,9 @@ def state_of(a, have):
 
 def status():
     cfg = config()
-    have = {"flatpak": flatpaks(), "home": home_apps(), "brew": brew_formulae(), "web": webapps()}
+    known = home_known()
+    have = {"flatpak": flatpaks(), "home": {k: v for k, v in known.items() if v not in ("", "-")},
+            "known": known, "brew": brew_formulae(), "web": webapps()}
     cat = catalogue()
     pages = []
     for p in cat["pages"]:
@@ -326,7 +330,9 @@ def install(keys):
                 order.append(rk)
         if k not in order:
             order.append(k)
-    have = {"flatpak": flatpaks(), "home": home_apps(), "brew": brew_formulae(), "web": webapps()}
+    known = home_known()
+    have = {"flatpak": flatpaks(), "home": {k: v for k, v in known.items() if v not in ("", "-")},
+            "known": known, "brew": brew_formulae(), "web": webapps()}
     ok = True
     skip = set()
     for k in order:
@@ -360,7 +366,8 @@ def installed():
         res.append({"kind": f"flatpak-{inst}", "id": app_id, "name": names.get(app_id, name),
                     "how": f"Flatpak · {origin or 'flathub'} · {'for everyone' if inst == 'system' else 'only you'}",
                     "icon": appstream_icon(app_id), "removable": True, "data": True})
-    titles = {"claude-desktop": "Claude Desktop", "vscode": "Visual Studio Code", "proton-pass": "Proton Pass",
+    titles = {"claude-desktop": "Claude Desktop", "vscode": "Visual Studio Code", "sublime-text": "Sublime Text",
+              "chatgpt": "ChatGPT", "proton-pass": "Proton Pass",
               "proton-mail": "Proton Mail", "proton-authenticator": "Proton Authenticator"}
     for app_id, ver in home_apps().items():
         res.append({"kind": "home", "id": app_id, "name": titles.get(app_id, app_id),

@@ -34,8 +34,8 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 
 | Way | What it does | Apps |
 |---|---|---|
-| `flatpak` | `flatpak install --system flathub <id>` – Flatpak's own prompt, as in Discover | 101 apps; ids checked against Flathub, 2026-12-20 |
-| `home` | `avola-app install <id>` | Claude Desktop, VS Code, Proton Pass / Mail / Authenticator |
+| `flatpak` | `flatpak install --system flathub <id>` – Flatpak's own prompt, as in Discover | 102 apps; ids checked against Flathub, 2026-12-20 |
+| `home` | `avola-app install <id>` – only when the image's `avola-app list` knows the id, else greyed "comes with the next Avola image" | Claude Desktop, VS Code, Proton Pass / Mail / Authenticator; **Sublime Text** and **ChatGPT** once the image's avola-app has them |
 | `brew-setup` | `avola-brew setup` in a Konsole window – it asks for the password once | Homebrew |
 | `brew` | `brew install <formula>` | Ollama, Codex CLI, Gemini CLI, OpenCode |
 | `script` | the official installer | Claude Code: `curl -fsSL https://claude.ai/install.sh \| bash` |
@@ -51,13 +51,15 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
   - SolidCraft, Open CAD Studio, MitCad;
   - WinBoat, WinPodX;
   - LM Studio, ComfyUI, AnythingLLM.
-- ChatGPT: needs an `avola-app` entry.
 - OpenClaw (npm), Hermes Agent (installer), n8n / Open WebUI (Podman Quadlets).
 - App icons tinting (`tools/icon-tint.py` is the prototype).
 - "Switch to …", the watcher for new installs, the after-switch check.
-- **Flathub no longer maintains these two (EOL)** – Markus to decide:
-  - **GitHub Desktop:** Flathub suggests Desktop Plus instead.
-  - **Sublime Text:** Sublime's own repository would be a system package.
+- **Decided (Markus 2026-12-20):**
+  - **GitHub Desktop → GitHub Desktop Plus** (`org.desktop_plus.desktop-plus`, an up-to-date fork), because
+    Flathub no longer maintains the GitHub Desktop Flatpak.
+  - **Sublime Text:** a home install like VS Code (`avola-app` entry `sublime-text`, Sublime HQ's own
+    download), because its Flatpak is no longer maintained.
+  - **The image's "… – click to install" menu entries go:** PTLA-portal is the one place for adding apps.
 - **Renamed on Flathub:**
   - Minder → `io.github.phase1geo.minder`;
   - OrcaSlicer → `com.orcaslicer.OrcaSlicer`;
