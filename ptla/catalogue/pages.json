@@ -1841,7 +1841,7 @@
   {
    "title": "AI",
    "kind": "apps",
-   "intro": "Assistants in the cloud and on your own computer.",
+   "intro": "Assistants in the cloud and on your own computer – sorted by how much they are used.",
    "banner": null,
    "extra": null,
    "apps": [
@@ -1874,16 +1874,297 @@
      }
     },
     {
-     "name": "Alpaca",
+     "name": "ChatGPT",
      "recommended": false,
      "badge": "",
-     "summary": "Chat with AI models running on your own computer",
-     "source": "Flathub",
-     "install": "flatpak:com.jeffser.Alpaca",
+     "summary": "OpenAI's assistant – chat, work tasks and Codex in one app",
+     "source": "From OpenAI · into your home folder · preview",
+     "install": "home:chatgpt (avola-app, OpenAI's rpm – preview)",
      "hover": {
-      "what": "Chat window for local AI models (Ollama built in).",
-      "pro": "Private and offline – nothing leaves your computer.",
+      "what": "OpenAI's official desktop app for Linux (preview): ChatGPT, ChatGPT Work and Codex.",
+      "pro": "The most used AI assistant; voice, images, Codex built in.",
+      "con": "Preview release; closed source; needs an OpenAI account.",
+      "how": "Downloaded from OpenAI (their rpm) into your home folder by avola-app, checked before install. Updated daily the same way."
+     }
+    },
+    {
+     "name": "Gemini",
+     "recommended": false,
+     "badge": "",
+     "summary": "Google's assistant, with your Google apps",
+     "source": "Web app · gemini.google.com",
+     "install": "webapp:https://gemini.google.com",
+     "hover": {
+      "what": "Google's AI assistant, connected to Gmail, Drive and Calendar if you like.",
+      "pro": "Strong at research and long documents; free plan.",
+      "con": "No Linux app from Google yet – runs as a web app; needs a Google account.",
+      "how": "A menu entry that opens gemini.google.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Microsoft Copilot",
+     "recommended": false,
+     "badge": "",
+     "summary": "Microsoft's assistant",
+     "source": "Web app · copilot.microsoft.com",
+     "install": "webapp:https://copilot.microsoft.com",
+     "hover": {
+      "what": "Microsoft's AI assistant, works with Microsoft 365.",
+      "pro": "Free; good with Word, Excel and Outlook files.",
+      "con": "No Linux app; tied to a Microsoft account.",
+      "how": "A menu entry that opens copilot.microsoft.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Perplexity",
+     "recommended": false,
+     "badge": "",
+     "summary": "Answers with sources from the web",
+     "source": "Web app · perplexity.ai",
+     "install": "webapp:https://www.perplexity.ai",
+     "hover": {
+      "what": "AI search engine that answers with links to its sources.",
+      "pro": "Every answer shows where it comes from.",
+      "con": "Best features need a paid plan.",
+      "how": "A menu entry that opens perplexity.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Grok",
+     "recommended": false,
+     "badge": "",
+     "summary": "xAI's assistant",
+     "source": "Web app · grok.com",
+     "install": "webapp:https://grok.com",
+     "hover": {
+      "what": "xAI's assistant, with live posts from X.",
+      "pro": "Up-to-date with what is happening on X.",
+      "con": "Needs an X or xAI account for most use.",
+      "how": "A menu entry that opens grok.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "DeepSeek",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chinese assistant with open models",
+     "source": "Web app · chat.deepseek.com",
+     "install": "webapp:https://chat.deepseek.com",
+     "hover": {
+      "what": "DeepSeek's chat; its models are also free to run locally (Ollama, LM Studio).",
+      "pro": "Free, strong at maths and code.",
+      "con": "Servers in China – mind what you share.",
+      "how": "A menu entry that opens chat.deepseek.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Le Chat",
+     "recommended": false,
+     "badge": "",
+     "summary": "Mistral's assistant – made in Europe",
+     "source": "Web app · chat.mistral.ai",
+     "install": "webapp:https://chat.mistral.ai",
+     "hover": {
+      "what": "Mistral AI's assistant from France, under EU rules.",
+      "pro": "European provider; fast; free plan.",
+      "con": "Fewer extras than ChatGPT or Gemini.",
+      "how": "A menu entry that opens chat.mistral.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Nano Banana",
+     "recommended": false,
+     "badge": "",
+     "summary": "Google's image maker and editor",
+     "source": "Web app · inside Gemini",
+     "install": "webapp:https://gemini.google.com (image tool)",
+     "hover": {
+      "what": "Google's image model for making and editing pictures, used inside Gemini.",
+      "pro": "Very good at editing photos while keeping faces and details.",
+      "con": "Runs in Google's cloud; needs a Google account.",
+      "how": "A menu entry that opens Gemini's image tool in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Midjourney",
+     "recommended": false,
+     "badge": "",
+     "summary": "The best-known AI image maker",
+     "source": "Web app · midjourney.com",
+     "install": "webapp:https://www.midjourney.com",
+     "hover": {
+      "what": "Makes artwork and photos from text.",
+      "pro": "Outstanding style and quality.",
+      "con": "Paid plans only.",
+      "how": "A menu entry that opens midjourney.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time."
+     }
+    },
+    {
+     "name": "Ollama",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Runs AI models on your own computer",
+     "source": "Homebrew",
+     "install": "brew:ollama (+ user service, off by default)",
+     "hover": {
+      "what": "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).",
+      "pro": "Private and offline; Alpaca, Open WebUI and OpenClaw can use it.",
       "con": "Good models need a strong GPU or lots of memory.",
+      "how": "Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer. Runs as your own background service only while switched on."
+     },
+     "requires": [
+      "Homebrew"
+     ]
+    },
+    {
+     "name": "LM Studio",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Find, download and chat with local models",
+     "source": "From LM Studio · AppImage",
+     "install": "appimage:lmstudio (newest build from LM Studio's download redirect, Gear Lever)",
+     "hover": {
+      "what": "The best-known desktop app for local AI models.",
+      "pro": "Easy model browser, GPU support, local server for other apps.",
+      "con": "Closed source (free to use); big models need lots of memory.",
+      "how": "AppImage downloaded from LM Studio, managed by Gear Lever, which keeps it up to date."
+     }
+    },
+    {
+     "name": "Codex CLI",
+     "recommended": false,
+     "badge": "",
+     "summary": "OpenAI's coding agent for the terminal",
+     "source": "Homebrew",
+     "install": "brew:codex",
+     "hover": {
+      "what": "OpenAI's coding agent in the terminal (also inside the ChatGPT app).",
+      "pro": "Works on whole projects; ChatGPT plan or API key.",
+      "con": "Needs a ChatGPT plan or an OpenAI API key.",
+      "how": "Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer."
+     },
+     "requires": [
+      "Homebrew"
+     ]
+    },
+    {
+     "name": "Gemini CLI",
+     "recommended": false,
+     "badge": "",
+     "summary": "Google's coding agent for the terminal",
+     "source": "Homebrew",
+     "install": "brew:gemini-cli",
+     "hover": {
+      "what": "Google's open-source coding agent for the terminal.",
+      "pro": "Open source; generous free use with a Google account.",
+      "con": "Needs a Google account or API key.",
+      "how": "Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer."
+     },
+     "requires": [
+      "Homebrew"
+     ]
+    },
+    {
+     "name": "OpenCode",
+     "recommended": false,
+     "badge": "",
+     "summary": "Open-source coding agent, any model",
+     "source": "Homebrew",
+     "install": "brew:opencode",
+     "hover": {
+      "what": "Terminal coding agent that works with Claude, GPT, Gemini or local models.",
+      "pro": "Open source; bring your own model or key.",
+      "con": "You set up the model provider yourself.",
+      "how": "Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer."
+     },
+     "requires": [
+      "Homebrew"
+     ]
+    },
+    {
+     "name": "OpenClaw",
+     "recommended": false,
+     "badge": "",
+     "summary": "Personal AI agent you reach from your chat apps",
+     "source": "npm · with Homebrew's Node",
+     "install": "npm -g openclaw with Homebrew's node, prefix in home; gateway as systemd user unit",
+     "hover": {
+      "what": "Self-hosted agent: talks to you over Telegram, WhatsApp, Signal and others and does tasks for you.",
+      "pro": "Open source; runs on your computer; any model.",
+      "con": "Needs an API key or a local model; give it only the access it needs.",
+      "how": "Installed with npm into your home folder, using Homebrew's Node (its own script would need root). Its gateway runs as your own user service."
+     },
+     "requires": [
+      "Homebrew"
+     ]
+    },
+    {
+     "name": "Hermes Agent",
+     "recommended": false,
+     "badge": "",
+     "summary": "Nous Research's agent with memory and skills",
+     "source": "From Nous Research · official installer",
+     "install": "official-installer (hermes-agent.nousresearch.com/install.sh → ~/.local/bin)",
+     "hover": {
+      "what": "Open-source agent that remembers, learns skills and runs scheduled tasks.",
+      "pro": "MIT licence; works with many providers or local models.",
+      "con": "Needs a provider account or a local model.",
+      "how": "Nous Research's official installer puts it into ~/.local/bin (needs only git, which Avola has). Updates with `hermes update`."
+     }
+    },
+    {
+     "name": "ComfyUI",
+     "recommended": false,
+     "badge": "",
+     "summary": "Local image and video generation",
+     "source": "From Comfy · AppImage",
+     "install": "appimage:comfy-desktop (self-updating, kept in a user-writable folder)",
+     "hover": {
+      "what": "Comfy Desktop: node-based image, video and 3D generation on your own GPU.",
+      "pro": "The most capable local image tool; huge community.",
+      "con": "Needs a strong GPU; takes time to learn.",
+      "how": "Comfy Desktop's AppImage, kept in your home folder; it updates itself."
+     }
+    },
+    {
+     "name": "n8n",
+     "recommended": false,
+     "badge": "",
+     "summary": "Automations with AI steps (like Zapier)",
+     "source": "Podman container",
+     "install": "podman-quadlet:docker.n8n.io/n8nio/n8n (user unit)",
+     "hover": {
+      "what": "Workflow automation: connect apps and add AI steps.",
+      "pro": "Self-hosted; hundreds of integrations.",
+      "con": "Runs in the browser at a local address; some features need a licence.",
+      "how": "The official n8n image runs in Podman as your own background service (a Podman Quadlet in your home folder). Updated by pulling the new image."
+     }
+    },
+    {
+     "name": "Open WebUI",
+     "recommended": false,
+     "badge": "",
+     "summary": "ChatGPT-style web interface for local models",
+     "source": "Podman container",
+     "install": "podman-quadlet:ghcr.io/open-webui/open-webui:main (user unit)",
+     "hover": {
+      "what": "Web interface for Ollama and other model servers, with chats, documents and users.",
+      "pro": "Feels like ChatGPT, fully local with Ollama.",
+      "con": "Opens in the browser at a local address.",
+      "how": "The official image runs in Podman as your own background service (Podman Quadlet in your home folder). Updated by pulling the new image."
+     }
+    },
+    {
+     "name": "GPT4All",
+     "recommended": false,
+     "badge": "",
+     "summary": "Local chat with your documents",
+     "source": "Flathub",
+     "install": "flatpak:io.gpt4all.gpt4all",
+     "hover": {
+      "what": "Nomic's app for chatting with local models and your own files.",
+      "pro": "Runs on ordinary laptops, no GPU needed.",
+      "con": "Smaller models than LM Studio.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
      }
     },
@@ -1898,6 +2179,48 @@
       "what": "ChatGPT-style assistant that runs models locally.",
       "pro": "Open source, offline, many models to download.",
       "con": "Big models need lots of memory and disk space.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Alpaca",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chat with AI models running on your own computer",
+     "source": "Flathub",
+     "install": "flatpak:com.jeffser.Alpaca",
+     "hover": {
+      "what": "Chat window for local AI models (Ollama built in).",
+      "pro": "Private and offline – nothing leaves your computer.",
+      "con": "Good models need a strong GPU or lots of memory.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "AnythingLLM",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chat with your documents – local or cloud",
+     "source": "From Mintplex Labs · AppImage",
+     "install": "appimage:anythingllm (Gear Lever)",
+     "hover": {
+      "what": "All-in-one app: your documents, local or cloud models, agents.",
+      "pro": "Easy document chat; many providers.",
+      "con": "Large download.",
+      "how": "AppImage from Mintplex Labs, managed by Gear Lever."
+     }
+    },
+    {
+     "name": "Speech Note",
+     "recommended": false,
+     "badge": "",
+     "summary": "Offline dictation and read-aloud",
+     "source": "Flathub",
+     "install": "flatpak:net.mkiol.SpeechNote",
+     "hover": {
+      "what": "Speech to text and text to speech, fully offline, many languages.",
+      "pro": "Private; works in German and English.",
+      "con": "Models take some disk space.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
      }
     }

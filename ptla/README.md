@@ -12,7 +12,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 
 | Path | What |
 |---|---|
-| `catalogue/pages.json` | Draft catalogue: 17 pages, 137 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
+| `catalogue/pages.json` | Draft catalogue: 17 pages, 159 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
 | `data/logo/ptla-logo-template.svg` | The logo (B2): Avola's two arches, light from the door, a soft light carpet with a round end, app tiles and our own fox, lion and bird coming out. Colour placeholders `{ACCENT}`, `{OUTER}`, `{TINT..}`. |
 | `data/logo/ptla-logo-*.svg` | Ready versions: Avola dark, Avola light, Supernova neon magenta. |
 | `tools/ptla-logo.py` | Fills the template with a theme's accent (halo, carpet, inner arch) and text colour (outer arch). |
@@ -39,7 +39,17 @@ bird are not Firefox, Thunderbird or Brave).
   setup`), Claude Desktop (AI, `avola-app` home install), Claude Code (AI, Anthropic's official
   installer into ~/.local/bin). **Dropbox** (Backup & sync) is only "★ Recommended"; it installs
   Dropbox's own download together with the Dolphin plugin (KDE's setting switched on) and the Nautilus
-  extension, plus the sidebar entries. The new **AI** group also has Alpaca and Jan (Flathub, local AI).
+  extension, plus the sidebar entries. The **AI** group (Markus 2026-12-20) lists 26 apps by how much they are used: Claude Desktop,
+  Claude Code (★ Highly recommended), then for fairness the big competitors – ChatGPT (OpenAI's Linux rpm,
+  home install), Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney (web apps: a
+  menu entry that opens the site in its own window) – then Ollama and LM Studio (★ Recommended), Codex CLI,
+  Gemini CLI, OpenCode, OpenClaw, Hermes Agent, ComfyUI, n8n, Open WebUI, GPT4All, Jan, Alpaca, AnythingLLM,
+  Speech Note. Icons of the web apps and several tools are neutral placeholders in the design; the real icon
+  comes from the app/site at install.
+- **`requires`** (Markus 2026-12-20): an app that needs another app to install (today: Homebrew for Ollama,
+  Codex CLI, Gemini CLI, OpenCode, OpenClaw) shows "Needs Homebrew · added with it" on its card; ticking it
+  ticks Homebrew too, and PTLA installs Homebrew first. Distrobox needs are dx-only and use `needs` (greyed out
+  on mini) instead.
 - **Install methods:** Flatpak from Flathub; Proton apps straight from Proton (VPN from Proton's
   signed repo, Pass/Mail/Authenticator rpm checked against Proton's SHA-512, into the home
   folder); AppImages (ArtCraft, new CAD apps, WinBoat, WinPodX) from the project's GitHub release,
