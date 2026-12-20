@@ -32,12 +32,14 @@ bird are not Firefox, Thunderbird or Brave).
   Software development, AI), then App icons, More apps, Review & install. Nothing is ticked by
   default; "★ Recommended" is only a badge. Every app has a hover card.
 - **Nothing is installed at first boot except Flathub and Gear Lever** (Markus 2026-12-20). What
-  used to come by itself is now in PTLA, marked **"★ Highly recommended"** (first in its group,
+  used to come by itself is now in PTLA, marked **"★ Highly recommended"** (Dropbox: "★ Recommended"; first in its group,
   accent-coloured badge), installed exactly the way it was before:
-  Obsidian (Office, Flatpak), Dropbox (Backup & sync, Dropbox's own download), Visual Studio Code
+  Obsidian (Office, Flatpak), Visual Studio Code
   (Software development, `avola-app` home install), Homebrew (Software development, `avola-brew
   setup`), Claude Desktop (AI, `avola-app` home install), Claude Code (AI, Anthropic's official
-  installer into ~/.local/bin). The new **AI** group also has Alpaca and Jan (Flathub, local AI).
+  installer into ~/.local/bin). **Dropbox** (Backup & sync) is only "★ Recommended"; it installs
+  Dropbox's own download together with the Dolphin plugin (KDE's setting switched on) and the Nautilus
+  extension, plus the sidebar entries. The new **AI** group also has Alpaca and Jan (Flathub, local AI).
 - **Install methods:** Flatpak from Flathub; Proton apps straight from Proton (VPN from Proton's
   signed repo, Pass/Mail/Authenticator rpm checked against Proton's SHA-512, into the home
   folder); AppImages (ArtCraft, new CAD apps, WinBoat, WinPodX) from the project's GitHub release,

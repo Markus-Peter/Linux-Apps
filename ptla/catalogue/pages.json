@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, Dropbox, VS Code, Homebrew, Claude Desktop, Claude Code) – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
+ "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, VS Code, Homebrew, Claude Desktop, Claude Code; Dropbox only '★ Recommended') – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
  "pages": [
   {
    "title": "Browsers",
@@ -370,15 +370,15 @@
     {
      "name": "Dropbox",
      "recommended": true,
-     "badge": "★ Highly recommended",
+     "badge": "★ Recommended",
      "summary": "Dropbox's own app – syncs your Dropbox folder",
      "source": "From Dropbox · official app",
-     "install": "dropbox-official (Dropbox's own download into ~/.dropbox-dist; sidebar entries as avola-user-setup does today)",
+     "install": "dropbox-official: 1) Dropbox's own download into ~/.dropbox-dist (the image's `dropbox` launcher from nautilus-dropbox), 2) Nautilus: the nautilus-dropbox extension (in the image) is active once the daemon runs, 3) Dolphin: switch on KDE's Dropbox plugin from dolphin-plugins (in the image) – Dolphin's own setting dolphinrc [VersionControl] enabledPlugins += Dropbox (KDE first: only switched, never replaced), 4) the Dropbox folder in both sidebars (as avola-user-setup does today). Removing undoes 3 and 4.",
      "hover": {
       "what": "Dropbox's own sync app.",
-      "pro": "The official client; your Dropbox folder in Dolphin's and Nautilus' sidebars.",
+      "pro": "The official client; sync status and sharing right in Dolphin and Nautilus.",
       "con": "Closed source; needs a Dropbox account.",
-      "how": "Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Avola adds the Dropbox folder to Dolphin's and Nautilus' sidebars."
+      "how": "Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Installed together with the file manager integration: Dolphin's Dropbox plugin (sync status on files, share menu) and the Nautilus extension, plus the Dropbox folder in both sidebars."
      }
     },
     {
