@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "Draft catalogue from the PTLA design (2026-12-20). `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
+ "note": "Draft catalogue from the PTLA design (2026-12-20). '★ Highly recommended' (Markus 2026-12-20): the apps that used to be installed at first boot/login or from menu entries (Obsidian, Dropbox, VS Code, Homebrew, Claude Desktop, Claude Code) – shown first, highlighted, not pre-ticked; `install` says how. `needs` (2026-12-20): an app that only works on Avola dx is shown greyed out on mini with the notice 'Needs Avola dx – switch first' and a button that opens the Bootc Image Switcher. Ids and install ways per app still to be added – see README.",
  "pages": [
   {
    "title": "Browsers",
@@ -368,6 +368,20 @@
      }
     },
     {
+     "name": "Dropbox",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Dropbox's own app – syncs your Dropbox folder",
+     "source": "From Dropbox · official app",
+     "install": "dropbox-official (Dropbox's own download into ~/.dropbox-dist; sidebar entries as avola-user-setup does today)",
+     "hover": {
+      "what": "Dropbox's own sync app.",
+      "pro": "The official client; your Dropbox folder in Dolphin's and Nautilus' sidebars.",
+      "con": "Closed source; needs a Dropbox account.",
+      "how": "Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Avola adds the Dropbox folder to Dolphin's and Nautilus' sidebars."
+     }
+    },
+    {
      "name": "SyncThingy (Syncthing)",
      "recommended": false,
      "badge": "",
@@ -615,10 +629,24 @@
   {
    "title": "Office",
    "kind": "apps",
-   "intro": "Documents, PDFs, notes and learning. Obsidian is already installed.",
+   "intro": "Documents, PDFs, notes and learning.",
    "banner": null,
    "extra": null,
    "apps": [
+    {
+     "name": "Obsidian",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Notes in plain Markdown files, linked like a wiki",
+     "source": "Flathub",
+     "install": "flatpak:md.obsidian.Obsidian",
+     "hover": {
+      "what": "Notes, ideas and to-dos as plain Markdown files in a folder you choose.",
+      "pro": "Your notes stay plain files; huge plugin library; Avola keeps its own app lists in it.",
+      "con": "Closed source; sync between devices is a paid add-on (or use Syncthing).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
     {
      "name": "LibreOffice",
      "recommended": false,
@@ -732,7 +760,7 @@
      "hover": {
       "what": "Notes and to-dos, synced.",
       "pro": "Markdown, end-to-end encrypted sync.",
-      "con": "Obsidian is already installed.",
+      "con": "Fewer plugins than Obsidian.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
      }
     },
@@ -784,7 +812,7 @@
      "hover": {
       "what": "Notes with end-to-end encrypted sync – a private Evernote.",
       "pro": "Encrypted sync on every device; free plan.",
-      "con": "Obsidian is already installed; sync needs an account.",
+      "con": "Sync needs an account.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
      }
     },
@@ -1613,10 +1641,38 @@
   {
    "title": "Software development",
    "kind": "apps",
-   "intro": "Editors and developer tools. Podman and Claude Code are already set up.",
+   "intro": "Editors and developer tools. Podman is already set up.",
    "banner": null,
    "extra": null,
    "apps": [
+    {
+     "name": "Visual Studio Code",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Microsoft's code editor",
+     "source": "From Microsoft · into your home folder",
+     "install": "home:vscode (avola-app)",
+     "hover": {
+      "what": "Microsoft's code editor with the full extension marketplace.",
+      "pro": "Every extension works, including Microsoft's own (Remote, Live Share).",
+      "con": "Closed source build with telemetry – VSCodium is the open build.",
+      "how": "Downloaded from Microsoft into your home folder by avola-app – Microsoft's licence doesn't allow it inside the image. Updated daily the same way."
+     }
+    },
+    {
+     "name": "Homebrew",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Command-line tools: Helix, Vim, Ollama, Codex …",
+     "source": "Pinned Homebrew release · checked",
+     "install": "avola-brew setup",
+     "hover": {
+      "what": "Package manager for command-line tools, without touching the system.",
+      "pro": "Thousands of up-to-date tools; nothing changes in the image.",
+      "con": "Command line only; tools come after the system's on the PATH.",
+      "how": "A pinned Homebrew release, checked before install, goes to /home/linuxbrew (avola-brew). Updated daily with Avola's app timer."
+     }
+    },
     {
      "name": "Kate",
      "recommended": true,
@@ -1777,6 +1833,71 @@
       "what": "Fast code editor.",
       "pro": "Very fast, polished.",
       "con": "Paid licence (free to try).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    }
+   ]
+  },
+  {
+   "title": "AI",
+   "kind": "apps",
+   "intro": "Assistants in the cloud and on your own computer.",
+   "banner": null,
+   "extra": null,
+   "apps": [
+    {
+     "name": "Claude Desktop",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Claude, Anthropic's assistant, in its own window",
+     "source": "From Anthropic · into your home folder",
+     "install": "home:claude-desktop (avola-app)",
+     "hover": {
+      "what": "Anthropic's Claude as a desktop app: chat, projects, files and connectors.",
+      "pro": "Same Claude as on the web, plus desktop extensions and your own folders.",
+      "con": "Needs a Claude account; runs in Anthropic's cloud.",
+      "how": "Downloaded from Anthropic into your home folder by avola-app – its licence doesn't allow it inside the image. Updated daily the same way."
+     }
+    },
+    {
+     "name": "Claude Code",
+     "recommended": true,
+     "badge": "★ Highly recommended",
+     "summary": "Claude in your terminal – reads, writes and runs code with you",
+     "source": "From Anthropic · official installer",
+     "install": "official-installer (curl -fsSL https://claude.ai/install.sh | bash, as avola-user-setup does today)",
+     "hover": {
+      "what": "Anthropic's coding agent for the terminal.",
+      "pro": "Works on whole projects; also opens from Avola's terminal table.",
+      "con": "Needs a Claude plan or an API key.",
+      "how": "Anthropic's official installer puts it into ~/.local/bin; it keeps itself up to date."
+     }
+    },
+    {
+     "name": "Alpaca",
+     "recommended": false,
+     "badge": "",
+     "summary": "Chat with AI models running on your own computer",
+     "source": "Flathub",
+     "install": "flatpak:com.jeffser.Alpaca",
+     "hover": {
+      "what": "Chat window for local AI models (Ollama built in).",
+      "pro": "Private and offline – nothing leaves your computer.",
+      "con": "Good models need a strong GPU or lots of memory.",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     }
+    },
+    {
+     "name": "Jan",
+     "recommended": false,
+     "badge": "",
+     "summary": "Offline AI assistant",
+     "source": "Flathub",
+     "install": "flatpak:ai.jan.Jan",
+     "hover": {
+      "what": "ChatGPT-style assistant that runs models locally.",
+      "pro": "Open source, offline, many models to download.",
+      "con": "Big models need lots of memory and disk space.",
       "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
      }
     }

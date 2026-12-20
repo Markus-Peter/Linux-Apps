@@ -12,7 +12,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 
 | Path | What |
 |---|---|
-| `catalogue/pages.json` | Draft catalogue: 16 pages, 129 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
+| `catalogue/pages.json` | Draft catalogue: 17 pages, 137 apps with summary, badge, source and the hover card (what it does, plus, minus, how it is installed). App ids, edition needs and install method per app still to add (see "Catalogue format" below). |
 | `data/logo/ptla-logo-template.svg` | The logo (B2): Avola's two arches, light from the door, a soft light carpet with a round end, app tiles and our own fox, lion and bird coming out. Colour placeholders `{ACCENT}`, `{OUTER}`, `{TINT..}`. |
 | `data/logo/ptla-logo-*.svg` | Ready versions: Avola dark, Avola light, Supernova neon magenta. |
 | `tools/ptla-logo.py` | Fills the template with a theme's accent (halo, carpet, inner arch) and text colour (outer arch). |
@@ -27,10 +27,17 @@ bird are not Firefox, Thunderbird or Brave).
   the four parts in a small list. From the second start on the page menu is always on the left.
   Opens by itself only at the first login ("Open again at next login" is off); always in the app
   menu as PTLA.
-- **Add apps:** 14 groups (Browsers, Security & passwords, Proton, Backup & sync, Communication,
+- **Add apps:** 15 groups (Browsers, Security & passwords, Proton, Backup & sync, Communication,
   Office, Artwork & photo, ArtCraft, CAD, 3D printing, Music & video, System tools, Windows apps,
-  Software development), then App icons, More apps, Review & install. Nothing is ticked by
+  Software development, AI), then App icons, More apps, Review & install. Nothing is ticked by
   default; "★ Recommended" is only a badge. Every app has a hover card.
+- **Nothing is installed at first boot except Flathub and Gear Lever** (Markus 2026-12-20). What
+  used to come by itself is now in PTLA, marked **"★ Highly recommended"** (first in its group,
+  accent-coloured badge), installed exactly the way it was before:
+  Obsidian (Office, Flatpak), Dropbox (Backup & sync, Dropbox's own download), Visual Studio Code
+  (Software development, `avola-app` home install), Homebrew (Software development, `avola-brew
+  setup`), Claude Desktop (AI, `avola-app` home install), Claude Code (AI, Anthropic's official
+  installer into ~/.local/bin). The new **AI** group also has Alpaca and Jan (Flathub, local AI).
 - **Install methods:** Flatpak from Flathub; Proton apps straight from Proton (VPN from Proton's
   signed repo, Pass/Mail/Authenticator rpm checked against Proton's SHA-512, into the home
   folder); AppImages (ArtCraft, new CAD apps, WinBoat, WinPodX) from the project's GitHub release,
