@@ -1,0 +1,4 @@
+{
+ "about": "Projects whose icon is NOT copied even though their code licence would allow it – e.g. a logo under its own trademark rules. key (PTLA app key) or owner/repo → why. fetch-icons.py skips them; PTLA-portal then shows the letter tile until the app is installed.",
+ "never": {}
+}

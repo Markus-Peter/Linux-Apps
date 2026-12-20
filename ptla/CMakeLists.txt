@@ -18,6 +18,9 @@ install(TARGETS ptla RUNTIME DESTINATION bin)
 install(PROGRAMS libexec/backend DESTINATION libexec/ptla)
 install(FILES libexec/ways.py DESTINATION libexec/ptla)
 install(FILES catalogue/pages.json DESTINATION share/ptla/catalogue)
+# the apps' real icons (monthly, ptla/tools/fetch-icons.py) + where each comes from and its licence
+install(DIRECTORY icons/ DESTINATION share/ptla/icons FILES_MATCHING PATTERN "*.svg" PATTERN "*.png"
+        PATTERN "SOURCES.json" PATTERN "README.md")
 install(FILES data/logo/ptla-logo-template.svg DESTINATION share/ptla/data/logo)
 install(FILES data/io.github.markuspeter.PTLA.desktop DESTINATION share/applications)
 # opens by itself once, at the first login (ptla --first-login exits when the welcome was seen)

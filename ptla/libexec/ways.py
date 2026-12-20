@@ -391,6 +391,71 @@ def installed_by_way(key, w, gl=None):
     return False
 
 
+# --- icons of installed apps (Markus 2026-12-21: the real icon once the app is there) ------------
+ICON_DIRS = [Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "icons",
+             Path("/usr/share/icons"), Path("/var/lib/flatpak/exports/share/icons")]
+
+
+def icon_file(icon):
+    """A desktop file's Icon= value → a picture file ("" when none): an absolute path as it is,
+    a name looked up in hicolor (scalable first, then the biggest PNG) and /usr/share/pixmaps."""
+    if not icon:
+        return ""
+    if icon.startswith("/"):
+        return icon if Path(icon).is_file() else ""
+    for base in ICON_DIRS:
+        h = base / "hicolor"
+        if (h / "scalable/apps" / f"{icon}.svg").is_file():
+            return str(h / "scalable/apps" / f"{icon}.svg")
+        best = (0, "")
+        for f in h.glob(f"*/apps/{icon}.png"):
+            m = re.match(r"(\d+)x", f.parent.parent.name)
+            if m and int(m.group(1)) > best[0]:
+                best = (int(m.group(1)), str(f))
+        if best[1]:
+            return best[1]
+    for ext in ("svg", "png"):
+        if Path(f"/usr/share/pixmaps/{icon}.{ext}").is_file():
+            return f"/usr/share/pixmaps/{icon}.{ext}"
+    return ""
+
+
+def desktop_icon(desktop):
+    """The app's OWN icon from its menu entry – X-PTLA-OriginalIcon when App icons tinted it."""
+    try:
+        txt = Path(desktop).read_text(errors="replace")
+    except OSError:
+        return ""
+    m = re.search(r"^X-PTLA-OriginalIcon=(.+)$", txt, re.M) or re.search(r"^Icon=(.+)$", txt, re.M)
+    return icon_file(m.group(1).strip()) if m else ""
+
+
+def gl_entry(key, w, gl):
+    rec = record().get(key) or {}
+    for e in gl or []:
+        if rec.get("path") and e.get("path") == rec["path"]:
+            return e
+    hint = re.sub(r"[^a-z0-9]", "", (w.get("match") or key).lower())
+    for e in gl or []:
+        if hint and hint in re.sub(r"[^a-z0-9]", "", (e.get("name") or "").lower() + Path(e.get("path", "")).name.lower()):
+            return e
+    return None
+
+
+def installed_icon(key, w, gl=None):
+    """The icon an installed app brought along (its menu entry), "" when none."""
+    m = w.get("method")
+    if m == "appimage":
+        e = gl_entry(key, w, gl if gl is not None else gearlever_list())
+        return desktop_icon(APPS / e["desktop_id"]) if e and e.get("desktop_id") else ""
+    if m == "script":
+        for f in APPS.glob("*.desktop"):              # the installer's own menu entry
+            n = re.sub(r"[^a-z0-9]", "", f.stem.lower())
+            if n and re.sub(r"[^a-z0-9]", "", key) in n:
+                return desktop_icon(f)
+    return ""
+
+
 def your_apps(names):
     """Your apps entries for these ways (Gear Lever's whole list, so AppImages added outside PTLA
     show too)."""
@@ -398,7 +463,8 @@ def your_apps(names):
     for e in gearlever_list():
         res.append({"kind": "appimage", "id": e.get("path", ""), "name": e.get("name") or Path(e.get("path", "")).stem,
                     "how": "AppImage · Gear Lever" + (f" · {e['current_version']}" if e.get("current_version") else ""),
-                    "icon": "", "removable": True, "data": False})
+                    "icon": desktop_icon(APPS / e["desktop_id"]) if e.get("desktop_id") else "",
+                    "removable": True, "data": False})
     for key, r in record().items():
         if r.get("way") == "script" and (expand(r.get("path")) or Path("/nonexistent")).exists() or \
                 r.get("way") == "script" and r.get("check") and (HOME / ".local/bin" / r["check"]).exists():
