@@ -421,8 +421,28 @@ static QString monoCopy(QString svg, const QString &colour) {
     }
     return svg;
 }
+// the icons of the widgets that can sit in the tray (their own metadata names them; Markus 2026-12-21:
+// the "Status and Notifications" list too – Input Method, Display Configuration, Disks & Devices …)
+static QSet<QString> trayWidgetIcons() {
+    QSet<QString> out;
+    QStringList roots{QDir::homePath() + QStringLiteral("/.local/share/plasma/plasmoids")};
+    for (const QString &d : qEnvironmentVariable("XDG_DATA_DIRS", QStringLiteral("/usr/local/share:/usr/share")).split(u':'))
+        if (!d.isEmpty()) roots << d + QStringLiteral("/plasma/plasmoids");
+    for (const QString &r : roots)
+        for (const QFileInfo &w : QDir(r).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+            QFile f(w.absoluteFilePath() + QStringLiteral("/metadata.json"));
+            if (!f.open(QIODevice::ReadOnly)) continue;
+            const QJsonObject j = QJsonDocument::fromJson(f.readAll()).object();
+            const QJsonValue na = j.value(QStringLiteral("X-Plasma-NotificationArea"));
+            if (na.toString() != QStringLiteral("true") && !na.toBool()) continue;
+            const QString icon = j.value(QStringLiteral("KPlugin")).toObject().value(QStringLiteral("Icon")).toString();
+            if (!icon.isEmpty() && !icon.contains(u'/')) { out.insert(icon); out.insert(icon + QStringLiteral("-symbolic")); }
+        }
+    return out;
+}
 static int writeBarIcons(const QString &base, const QString &dir, const QString &colour,
                          QStringList &dirs, QString &sections) {
+    const QSet<QString> widgets = trayWidgetIcons();
     static const QSet<QString> bell{QStringLiteral("notifications"), QStringLiteral("notifications-disabled"),
                                     QStringLiteral("notification-active"), QStringLiteral("notification-inactive"),
                                     QStringLiteral("notification-disabled"), QStringLiteral("preferences-desktop-notification-bell")};
@@ -440,7 +460,7 @@ static int writeBarIcons(const QString &base, const QString &dir, const QString 
                 bool wrote = false;
                 for (const QFileInfo &fi : src.entryInfoList({QStringLiteral("*.svg")}, QDir::Files)) {
                     const QString name = fi.completeBaseName();
-                    if (!status && !bell.contains(name)) continue;
+                    if (!status && !bell.contains(name) && !widgets.contains(name)) continue;
                     const QString key = d.first + u'/' + fi.fileName();
                     if (seenFiles.contains(key)) continue;
                     seenFiles.insert(key);
