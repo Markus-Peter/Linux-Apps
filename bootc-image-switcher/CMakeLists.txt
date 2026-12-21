@@ -19,5 +19,6 @@ install(PROGRAMS libexec/backend libexec/helper DESTINATION libexec/bootc-image-
 install(FILES libexec/bis_common.py DESTINATION libexec/bootc-image-switcher)
 install(FILES data/io.github.markuspeter.bootcimageswitcher.policy DESTINATION share/polkit-1/actions)
 install(FILES data/io.github.markuspeter.BootcImageSwitcher.desktop DESTINATION share/applications)
+install(FILES data/io.github.markuspeter.BootcImageSwitcher.svg DESTINATION share/icons/hicolor/scalable/apps)
 install(FILES data/bootc-image-switcher-expire.service data/bootc-image-switcher-expire.timer
         DESTINATION lib/systemd/system)

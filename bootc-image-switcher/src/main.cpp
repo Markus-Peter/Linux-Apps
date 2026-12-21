@@ -60,7 +60,7 @@ int main(int argc, char *argv[]) {
     app.setApplicationName(QStringLiteral("bootc-image-switcher"));
     app.setApplicationDisplayName(QStringLiteral("Bootc Image Switcher"));
     app.setDesktopFileName(QStringLiteral("io.github.markuspeter.BootcImageSwitcher"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-software-update")));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("io.github.markuspeter.BootcImageSwitcher"), QIcon::fromTheme(QStringLiteral("system-software-update"))));
     // Plasma sets KDE's own style (org.kde.desktop); elsewhere Fusion, which follows the
     // desktop's colour palette. Colours are never set here.
     // One window only: a second start just asks the first one to come to the front.

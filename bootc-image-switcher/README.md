@@ -17,6 +17,10 @@ for the admin password in the desktop's own password dialog.
 - **Other builds:** a normal app window from the start menu / launcher. It runs on any desktop
   that has a polkit agent.
 
+**Icon (2026-12-21):** three stacked discs, `data/io.github.markuspeter.BootcImageSwitcher.svg` (hicolor
+scalable). Its colours are the desktop's (`current-color-scheme`: Background + Highlight), so it follows the
+theme; the same picture is the "System images" button of the Avola menu.
+
 ## What the window shows
 
 1. **Header:** the running image, its channel, and whether it is locked.
