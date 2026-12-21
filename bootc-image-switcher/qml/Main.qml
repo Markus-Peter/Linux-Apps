@@ -8,7 +8,7 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: win
     width: 470
-    height: 700
+    height: 780
     minimumWidth: 380
     minimumHeight: 440
     visible: true
@@ -193,30 +193,40 @@ ApplicationWindow {
 
             Item { Layout.preferredHeight: win.gap / 2 }
 
-            // Header: SLIDE's mark and name (Markus 2026-12-22), then what runs now
+            // Header: SLIDE's mark and name across the whole width (Markus 2026-12-22): the name and the
+            // tagline are fitted to the width, the mark is as high as both lines together
             RowLayout {
+                id: brand
                 Layout.leftMargin: win.m; Layout.rightMargin: win.m
-                spacing: Math.round(10 * win.s)
+                Layout.fillWidth: true
+                spacing: Math.round(12 * win.s)
                 SlideLogo {
-                    Layout.preferredWidth: Math.round(46 * win.s)
-                    Layout.preferredHeight: Layout.preferredWidth
+                    Layout.preferredWidth: brandText.height
+                    Layout.preferredHeight: brandText.height
                 }
                 ColumnLayout {
+                    id: brandText
                     spacing: 0
                     Layout.fillWidth: true
                     Label {
+                        Layout.fillWidth: true
                         text: "SLIDE"
                         color: sp.highlight
-                        font.pixelSize: win.font.pixelSize * 1.7
+                        font.pixelSize: Math.round(win.font.pixelSize * 3.6)
                         font.weight: Font.DemiBold
-                        font.letterSpacing: win.font.pixelSize * 0.25
+                        font.letterSpacing: Math.round(win.font.pixelSize * 0.9)
+                        fontSizeMode: Text.HorizontalFit
+                        minimumPixelSize: win.font.pixelSize
                     }
                     Label {
+                        Layout.fillWidth: true
                         // the five initials in the highlight colour, like PULSE's
                         function word(w) { return w === "and" ? w : "<font color='" + sp.highlight + "'><b>" + w[0] + "</b></font>" + w.slice(1); }
                         textFormat: Text.StyledText
                         text: ["Switch", "Lovely", "Images", "Directly", "and", "Easily"].map(word).join(" ")
-                        font.pixelSize: win.font.pixelSize * 0.9
+                        font.pixelSize: Math.round(win.font.pixelSize * 1.62)
+                        fontSizeMode: Text.HorizontalFit
+                        minimumPixelSize: Math.round(win.font.pixelSize * 0.8)
                     }
                 }
             }
