@@ -303,6 +303,57 @@ static void removeFallbacks() {
     while (it.hasNext()) QFile::remove(it.next());
 }
 
+// --- tray icons (Markus 2026-12-21) ------------------------------------------------------------
+// Apps in the system tray name their icon through KDE's StatusNotifierItem (D-Bus). An icon that is
+// named (not sent as a picture) can get a tinted copy in our icon set like the app icons; KDE and
+// the app stay untouched. busctl is always there; Qt's D-Bus module isn't linked for this alone.
+static QString busctl(const QStringList &args) {
+    QProcess p;
+    p.start(QStringLiteral("busctl"), QStringList{QStringLiteral("--user")} + args);
+    if (!p.waitForFinished(3000)) return {};
+    return QString::fromUtf8(p.readAllStandardOutput()).trimmed();
+}
+static QStringList quoted(const QString &out) {                // busctl: as 2 "a" "b" / s "x"
+    QStringList r;
+    static const QRegularExpression q(QStringLiteral("\"((?:[^\"\\\\]|\\\\.)*)\""));
+    auto it = q.globalMatch(out);
+    while (it.hasNext()) r << it.next().captured(1);
+    return r;
+}
+static QStringList trayNamesNow() {
+    QStringList names;
+    const QStringList items = quoted(busctl({QStringLiteral("get-property"), QStringLiteral("org.kde.StatusNotifierWatcher"),
+                                             QStringLiteral("/StatusNotifierWatcher"), QStringLiteral("org.kde.StatusNotifierWatcher"),
+                                             QStringLiteral("RegisteredStatusNotifierItems")}));
+    for (const QString &item : items) {                        // ":1.42/StatusNotifierItem" or "org.x/path"
+        const int slash = item.indexOf(u'/');
+        const QString svc = slash > 0 ? item.left(slash) : item;
+        const QString path = slash > 0 ? item.mid(slash) : QStringLiteral("/StatusNotifierItem");
+        // an icon in the app's own folder (IconThemePath) is found there first – leave those alone
+        const QStringList themePath = quoted(busctl({QStringLiteral("get-property"), svc, path,
+                                                     QStringLiteral("org.kde.StatusNotifierItem"), QStringLiteral("IconThemePath")}));
+        if (!themePath.isEmpty() && !themePath.first().isEmpty()) continue;
+        for (const QString &prop : {QStringLiteral("IconName"), QStringLiteral("AttentionIconName")}) {
+            const QStringList v = quoted(busctl({QStringLiteral("get-property"), svc, path,
+                                                 QStringLiteral("org.kde.StatusNotifierItem"), prop}));
+            if (!v.isEmpty() && !v.first().isEmpty() && !v.first().startsWith(u'/')) names << v.first();
+        }
+    }
+    return names;
+}
+// Monochrome icons (symbolic ones, KDE's own tray glyphs) already follow the text colour – only
+// coloured pictures are tinted.
+static bool colourful(const QImage &img) {
+    double sat = 0; int n = 0;
+    for (int y = 0; y < img.height(); y += 2)
+        for (int x = 0; x < img.width(); x += 2) {
+            const QColor c = img.pixelColor(x, y);
+            if (c.alphaF() < 0.5) continue;
+            sat += c.hsvSaturationF(); ++n;
+        }
+    return n > 0 && sat / n > 0.18;
+}
+
 QString IconTinter::apply(const QVariantMap &stIn) {
     // one at a time: a theme change starts `ptla --retint` more than once, and two runs rewriting
     // the same folder made every app lose its icons for a moment (VM 2026-12-21)
@@ -372,6 +423,28 @@ QString IconTinter::apply(const QVariantMap &stIn) {
         done.insert(name);
         if (path) overrideIcon(a.value(QStringLiteral("id")).toString(), icon, name);
         ++n;
+    }
+    // tray icons: the ones seen now plus every one seen before (apps not running right now keep
+    // their tinted copy), unless App icons says "tray": false
+    if (st.value(QStringLiteral("tray"), true).toBool()) {
+        QStringList tray = st.value(QStringLiteral("trayIcons")).toStringList();
+        for (const QString &t : trayNamesNow())
+            if (!tray.contains(t)) tray << t;
+        st[QStringLiteral("trayIcons")] = tray;
+        writeJson(st);
+        const QString style = st.value(QStringLiteral("trayStyle"), QStringLiteral("shaded")).toString();
+        for (const QString &name : tray) {
+            if (done.contains(name) || name.endsWith(QStringLiteral("-symbolic"))) continue;
+            const QImage probe = render(name, 48);
+            if (probe.isNull() || !colourful(probe)) continue;
+            for (int s : sizes) {
+                const QImage img = render(name, s);
+                if (!img.isNull())
+                    tint(img, style, acc, dark, light, acc2).save(dir + QStringLiteral("/%1x%1/apps/").arg(s) + name + QStringLiteral(".png"));
+            }
+            done.insert(name);
+            ++n;
+        }
     }
     QFile idx(dir + QStringLiteral("/index.theme"));
     if (idx.open(QIODevice::WriteOnly)) {

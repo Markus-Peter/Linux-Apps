@@ -226,3 +226,10 @@ the slot that is neither active nor written last (`icons.json` → `slot`), then
 slot stays until the next run. Renamed icons also get their untinted original in
 `~/.local/share/icons/hicolor/<size>/apps/ptla-tint-<id>.png`, so another icon set shows the real logo;
 "Original" removes those.
+
+## App icons – tray icons too (Markus 2026-12-21)
+Tray icons (KDE's StatusNotifierItem, read with `busctl`) that the app asks for **by name** get a tinted copy
+in the same icon set, if they are coloured (monochrome / `-symbolic` ones already follow the text colour).
+Names seen once are kept (`icons.json` → `trayIcons`), so apps that aren't running keep their tint. Icons in an
+app's own folder (`IconThemePath`) or sent as a picture (Electron apps) stay as they are. App icons →
+Tray icons: "Tinted too" (default) | "Leave them" (`tray: false`).

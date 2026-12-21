@@ -45,6 +45,19 @@ ColumnLayout {
         Btn { text: qsTr("Original"); accent: ip.st.mode !== "theme"; onClicked: ip.setKey("mode", "original") }
         Btn { text: qsTr("Theme colours"); accent: ip.st.mode === "theme"; onClicked: ip.setKey("mode", "theme") }
     }
+    // tray icons that apps name (not send as a picture) – coloured ones only (Markus 2026-12-21)
+    RowLayout {
+        spacing: win.gap
+        enabled: ip.st.mode === "theme"
+        opacity: enabled ? 1 : 0.5
+        Label { text: qsTr("Tray icons"); Layout.preferredWidth: Math.round(110 * win.s) }
+        Btn { text: qsTr("Tinted too"); accent: ip.st.tray !== false; onClicked: ip.setKey("tray", true) }
+        Btn { text: qsTr("Leave them"); accent: ip.st.tray === false; onClicked: ip.setKey("tray", false) }
+        Label {
+            Layout.fillWidth: true; wrapMode: Text.WordWrap; opacity: 0.7
+            text: qsTr("Coloured tray icons the apps ask for by name. Icons an app sends as a finished picture (Electron apps) stay as they are.")
+        }
+    }
     RowLayout {
         spacing: win.gap
         enabled: ip.st.mode === "theme"
