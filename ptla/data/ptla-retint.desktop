@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PTLA-portal (icon check)
+Comment=Redraws the tinted icons only when colours, choices or the image changed
+Exec=ptla --retint --if-changed
+Icon=system-software-install
+NoDisplay=true
+X-KDE-autostart-phase=2
+OnlyShowIn=KDE;

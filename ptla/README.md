@@ -89,7 +89,17 @@ Nothing in the catalogue is greyed for "next version" any more. New ways (`libex
   "Original" puts everything back and switches to the user's theme again.
 - Second accent: Avola's partner colour (`avola-partner json`), else the opposite hue.
 - Choices: `~/.local/state/avola/icons.json`. **`ptla --retint`** redraws in the current colours – the
-  shell's `avola-colours` runs it after every theme / accent change.
+  shell's `avola-colours` runs it after every theme / accent change, `avola-partner` after a change of
+  the bar-icon colour. **`ptla --retint --if-changed`** (autostart `ptla-retint.desktop`, every login)
+  redraws only when colours, choices or the image (`/usr/lib/os-release`) changed – a hash in
+  `icons.json` → `sig`; otherwise it does nothing.
+- **Bar icons (2026-12-21):** with Avola settings → Colours in the bar → icons on Accent or Partner, and
+  "Tray icons: Tinted too", the tinted set also gets copies of KDE's monochrome Status icons (volume,
+  network, battery, brightness, weather …) and the notification bell, in that colour. They are SVG text
+  with only `.ColorScheme-Text` changed (the `current-color-scheme` block renamed, so KDE doesn't paint
+  over it), so they stay sharp at the size the bar uses; fixed colours inside stay KDE's. Their folders
+  and `index.theme` sections are copied from the user's theme and its parents. Generic action icons
+  (arrows, paste) stay KDE's – apps use them in their toolbars. Text colour → no copies.
 
 ### Still to come
 - "Switch to …" (move an app from one way to another with its settings), the watcher that notices a

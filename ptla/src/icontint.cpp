@@ -354,6 +354,127 @@ static bool colourful(const QImage &img) {
     return n > 0 && sat / n > 0.18;
 }
 
+// --- KDE's monochrome bar icons in the bar-icon colour (Markus 2026-12-21) ----------------------
+// The tray's own icons (volume, network, battery, the bell, weather …) are monochrome SVGs that KDE
+// paints in the text colour. With Avola settings → Colours in the bar → icons on Accent or Partner,
+// the tinted set gets copies of exactly those – SVG text with only the text colour changed, so
+// they stay sharp at the size the bar uses. Fixed colours inside (a red low battery) stay as KDE
+// drew them. Only the Status context plus the notification bell; generic action icons (arrows,
+// paste) stay KDE's, because apps use them in their toolbars too.
+static QString barColour(const QColor &acc) {
+    QProcess pr;
+    pr.start(QStringLiteral("avola-partner"), {QStringLiteral("json")});
+    if (!pr.waitForFinished(3000)) return {};
+    const QJsonObject j = QJsonDocument::fromJson(pr.readAllStandardOutput()).object();
+    const QString mode = j.value(QStringLiteral("icons")).toString();
+    if (mode == QStringLiteral("accent")) return acc.name();
+    if (mode == QStringLiteral("partner")) {
+        const QColor c(j.value(QStringLiteral("iconsColour")).toString());
+        return c.isValid() ? c.name() : QString();
+    }
+    return {};                                                   // "text": KDE's own colour is right
+}
+static QStringList iconRoots(const QString &theme) {
+    QStringList out;
+    QStringList bases{iconsDir(), QDir::homePath() + QStringLiteral("/.icons")};
+    for (const QString &d : qEnvironmentVariable("XDG_DATA_DIRS", QStringLiteral("/usr/local/share:/usr/share")).split(u':'))
+        if (!d.isEmpty()) bases << d + QStringLiteral("/icons");
+    for (const QString &b : bases)
+        if (QFile::exists(b + u'/' + theme + QStringLiteral("/index.theme"))) out << b + u'/' + theme;
+    return out;
+}
+// index.theme as {directory: its section text}, in order, plus Inherits
+static QList<QPair<QString, QString>> themeDirs(const QString &root, QStringList &inherits) {
+    QFile f(root + QStringLiteral("/index.theme"));
+    QList<QPair<QString, QString>> out;
+    if (!f.open(QIODevice::ReadOnly)) return out;
+    QString sec, body;
+    auto flush = [&]() { if (!sec.isEmpty() && sec != QStringLiteral("Icon Theme")) out << qMakePair(sec, body); };
+    for (const QString &raw : QString::fromUtf8(f.readAll()).split(u'\n')) {
+        const QString l = raw.trimmed();
+        if (l.startsWith(u'[') && l.endsWith(u']')) { flush(); sec = l.mid(1, l.size() - 2); body.clear(); continue; }
+        if (sec == QStringLiteral("Icon Theme") && l.startsWith(QStringLiteral("Inherits=")))
+            inherits = l.mid(9).split(u',', Qt::SkipEmptyParts);
+        if (!l.isEmpty() && !l.startsWith(u'#')) body += l + u'\n';
+    }
+    flush();
+    return out;
+}
+static QString monoCopy(QString svg, const QString &colour) {
+    if (!svg.contains(QStringLiteral("ColorScheme-Text"))) return {};
+    // KDE swaps the block called current-color-scheme for its own colours: rename it so ours stay
+    static const QRegularExpression block(QStringLiteral(R"(<style[^>]*id=["']current-color-scheme["'][^>]*>.*?</style>)"),
+                                          QRegularExpression::DotMatchesEverythingOption);
+    static const QRegularExpression text(QStringLiteral(R"((\.ColorScheme-Text\s*\{[^}]*?color\s*:\s*)#[0-9a-fA-F]{3,8})"));
+    const auto m = block.match(svg);
+    if (m.hasMatch()) {
+        QString b = m.captured(0);
+        if (!b.contains(text)) return {};
+        b.replace(text, QStringLiteral("\\1") + colour);
+        b.replace(QStringLiteral("current-color-scheme"), QStringLiteral("avola-bar-colours"));
+        svg.replace(m.capturedStart(0), m.capturedLength(0), b);
+    } else {
+        const int open = svg.indexOf(QStringLiteral("<svg"));
+        const int end = open < 0 ? -1 : svg.indexOf(u'>', open);
+        if (end < 0) return {};
+        svg.insert(end + 1, QStringLiteral("<style id=\"avola-bar-colours\" type=\"text/css\">.ColorScheme-Text{color:%1;}</style>").arg(colour));
+    }
+    return svg;
+}
+static int writeBarIcons(const QString &base, const QString &dir, const QString &colour,
+                         QStringList &dirs, QString &sections) {
+    static const QSet<QString> bell{QStringLiteral("notifications"), QStringLiteral("notifications-disabled"),
+                                    QStringLiteral("notification-active"), QStringLiteral("notification-inactive"),
+                                    QStringLiteral("notification-disabled"), QStringLiteral("preferences-desktop-notification-bell")};
+    QSet<QString> seenDirs, seenFiles;                         // the first theme in the chain wins
+    QStringList chain{base};
+    int n = 0;
+    for (int i = 0; i < chain.size() && i < 6; ++i) {
+        if (chain[i] == QStringLiteral("hicolor")) continue;
+        for (const QString &root : iconRoots(chain[i])) {
+            QStringList inh;
+            for (const auto &d : themeDirs(root, inh)) {
+                const bool status = d.second.contains(QStringLiteral("Context=Status"));
+                QDir src(root + u'/' + d.first);
+                if (!src.exists()) continue;
+                bool wrote = false;
+                for (const QFileInfo &fi : src.entryInfoList({QStringLiteral("*.svg")}, QDir::Files)) {
+                    const QString name = fi.completeBaseName();
+                    if (!status && !bell.contains(name)) continue;
+                    const QString key = d.first + u'/' + fi.fileName();
+                    if (seenFiles.contains(key)) continue;
+                    seenFiles.insert(key);
+                    QFile in(fi.absoluteFilePath());          // follows KDE's symlinks
+                    if (!in.open(QIODevice::ReadOnly) || in.size() > 200000) continue;
+                    const QString out = monoCopy(QString::fromUtf8(in.readAll()), colour);
+                    if (out.isEmpty()) continue;
+                    QDir().mkpath(dir + u'/' + d.first);
+                    QFile o(dir + u'/' + d.first + u'/' + fi.fileName());
+                    if (o.open(QIODevice::WriteOnly)) { o.write(out.toUtf8()); wrote = true; ++n; }
+                }
+                if (wrote && !seenDirs.contains(d.first)) {
+                    seenDirs.insert(d.first);
+                    dirs << d.first;
+                    sections += QStringLiteral("\n[") + d.first + QStringLiteral("]\n") + d.second;
+                }
+            }
+            for (const QString &t : inh)
+                if (!chain.contains(t)) chain << t;
+        }
+    }
+    return n;
+}
+// what the tinted set depends on – the login check rewrites it only when one of these changed
+static QString signature(const QVariantMap &st, const QString &base, const QList<QColor> &cols, const QString &bar) {
+    QByteArray k = base.toUtf8() + bar.toUtf8();
+    for (const QColor &c : cols) k += c.name().toUtf8();
+    for (const char *key : {"mode", "scope", "apps", "tray", "trayStyle", "trayIcons"})
+        k += QJsonDocument(QJsonObject::fromVariantMap({{QString::fromLatin1(key), st.value(QString::fromLatin1(key))}})).toJson(QJsonDocument::Compact);
+    QFile os(QStringLiteral("/usr/lib/os-release"));             // a new image may bring new KDE icons
+    if (os.open(QIODevice::ReadOnly)) k += os.readAll();
+    return QString::fromLatin1(QCryptographicHash::hash(k, QCryptographicHash::Md5).toHex());
+}
+
 QString IconTinter::apply(const QVariantMap &stIn) {
     // one at a time: a theme change starts `ptla --retint` more than once, and two runs rewriting
     // the same folder made every app lose its icons for a moment (VM 2026-12-21)
@@ -446,12 +567,16 @@ QString IconTinter::apply(const QVariantMap &stIn) {
             ++n;
         }
     }
+    // KDE's monochrome bar icons in the bar-icon colour (with "Tray icons: Tinted too")
+    QString barSections;
+    const QString bar = st.value(QStringLiteral("tray"), true).toBool() ? barColour(acc) : QString();
+    if (!bar.isEmpty()) writeBarIcons(m_base, dir, bar, dirs, barSections);
     QFile idx(dir + QStringLiteral("/index.theme"));
     if (idx.open(QIODevice::WriteOnly)) {
         QString t = QStringLiteral("[Icon Theme]\nName=Avola tinted (%1)\nComment=Your app icons in the theme's colours – written by PTLA-portal\n"
                                    "Inherits=%2,hicolor\nDirectories=%3\n").arg(m_base, m_base, dirs.join(u','));
         for (int s : sizes) t += QStringLiteral("\n[%1x%1/apps]\nSize=%1\nContext=Applications\nType=Fixed\n").arg(s);
-        idx.write(t.toUtf8());
+        idx.write((t + barSections).toUtf8());
     }
     idx.close();
     // swap the finished folder in (target is not in use, see above), then switch KDE to it; the
@@ -459,12 +584,20 @@ QString IconTinter::apply(const QVariantMap &stIn) {
     QDir(slotDir).removeRecursively();
     QDir().rename(dir, slotDir);
     changeIcons(target);
+    st[QStringLiteral("sig")] = signature(st, m_base, {acc, dark, light, acc2}, bar);
+    writeJson(st);
     return QStringLiteral("%1 icons in the theme's colours.").arg(n);
 }
 
-bool IconTinter::retint() {
+bool IconTinter::retint(bool onlyIfChanged) {
     const QVariantMap st = state();
     if (st.value(QStringLiteral("mode")).toString() != QStringLiteral("theme")) return false;
+    if (onlyIfChanged) {
+        QColor acc, dark, light, acc2;
+        colours(acc, dark, light, acc2);
+        const QString bar = st.value(QStringLiteral("tray"), true).toBool() ? barColour(acc) : QString();
+        if (st.value(QStringLiteral("sig")).toString() == signature(st, m_base, {acc, dark, light, acc2}, bar)) return true;
+    }
     apply(st);
     return true;
 }

@@ -29,7 +29,8 @@ public:
     // save the choices and apply them (writes the theme, switches KDE's icon setting)
     Q_INVOKABLE QString apply(const QVariantMap &state);
     // redraw with the current colours (after a theme change); false when icons are "Original"
-    bool retint();
+    // onlyIfChanged (the login check): nothing happens when colours, choices and the image are the same
+    bool retint(bool onlyIfChanged = false);
     static QStringList styles();
     static QImage tint(const QImage &src, const QString &style, QColor acc, QColor dark, QColor light, QColor acc2);
 private:

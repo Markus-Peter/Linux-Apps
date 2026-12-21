@@ -69,7 +69,8 @@ int main(int argc, char *argv[]) {
     // theme or accent change); no window
     if (app.arguments().contains(QStringLiteral("--retint"))) {
         IconTinter t;
-        return t.retint() ? 0 : 0;
+        t.retint(app.arguments().contains(QStringLiteral("--if-changed")));   // --if-changed: the login check
+        return 0;
     }
     // --first-login (the autostart entry): open by itself only until the welcome was seen once
     const bool firstLogin = app.arguments().contains(QStringLiteral("--first-login"));
