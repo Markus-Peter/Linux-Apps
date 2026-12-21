@@ -2092,19 +2092,18 @@
      "recommended": false,
      "badge": "",
      "summary": "Shows your system at a glance in the terminal",
-     "source": "Homebrew",
+     "source": "Part of Avola",
      "hover": {
       "what": "Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.",
       "pro": "Fast; nice for screenshots and support questions.",
       "con": "Just information – changes nothing.",
-      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+      "how": "Part of every Avola image (Fedora's package) – nothing to install. Its look comes from the image: Avola's mark in your theme colours."
      },
-     "requires": [
-      "Homebrew"
-     ],
+     "requires": [],
      "way": {
-      "method": "brew",
-      "formula": "fastfetch"
+      "method": "image",
+      "command": "fastfetch",
+      "package": "fastfetch"
      }
     },
     {
