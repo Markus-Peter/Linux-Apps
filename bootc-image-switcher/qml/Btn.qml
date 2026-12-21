@@ -22,7 +22,7 @@ Button {
     function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
     property Item pill: Rectangle {
-        implicitHeight: Math.round(30 * b.s)
+        implicitHeight: Math.round(26 * b.s)
         implicitWidth: implicitHeight
         radius: Math.min(width, height) / 2 * b.round
         color: b.lit ? b.tint(sp.highlight, b.down ? 0.5 : 0.32)
@@ -35,8 +35,8 @@ Button {
     // Binding, not a plain value: without a look the style's background comes back.
     Binding { target: b; property: "background"; value: b.pill; when: b.own
               restoreMode: Binding.RestoreBindingOrValue }
-    Binding { target: b; property: "horizontalPadding"; value: Math.round(14 * b.s); when: b.own
+    Binding { target: b; property: "horizontalPadding"; value: Math.round(10 * b.s); when: b.own
               restoreMode: Binding.RestoreBindingOrValue }
-    Binding { target: b; property: "verticalPadding"; value: Math.round(7 * b.s); when: b.own
+    Binding { target: b; property: "verticalPadding"; value: Math.round(4 * b.s); when: b.own
               restoreMode: Binding.RestoreBindingOrValue }
 }

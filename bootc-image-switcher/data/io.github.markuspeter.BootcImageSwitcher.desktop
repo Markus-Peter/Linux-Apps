@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Bootc Image Switcher
+Name=SLIDE
 GenericName=System Images
 Comment=See, keep, lock, update and switch the system images on this machine
 Exec=bootc-image-switcher
 Icon=io.github.markuspeter.BootcImageSwitcher
 Terminal=false
 Categories=System;Settings;
-Keywords=bootc;ostree;image;rollback;update;switch;
+Keywords=slide;bootc image switcher;bootc;ostree;image;rollback;update;switch;
 StartupWMClass=io.github.markuspeter.BootcImageSwitcher

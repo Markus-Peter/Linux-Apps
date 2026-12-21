@@ -17,7 +17,12 @@ for the admin password in the desktop's own password dialog.
 - **Other builds:** a normal app window from the start menu / launcher. It runs on any desktop
   that has a polkit agent.
 
-**Icon (2026-12-21):** three stacked discs, `data/io.github.markuspeter.BootcImageSwitcher.svg` (hicolor
+**Name (Markus 2026-12-22): SLIDE – Switch Lovely Images Directly and Easily.** Only the name people see
+(menu entry, window title, the header with its mark and the tagline's initials in the highlight colour); the
+program, app id, polkit actions, timer and `/etc/bootc-image-switcher/` keep their names. Compact window
+(470 × 700, smaller margins and buttons, same parts as before).
+
+**Icon (2026-12-22, was three stacked discs 2026-12-21):** three discs sliding along with an arrow, in a ring (`qml/SlideLogo.qml` draws the same), `data/io.github.markuspeter.BootcImageSwitcher.svg` (hicolor
 scalable). Its colours are the desktop's (`current-color-scheme`: Background + Highlight), so it follows the
 theme; the same picture is the "System images" button of the Avola menu.
 

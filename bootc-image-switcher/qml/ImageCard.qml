@@ -14,7 +14,7 @@ Frame {
     // sizes from the window (Main.qml: s, iconPx); the font itself comes down from the window
     readonly property real s: ApplicationWindow.window ? ApplicationWindow.window.s : 1
     readonly property int iconPx: Math.round(16 * s)
-    padding: Math.round(12 * s)
+    padding: Math.round(9 * s)
     readonly property bool kept: d.keepUntil > 0
     readonly property string keptText: kept
         ? qsTr("Kept until %1.").arg(new Date(d.keepUntil * 1000).toLocaleDateString(Qt.locale(), Locale.ShortFormat))
@@ -32,7 +32,7 @@ Frame {
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: Math.round(8 * card.s)
+        spacing: Math.round(5 * card.s)
 
         RowLayout {
             Layout.fillWidth: true
@@ -41,7 +41,7 @@ Frame {
                 Layout.fillWidth: true
                 Label {
                     text: card.d.version || card.d.checksum.slice(0, 12)
-                    font.pixelSize: card.font.pixelSize * 1.3
+                    font.pixelSize: card.font.pixelSize * 1.15
                     font.weight: Font.DemiBold
                 }
                 Label {
@@ -82,7 +82,7 @@ Frame {
 
         Flow {
             Layout.fillWidth: true
-            spacing: Math.round(8 * card.s)
+            spacing: Math.round(6 * card.s)
             // running
             Btn {
                 visible: card.d.booted && card.pinning

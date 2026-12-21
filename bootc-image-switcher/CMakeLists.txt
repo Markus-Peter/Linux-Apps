@@ -8,7 +8,7 @@ find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControl
 qt_add_executable(bootc-image-switcher src/main.cpp)
 qt_add_resources(bootc-image-switcher "qml"
     PREFIX "/"
-    FILES qml/Main.qml qml/ImageCard.qml qml/Tag.qml qml/Btn.qml qml/Choice.qml qml/ProgressLine.qml)
+    FILES qml/Main.qml qml/ImageCard.qml qml/Tag.qml qml/Btn.qml qml/Choice.qml qml/ProgressLine.qml qml/SlideLogo.qml)
 target_compile_definitions(bootc-image-switcher PRIVATE
     BIS_LIBEXEC="${CMAKE_INSTALL_PREFIX}/libexec/bootc-image-switcher")
 target_link_libraries(bootc-image-switcher PRIVATE

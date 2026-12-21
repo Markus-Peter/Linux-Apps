@@ -1,4 +1,5 @@
-// Bootc Image Switcher – main window. Colours only from the desktop palette (SystemPalette).
+// SLIDE (the Bootc Image Switcher, renamed for people 2026-12-22: "Switch Lovely Images Directly and
+// Easily"; its ids stay) – main window. Colours only from the desktop palette (SystemPalette).
 // Reading: `backend` (no password). Every change: `pkexec helper <verb>` (password every time).
 import QtQuick
 import QtQuick.Controls
@@ -6,12 +7,12 @@ import QtQuick.Layouts
 
 ApplicationWindow {
     id: win
-    width: 560
-    height: 760
-    minimumWidth: 420
-    minimumHeight: 480
+    width: 470
+    height: 700
+    minimumWidth: 380
+    minimumHeight: 440
     visible: true
-    title: qsTr("System images")
+    title: qsTr("SLIDE")
 
     SystemPalette { id: sp; colorGroup: SystemPalette.Active }
 
@@ -19,9 +20,11 @@ ApplicationWindow {
     // Everything grows with the window (Markus 2026-12-20: on the half screen it was small with
     // a lot of empty space). Starts from the desktop's own font, so KDE's font setting still rules;
     // ×1.15 at the smallest, up to ×1.6 on a big window.
-    readonly property real s: Math.max(1.15, Math.min(1.6, Math.min(width / 900, height / 1050)))
-    readonly property int m: Math.round(18 * s)                      // side margin
-    readonly property int gap: Math.round(12 * s)                    // space between blocks
+    // Compact (Markus 2026-12-22: "shrink all the functions … and lose empty space"): from the
+    // desktop's font up to ×1.35 on a big window, smaller margins and gaps.
+    readonly property real s: Math.max(1.0, Math.min(1.35, Math.min(width / 620, height / 900)))
+    readonly property int m: Math.round(12 * s)                      // side margin
+    readonly property int gap: Math.round(8 * s)                     // space between blocks
     readonly property int iconPx: Math.round(16 * s)                 // button icons
     font.pixelSize: Math.round(Qt.application.font.pixelSize * s)
 
@@ -190,36 +193,57 @@ ApplicationWindow {
 
             Item { Layout.preferredHeight: win.gap / 2 }
 
-            // Header
-            ColumnLayout {
+            // Header: SLIDE's mark and name (Markus 2026-12-22), then what runs now
+            RowLayout {
                 Layout.leftMargin: win.m; Layout.rightMargin: win.m
-                spacing: Math.round(3 * win.s)
-                Label {
-                    text: qsTr("System images")
-                    font.pixelSize: win.font.pixelSize * 1.6
-                    font.weight: Font.DemiBold
+                spacing: Math.round(10 * win.s)
+                SlideLogo {
+                    Layout.preferredWidth: Math.round(46 * win.s)
+                    Layout.preferredHeight: Layout.preferredWidth
                 }
-                Label {
+                ColumnLayout {
+                    spacing: 0
                     Layout.fillWidth: true
-                    wrapMode: Text.Wrap
-                    text: !win.st ? qsTr("Reading …")
-                        : win.running ? qsTr("Running %1").arg(win.running.version || "?")
-                                        + (win.running.tag ? " · " + win.running.tag : "")
-                                        + (win.running.locked ? " · " + qsTr("locked") : "")
-                        : qsTr("No running image found")
+                    Label {
+                        text: "SLIDE"
+                        color: sp.highlight
+                        font.pixelSize: win.font.pixelSize * 1.7
+                        font.weight: Font.DemiBold
+                        font.letterSpacing: win.font.pixelSize * 0.25
+                    }
+                    Label {
+                        // the five initials in the highlight colour, like PULSE's
+                        function word(w) { return w === "and" ? w : "<font color='" + sp.highlight + "'><b>" + w[0] + "</b></font>" + w.slice(1); }
+                        textFormat: Text.StyledText
+                        text: ["Switch", "Lovely", "Images", "Directly", "and", "Easily"].map(word).join(" ")
+                        font.pixelSize: win.font.pixelSize * 0.9
+                    }
                 }
-                Label {
-                    text: qsTr("Every change asks for your password.")
-                    opacity: 0.65
-                    font.pixelSize: win.font.pixelSize * 0.9
-                }
+            }
+            Label {
+                Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: (!win.st ? qsTr("Reading …")
+                    : win.running ? qsTr("Running %1").arg(win.running.version || "?")
+                                    + (win.running.tag ? " · " + win.running.tag : "")
+                                    + (win.running.locked ? " · " + qsTr("locked") : "")
+                    : qsTr("No running image found"))
+                opacity: 0.85
+            }
+            Label {
+                Layout.leftMargin: win.m; Layout.rightMargin: win.m
+                Layout.topMargin: -win.gap + 2
+                text: qsTr("Every change asks for your password.")
+                opacity: 0.6
+                font.pixelSize: win.font.pixelSize * 0.85
             }
 
             // Banner: a newer image is waiting / available
             Frame {
                 Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
                 visible: !!win.st && (!!win.next || (!!win.upd && win.upd.ready))
-                padding: Math.round(12 * win.s)
+                padding: Math.round(9 * win.s)
                 background: Rectangle {
                     radius: win.cardRadius
                     color: win.tint(sp.highlight, 0.15)
@@ -302,7 +326,7 @@ ApplicationWindow {
             // Switch image
             Frame {
                 Layout.fillWidth: true; Layout.leftMargin: win.m; Layout.rightMargin: win.m
-                padding: Math.round(12 * win.s)
+                padding: Math.round(9 * win.s)
                 background: Rectangle {
                     radius: win.cardRadius
                     color: win.look ? win.tint(sp.text, 0.06) : sp.base
@@ -311,13 +335,13 @@ ApplicationWindow {
                 GridLayout {
                     anchors.fill: parent
                     columns: 2
-                    columnSpacing: Math.round(12 * win.s)
-                    rowSpacing: Math.round(10 * win.s)
+                    columnSpacing: Math.round(10 * win.s)
+                    rowSpacing: Math.round(6 * win.s)
 
                     Label {
                         Layout.columnSpan: 2
                         text: qsTr("Switch image")
-                        font.pixelSize: win.font.pixelSize * 1.15
+                        font.pixelSize: win.font.pixelSize * 1.05
                         font.weight: Font.DemiBold
                     }
                     Label {
