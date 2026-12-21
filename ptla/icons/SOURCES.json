@@ -120,6 +120,28 @@
   "licence_url": "https://github.com/storytold/materialcraft",
   "fetched": "2026-12-20"
  },
+ "mitcad": {
+  "name": "MitCad",
+  "icon": "mitcad.png",
+  "repo": "mitcad/Mitcad",
+  "release": "v0.94.0",
+  "file": "Mitcad-0.94.0-x86_64.AppImage",
+  "sha256": "1e34f118d157fab85052c9b7053c492bdd7f4f2f8424567310782e5a4b056237",
+  "licence": "MIT",
+  "licence_url": "https://github.com/mitcad/Mitcad",
+  "fetched": "2026-12-21"
+ },
+ "open-cad-studio": {
+  "name": "Open CAD Studio",
+  "icon": "open-cad-studio.png",
+  "repo": "HakanSeven12/OpenCADStudio",
+  "release": "v2026.51",
+  "file": "OpenCADStudio-v2026.51-linux-x86_64.AppImage",
+  "sha256": "c726cb9587d388fc4f2cbaf5fe4072a17811d7ad29727130fc350126450f45c2",
+  "licence": "GPL-3.0",
+  "licence_url": "https://github.com/HakanSeven12/OpenCADStudio",
+  "fetched": "2026-12-21"
+ },
  "pdfcraft": {
   "name": "PdfCraft",
   "icon": "pdfcraft.png",
@@ -174,6 +196,17 @@
   "licence": "Apache-2.0",
   "licence_url": "https://github.com/storytold/vectorcraft",
   "fetched": "2026-12-20"
+ },
+ "winboat": {
+  "name": "WinBoat",
+  "icon": "winboat.svg",
+  "repo": "TibixDev/winboat",
+  "release": "v0.9.2",
+  "file": "winboat-0.9.2-x86_64.AppImage",
+  "sha256": "6336843b911e344bf6182ebaea2d42e8960ef11820a0cc84239a848ba0a140e4",
+  "licence": "MIT",
+  "licence_url": "https://github.com/TibixDev/winboat",
+  "fetched": "2026-12-21"
  },
  "winpodx": {
   "name": "WinPodX",
