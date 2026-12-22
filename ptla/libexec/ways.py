@@ -6,6 +6,9 @@
              (stdin closed, so every question it asks is answered "no")
   npm        a global npm package into ~/.local, with Homebrew's Node
   quadlet    an official container image as the user's own Podman service (Podman Quadlet)
+  flatpak-bundle  a developer's own .flatpak file (apps not on Flathub, e.g. Subtitle Edit): the
+             release file pinned by URL + SHA-256 in the catalogue, installed as a system Flatpak;
+             its runtime comes from Flathub (the bundle names it)
 
 Everything goes into the home folder; nothing asks for the admin password.
 Every step prints "@@app <key> line <text>" so the window shows it.
@@ -276,6 +279,28 @@ def install_appimage(key, a, w):
     remember(key, {"way": "appimage", "name": name, "path": (entry or {}).get("path", ""),
                    "version": version, "source": w.get("repo") or w.get("url")})
     return 0, note or "in the app menu · Gear Lever keeps it updated"
+
+
+# --- a developer's own Flatpak bundle (Markus 2026-12-22: Subtitle Edit is not on Flathub) -------
+def install_flatpak_bundle(key, a, w):
+    """Download the pinned .flatpak file, check its SHA-256, install it like the Flathub apps
+    (system-wide, the same way PTLA installs Flatpaks). No automatic updates – a new version comes
+    when the catalogue's pin moves on (then PTLA offers it again)."""
+    STATE.mkdir(parents=True, exist_ok=True)
+    dest = STATE / f".ptla-{key}.flatpak"
+    say(key, "line", f"Getting {a['name']} {w.get('version', '')} from {w['url'].split('/')[2]}")
+    got = download(w["url"], dest, key)
+    if got != w["sha256"].lower():
+        dest.unlink(missing_ok=True)
+        return 1, "checksum does not match – the download was deleted"
+    say(key, "line", f"Checksum OK (pinned SHA-256) · {w.get('version', '')}")
+    code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--bundle", str(dest)], key)
+    dest.unlink(missing_ok=True)
+    if code:
+        return code, "Flatpak could not install the file"
+    remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"],
+                   "version": w.get("version", ""), "source": w["url"]})
+    return 0, "in the app menu · a Flatpak, removable in PTLA-portal or Discover"
 
 
 # --- official installer scripts ---------------------------------------------------------------

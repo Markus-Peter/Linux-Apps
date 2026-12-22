@@ -133,6 +133,10 @@ def app_icon(a, w, inst, have):
     "" = the letter tile."""
     if w.get("method") == "flatpak":
         return appstream_icon(w["id"])
+    if w.get("method") == "flatpak-bundle" and inst:
+        i = ways.icon_file(w["id"])                  # the icon the Flatpak exported
+        if i:
+            return i
     key = slug(a["name"])
     if inst:
         i = ways.installed_icon(key, w, have.get("gl"))
@@ -157,7 +161,7 @@ def state_of(a, have):
     needs = a.get("needs") or {}
     missing = [c for c in needs.get("commands", []) if not shutil.which(c)]
     installed = False
-    if m == "flatpak":
+    if m in ("flatpak", "flatpak-bundle"):
         installed = w["id"] in have["flatpak"]
     elif m == "home":
         installed = w["id"] in have["home"]
@@ -191,7 +195,7 @@ def state_of(a, have):
         return False, False, "later:needs Avola's avola-brew"
     if m == "quadlet" and not shutil.which("podman"):
         return False, False, "later:needs Podman"
-    if m == "flatpak" and not shutil.which("flatpak"):
+    if m in ("flatpak", "flatpak-bundle") and not shutil.which("flatpak"):
         return False, False, "later:Flatpak is not installed"
     return False, True, ""
 
@@ -338,9 +342,10 @@ def install_one(key):
     elif m == "script" and w.get("check") == "claude":
         code = stream(["bash", "-c", f"set -o pipefail; curl -fsSL {w['url']} | bash"], key)
         code = 0 if claude_code() else (code or 1)
-    elif m in ("appimage", "script", "npm", "quadlet"):
+    elif m in ("appimage", "script", "npm", "quadlet", "flatpak-bundle"):
         fn = {"appimage": ways.install_appimage, "script": ways.install_script,
-              "npm": ways.install_npm, "quadlet": ways.install_quadlet}[m]
+              "npm": ways.install_npm, "quadlet": ways.install_quadlet,
+              "flatpak-bundle": ways.install_flatpak_bundle}[m]
         try:
             code, note = fn(key, a, w)
         except Exception as e:                     # network errors and the like: say what happened
@@ -402,7 +407,7 @@ def installed():
     for p in catalogue()["pages"]:
         for a in p.get("apps", []):
             w = a.get("way") or {}
-            if w.get("method") == "flatpak":
+            if w.get("method") in ("flatpak", "flatpak-bundle"):
                 names[w["id"]] = a["name"]
     res = []
     for app_id, (inst, name, origin) in sorted(flatpaks().items(), key=lambda x: x[1][1].lower()):

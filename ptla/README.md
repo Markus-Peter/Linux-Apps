@@ -42,7 +42,8 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 | `script` | the official installer | Claude Code: `curl -fsSL https://claude.ai/install.sh \| bash` |
 | `webapp` | a menu entry: own window in a Chromium-based Flatpak browser if one is installed, else the default browser | Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney |
 | `dropbox` | `dropbox start -i` (Dropbox's own download) + KDE's Dolphin Dropbox plugin switched on; the sidebar entries come from the image's `avola-user-setup` at the next login | Dropbox |
-| `image` | part of the dx image | Proton VPN |
+| `image` | part of the image | Proton VPN (dx), fastfetch, wl-clipboard (since 45.20261222.0) |
+| `flatpak-bundle` | a developer's own `.flatpak` file, pinned by URL + SHA-256, then `flatpak install --system --bundle` (runtime from Flathub); no automatic updates – a new pin brings the next version (2026-12-22) | Subtitle Edit 5.4.0 (not on Flathub) |
 
 - **App colours:** only the desktop palette; buttons and cards follow Avola's Roundness.
 
@@ -221,7 +222,8 @@ optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps
 `flatpak` (`id`), `home` (`id`), `brew-setup`, `brew` (`formula`), `script` (`url`, `check` | `path`,
 `env`, `remove`, `note`), `webapp` (`url`), `dropbox`, `image` (`command`, `package`), `appimage`
 (`repo` [+ `asset` regex] | `url` [+ `file`, `update_url`, `note`], `match`), `npm` (`package`,
-`args`, `check`, `note`), `quadlet` (`image`, `unit`, `ports`, `volumes`, `env`, `network`, `open`).
+`args`, `check`, `note`), `quadlet` (`image`, `unit`, `ports`, `volumes`, `env`, `network`, `open`),
+`flatpak-bundle` (`id`, `url`, `sha256`, `version`).
 
 ## Install (later)
 

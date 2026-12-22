@@ -1977,6 +1977,26 @@
      }
     },
     {
+     "name": "Subtitle Edit",
+     "recommended": false,
+     "badge": "",
+     "summary": "Create, sync and convert subtitles.",
+     "source": "Upstream Flatpak bundle · pinned",
+     "hover": {
+      "what": "Edits subtitles with a waveform and video preview – sync, translate, fix errors, convert between 300+ formats, OCR of image subtitles.",
+      "pro": "The most complete free subtitle editor; native on Linux since version 5.",
+      "con": "Big window with many tools; online translation services need a privacy check. Not on Flathub – PTLA offers new versions when its list moves on.",
+      "how": "The developer's own Flatpak file from GitHub (version 5.4.0), checked against a pinned SHA-256 checksum, then installed as a Flatpak – its runtime comes from Flathub. Runs in a sandbox, removable any time in PTLA-portal or Discover."
+     },
+     "way": {
+      "method": "flatpak-bundle",
+      "id": "dk.nikse.subtitleedit",
+      "version": "5.4.0",
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-linux-x64.flatpak",
+      "sha256": "8770f5d23bced9cf8ba714f7b417edaf8b0d733e1f8c0d4743b92a89c1c9941b"
+     }
+    },
+    {
      "name": "Mixxx",
      "recommended": false,
      "badge": "",
@@ -2111,19 +2131,17 @@
      "recommended": false,
      "badge": "",
      "summary": "Copy and paste from the command line (Wayland)",
-     "source": "Homebrew",
+     "source": "Part of Avola",
      "hover": {
       "what": "`wl-copy` and `wl-paste`: use the clipboard from scripts and the terminal.",
       "pro": "Pipe any output into the clipboard.",
       "con": "Command line only – Klipper stays the desktop clipboard.",
-      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps."
+      "how": "Part of every Avola image (Fedora's package, since 45.20261222.0) – nothing to install. Also Voxtype's fallback for dictation."
      },
-     "requires": [
-      "Homebrew"
-     ],
      "way": {
-      "method": "brew",
-      "formula": "wl-clipboard"
+      "method": "image",
+      "package": "wl-clipboard",
+      "command": "wl-copy"
      }
     },
     {
