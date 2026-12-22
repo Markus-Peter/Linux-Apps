@@ -1,6 +1,7 @@
 // SLIDE (the Bootc Image Switcher, renamed for people 2026-12-22: "Switch Lovely Images Directly and
 // Easily"; its ids stay) – main window. Colours only from the desktop palette (SystemPalette).
 // Reading: `backend` (no password). Every change: `pkexec helper <verb>` (password every time).
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -63,13 +64,51 @@ ApplicationWindow {
         if (sec < 3600) return qsTr("about %1 min left").arg(Math.round(sec / 60))
         return qsTr("about %1 h %2 min left").arg(Math.floor(sec / 3600)).arg(Math.round(sec % 3600 / 60))
     }
+    // Unpacking after the download (Markus 2026-12-22): bootc only says "step 0 of 1" until it is done,
+    // so the bar is an estimate – from the downloaded size and how long unpacking took per GB on this
+    // computer the last times (remembered below); it stops at 95 % until bootc reports the end.
+    Settings {
+        id: learned
+        location: StandardPaths.writableLocation(StandardPaths.ConfigLocation) + "/bootc-image-switcher-unpack.ini"
+        property real secPerGB: 45
+    }
+    property real dlBytes: 0           // the size of the download (bootc's bytesTotal)
+    property real unpackStart: 0       // ms, 0 = not unpacking
+    property string unpackWhat: ""
+    function unpackTick() {
+        if (!unpackStart) return
+        const gb = Math.max(0.2, dlBytes / 1e9)
+        const expected = learned.secPerGB * gb
+        const el = (Date.now() - unpackStart) / 1000
+        const left = expected - el
+        prog = { fraction: Math.min(0.95, el / expected),
+                 text: unpackWhat + " · " + (left > 5 ? fmtLeft(left) + " " + qsTr("(estimated)")
+                                                      : qsTr("almost done (estimated)")) }
+    }
+    Timer { interval: 500; repeat: true; running: win.unpackStart > 0; onTriggered: win.unpackTick() }
+    function startUnpack(what) {
+        if (!unpackStart) unpackStart = Date.now()
+        unpackWhat = qsTr("Unpacking into the system")
+        unpackTick()
+    }
+    function endUnpack(ok) {
+        if (ok && unpackStart && dlBytes > 1e8) {          // learn: half the old value, half this run
+            const sec = (Date.now() - unpackStart) / 1000
+            learned.secPerGB = Math.max(5, Math.min(600, learned.secPerGB * 0.5 + 0.5 * sec / (dlBytes / 1e9)))
+        }
+        unpackStart = 0
+    }
     function onProgress(ev) {
         const now = Date.now()
         const what = ev.task === "pulling" || /pull|fetch|download/i.test(ev.description || "")
                      ? qsTr("Downloading") : (ev.description || qsTr("Working"))
-        if (ev.task === "staging" && !(ev.bytesTotal > 0)) {   // after the download: no numbers
+        if (!(ev.bytesTotal > 0) && dlBytes > 0
+            && (ev.task === "staging" || (ev.stepsTotal > 0 && (ev.steps || 0) < ev.stepsTotal) || ev.stepsTotal <= 1)) {
+            startUnpack()                                    // after the download: an estimate
+        } else if (ev.task === "staging" && !(ev.bytesTotal > 0)) {   // no download before: no numbers
             prog = { fraction: -1, text: ev.description || qsTr("Installing for the next start") }
         } else if (ev.bytesTotal > 0) {
+            dlBytes = ev.bytesTotal
             const b = ev.bytes || 0
             progSamples = progSamples.concat([{ t: now, b: b }]).filter(x => now - x.t < 20000)
             const first = progSamples[0]
@@ -157,12 +196,13 @@ ApplicationWindow {
     function change(what, args, after) {
         if (busy) return
         busy = what
-        prog = null; progSamples = []; outBuf = ""
+        prog = null; progSamples = []; outBuf = ""; dlBytes = 0; unpackStart = 0
         longJob = args[0] === "upgrade" || args[0] === "switch"
         const argv = ["pkexec", runner.libexec + "/helper"].concat(args)
         log += "\n$ " + argv.slice(1).join(" ") + "\n"
         const done = function (code, text) {
             busy = ""
+            endUnpack(code === 0)
             prog = null; progSamples = []; longJob = false
             if (outBuf && !outBuf.startsWith("@@progress ")) log += outBuf + "\n"
             outBuf = ""

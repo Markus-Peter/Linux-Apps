@@ -22,6 +22,11 @@ for the admin password in the desktop's own password dialog.
 program, app id, polkit actions, timer and `/etc/bootc-image-switcher/` keep their names. Compact window
 (470 × 700, smaller margins and buttons, same parts as before).
 
+**Unpacking progress (Markus 2026-12-22):** after the download bootc only reports "step 0 of 1" until the
+image is unpacked, so the bar estimates it – the downloaded size × how many seconds unpacking took per GB on
+this computer (learned after each update, `~/.config/bootc-image-switcher-unpack.ini`, starts at 45 s/GB), at
+most 95 % until bootc reports the end, the text says "(estimated)".
+
 **Icon (2026-12-22, was three stacked discs 2026-12-21):** three discs sliding along with an arrow, in a ring (`qml/SlideLogo.qml` draws the same), `data/io.github.markuspeter.BootcImageSwitcher.svg` (hicolor
 scalable). Its colours are the desktop's (`current-color-scheme`: Background + Highlight), so it follows the
 theme; the same picture is the "System images" button of the Avola menu.
