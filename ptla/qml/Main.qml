@@ -45,6 +45,7 @@ ApplicationWindow {
     // --- data ---------------------------------------------------------------------------------
     property var st: null                  // backend status
     property var mine: []                  // backend installed (Your apps)
+    property var upd: ({ appimages: "notify", flatpaks: "discover" })   // backend update-settings
     property var picked: ({})              // key → true (catalogue apps)
     property var pickedMore: ({})          // Flathub id → name (More apps)
     property var results: []               // More apps search
@@ -140,6 +141,7 @@ ApplicationWindow {
     Component.onCompleted: {
         refresh();
         run(["welcome-state"], (code, text) => { welcomeOnly = text.trim() === "new" && !startPage; });
+        run(["update-settings"], (code, text) => { try { upd = JSON.parse(text); } catch (e) {} });
     }
 
     function install() {
@@ -488,6 +490,29 @@ ApplicationWindow {
                 Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; opacity: 0.8
                         text: qsTr("Everything installed on this computer, once, with how it got there – also apps from Discover. Remove an app the way it came in. Apps that are part of the system image stay; hide them from the menu in KDE's menu editor.") }
                 CheckBox { id: alsoData; text: qsTr("Also delete settings and data when removing (Flatpaks, Podman services)"); checked: false }
+                // Updates (Markus 2026-12-22): once a day PTLA updates what has no updater of its own
+                // (Flatpak files, npm, Podman services); AppImages and Flathub apps by these two switches
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: win.gap
+                    Switch {
+                        text: qsTr("Update AppImages automatically")
+                        checked: win.upd.appimages === "auto"
+                        onToggled: run(["update-settings", "set", "appimages", checked ? "auto" : "notify"],
+                                       (c, t) => { try { win.upd = JSON.parse(t); } catch (e) {} })
+                        ToolTip.visible: hovered
+                        ToolTip.text: qsTr("On: Gear Lever updates them once a day. Off: a notification says which ones can be updated.")
+                    }
+                    Switch {
+                        text: qsTr("Update Flathub apps automatically")
+                        checked: win.upd.flatpaks === "auto"
+                        onToggled: run(["update-settings", "set", "flatpaks", checked ? "auto" : "discover"],
+                                       (c, t) => { try { win.upd = JSON.parse(t); } catch (e) {} })
+                        ToolTip.visible: hovered
+                        ToolTip.text: qsTr("On: updated once a day. Off: Discover tells you, you update there.")
+                    }
+                    Item { Layout.fillWidth: true }
+                }
                 ListView {
                     Layout.fillWidth: true
                     Layout.fillHeight: true

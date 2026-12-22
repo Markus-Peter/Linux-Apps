@@ -1,6 +1,9 @@
 #!/usr/bin/python3 -I
 """PTLA-portal backend – everything the window asks for, as JSON (or progress lines).
 
+  backend update                 the daily update (avola-app-update.service): Flatpak bundles, npm,
+                                 Podman services, AppImages and Flathub apps by the two switches
+  backend update-settings [set appimages auto|notify | set flatpaks auto|discover]
   backend status                 the catalogue with each app's state (installed, can be ticked, why not)
   backend installed              "Your apps": every app on the computer once, with how it is installed
   backend install <key>…         install apps in this order; prints "@@app <key> <state> <text>" lines
@@ -530,6 +533,14 @@ def main(a):
         out(search(" ".join(a[1:])))
     elif c == "logo" and len(a) == 4:
         logo(a[1], a[2], a[3])
+    elif c == "update":                         # once a day (avola-app-update) – see ways.update_all
+        for x in ways.update_all(find_app):
+            print(x)
+    elif c == "update-settings" and len(a) == 1:
+        out(ways.update_settings())
+    elif c == "update-settings" and len(a) == 4 and a[1] == "set":
+        ways.set_update_setting(a[2], a[3])
+        out(ways.update_settings())
     elif c == "welcome-done":
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "ptla-welcome.done").write_text("")

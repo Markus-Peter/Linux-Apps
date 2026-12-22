@@ -1981,19 +1981,18 @@
      "recommended": false,
      "badge": "",
      "summary": "Create, sync and convert subtitles.",
-     "source": "Upstream Flatpak bundle · pinned",
+     "source": "Developer's Flatpak · GitHub",
      "hover": {
       "what": "Edits subtitles with a waveform and video preview – sync, translate, fix errors, convert between 300+ formats, OCR of image subtitles.",
       "pro": "The most complete free subtitle editor; native on Linux since version 5.",
-      "con": "Big window with many tools; online translation services need a privacy check. Not on Flathub – PTLA offers new versions when its list moves on.",
-      "how": "The developer's own Flatpak file from GitHub (version 5.4.0), checked against a pinned SHA-256 checksum, then installed as a Flatpak – its runtime comes from Flathub. Runs in a sandbox, removable any time in PTLA-portal or Discover."
+      "con": "Big window with many tools; online translation services need a privacy check. Not on Flathub – PTLA updates it once a day from the developer's releases.",
+      "how": "The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover."
      },
      "way": {
       "method": "flatpak-bundle",
       "id": "dk.nikse.subtitleedit",
-      "version": "5.4.0",
-      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-linux-x64.flatpak",
-      "sha256": "8770f5d23bced9cf8ba714f7b417edaf8b0d733e1f8c0d4743b92a89c1c9941b"
+      "repo": "SubtitleEdit/subtitleedit",
+      "asset": "linux-x64\\.flatpak$"
      }
     },
     {

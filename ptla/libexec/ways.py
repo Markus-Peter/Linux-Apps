@@ -282,25 +282,122 @@ def install_appimage(key, a, w):
 
 
 # --- a developer's own Flatpak bundle (Markus 2026-12-22: Subtitle Edit is not on Flathub) -------
-def install_flatpak_bundle(key, a, w):
-    """Download the pinned .flatpak file, check its SHA-256, install it like the Flathub apps
-    (system-wide, the same way PTLA installs Flatpaks). No automatic updates – a new version comes
-    when the catalogue's pin moves on (then PTLA offers it again)."""
+def bundle_release(repo, pattern):
+    """The newest stable release of repo and its .flatpak file (pattern: a regex for its name)."""
+    rel = fetch_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    for x in rel.get("assets", []):
+        if x.get("name", "").endswith(".flatpak") and re.search(pattern or r"x86[_-]?64|x64", x["name"]):
+            return rel, x
+    return rel, None
+
+
+def install_flatpak_bundle(key, a, w, quiet_if_same=False):
+    """A developer's own .flatpak file, installed like the Flathub apps (system-wide). With `repo`:
+    the newest release, checked against GitHub's SHA-256 of the file – PTLA's daily update brings
+    newer ones (Markus 2026-12-22). With `url` + `sha256`: that one pinned file."""
     STATE.mkdir(parents=True, exist_ok=True)
     dest = STATE / f".ptla-{key}.flatpak"
-    say(key, "line", f"Getting {a['name']} {w.get('version', '')} from {w['url'].split('/')[2]}")
-    got = download(w["url"], dest, key)
-    if got != w["sha256"].lower():
+    if w.get("repo"):
+        say(key, "line", f"Looking up the newest release of {w['repo']}")
+        try:
+            rel, asset = bundle_release(w["repo"], w.get("asset"))
+        except Exception as e:
+            return 1, f"GitHub didn't answer ({e})"
+        if not asset:
+            return 1, "the newest release has no Linux Flatpak file"
+        version = rel.get("tag_name", "")
+        if quiet_if_same and (record().get(key) or {}).get("version") == version:
+            return 0, "up to date"
+        want, how = expected_sha(rel, asset)
+        if not want:
+            return 1, "the release publishes no checksum – not installed"
+        url = asset["browser_download_url"]
+    else:
+        url, want, how, version = w["url"], w["sha256"].lower(), "pinned SHA-256", w.get("version", "")
+    say(key, "line", f"Getting {a['name']} {version} from {url.split('/')[2]}")
+    got = download(url, dest, key)
+    if got != want:
         dest.unlink(missing_ok=True)
         return 1, "checksum does not match – the download was deleted"
-    say(key, "line", f"Checksum OK (pinned SHA-256) · {w.get('version', '')}")
-    code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--bundle", str(dest)], key)
+    say(key, "line", f"Checksum OK ({how}) · {version}")
+    code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--reinstall", "--bundle", str(dest)], key)
     dest.unlink(missing_ok=True)
     if code:
         return code, "Flatpak could not install the file"
-    remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"],
-                   "version": w.get("version", ""), "source": w["url"]})
-    return 0, "in the app menu · a Flatpak, removable in PTLA-portal or Discover"
+    remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"], "version": version,
+                   "source": w.get("repo") or url})
+    return 0, "in the app menu · updated by PTLA once a day"
+
+
+# --- the daily update (Markus 2026-12-22): every install way that has no updater of its own ------
+SETTINGS = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "avola/ptla-updates.json"
+DEFAULTS = {"appimages": "notify", "flatpaks": "discover"}   # the two switches in "Your apps"
+
+
+def update_settings():
+    try:
+        return {**DEFAULTS, **json.loads(SETTINGS.read_text())}
+    except (OSError, ValueError):
+        return dict(DEFAULTS)
+
+
+def set_update_setting(k, v):
+    st = update_settings()
+    if k not in DEFAULTS:
+        raise SystemExit("unknown setting " + k)
+    st[k] = v
+    SETTINGS.parent.mkdir(parents=True, exist_ok=True)
+    SETTINGS.write_text(json.dumps(st, indent=1) + "\n")
+
+
+def notify(title, text):
+    if shutil.which("notify-send"):
+        subprocess.run(["notify-send", "-a", "PTLA-portal", "-i", "system-software-update", title, text],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def update_all(find_app):
+    """Run once a day (avola-app-update): Flatpak bundles from their GitHub releases, npm installs,
+    Podman services (podman auto-update), AppImages (Gear Lever: update or tell), Flathub apps
+    (only when switched on – else Discover tells). Returns the names that were updated."""
+    st, done, notes = update_settings(), [], []
+    for key, rec in record().items():
+        a = find_app(key)
+        w = (a or {}).get("way") or {}
+        try:
+            if rec.get("way") == "flatpak-bundle" and w.get("method") == "flatpak-bundle" and w.get("repo"):
+                old = rec.get("version")
+                code, note = install_flatpak_bundle(key, a, w, quiet_if_same=True)
+                if code == 0 and note != "up to date":
+                    done.append(f"{a['name']} {record()[key].get('version', '')}")
+                    say(key, "line", f"updated from {old}")
+            elif rec.get("way") == "npm" and (BREW_BIN / "npm").exists():
+                env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
+                if run([str(BREW_BIN / "npm"), "update", "-g", "--prefix", str(HOME / ".local"), rec["package"]], key, env=env) == 0:
+                    say(key, "line", "npm: up to date")
+        except Exception as e:                       # one app's trouble never stops the others
+            say(key, "line", f"update skipped: {str(e)[:120]}")
+    if any(r.get("way") == "quadlet" for r in record().values()) and shutil.which("podman"):
+        run(["podman", "auto-update"], "update")     # pulls newer images of AutoUpdate=registry units
+    if has_gearlever():
+        if st["appimages"] == "auto":
+            if run(["flatpak", "run", GEARLEVER, "--update", "--all", "--yes"], "update") == 0:
+                notes.append("AppImages updated with Gear Lever")
+        else:
+            r = subprocess.run(["flatpak", "run", GEARLEVER, "--list-updates", "--json"], capture_output=True, text=True, timeout=600)
+            try:
+                n = len(json.loads(r.stdout).get("updates", []))
+            except ValueError:
+                n = r.stdout.count("[Update available")
+            if n:
+                notify("AppImage updates", f"{n} AppImage{'s' if n > 1 else ''} can be updated – open Gear Lever.")
+    if st["flatpaks"] == "auto" and shutil.which("flatpak"):
+        run(["flatpak", "update", "--system", "-y", "--noninteractive"], "update")
+        run(["flatpak", "update", "--user", "-y", "--noninteractive"], "update")
+        notes.append("Flathub apps updated")
+    if done:
+        notify("Apps updated", ", ".join(done))
+    return done + notes
 
 
 # --- official installer scripts ---------------------------------------------------------------

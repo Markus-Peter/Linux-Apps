@@ -43,7 +43,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 | `webapp` | a menu entry: own window in a Chromium-based Flatpak browser if one is installed, else the default browser | Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney |
 | `dropbox` | `dropbox start -i` (Dropbox's own download) + KDE's Dolphin Dropbox plugin switched on; the sidebar entries come from the image's `avola-user-setup` at the next login | Dropbox |
 | `image` | part of the image | Proton VPN (dx), fastfetch, wl-clipboard (since 45.20261222.0) |
-| `flatpak-bundle` | a developer's own `.flatpak` file, pinned by URL + SHA-256, then `flatpak install --system --bundle` (runtime from Flathub); no automatic updates – a new pin brings the next version (2026-12-22) | Subtitle Edit 5.4.0 (not on Flathub) |
+| `flatpak-bundle` | a developer's own `.flatpak` file – with `repo` the newest GitHub release, checked against GitHub's SHA-256 of the file (or `url` + pinned `sha256`), then `flatpak install --system --bundle` (runtime from Flathub); updated by the daily update (2026-12-22) | Subtitle Edit (not on Flathub) |
 
 - **App colours:** only the desktop palette; buttons and cards follow Avola's Roundness.
 
@@ -223,7 +223,20 @@ optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps
 `env`, `remove`, `note`), `webapp` (`url`), `dropbox`, `image` (`command`, `package`), `appimage`
 (`repo` [+ `asset` regex] | `url` [+ `file`, `update_url`, `note`], `match`), `npm` (`package`,
 `args`, `check`, `note`), `quadlet` (`image`, `unit`, `ports`, `volumes`, `env`, `network`, `open`),
-`flatpak-bundle` (`id`, `url`, `sha256`, `version`).
+`flatpak-bundle` (`id`, `repo` [+ `asset` regex] | `url` + `sha256` [+ `version`]).
+
+## The daily update (Markus 2026-12-22)
+`ptla`'s backend `update` runs once a day from Avola's `avola-app-update.service` (the build adds it next to
+`avola-app update all`). It covers what has no updater of its own:
+- **Flatpak files** (`flatpak-bundle` with `repo`): a newer GitHub release → downloaded, checksum-checked,
+  reinstalled; a notification names what was updated.
+- **npm** installs: `npm update -g --prefix ~/.local <package>`.
+- **Podman services** (Quadlets, `AutoUpdate=registry`): `podman auto-update`.
+- **AppImages** – switch in Your apps, "Update AppImages automatically": on → `gearlever --update --all --yes`
+  (Gear Lever's own command); off (default) → `gearlever --list-updates`, a notification when some can be updated.
+- **Flathub apps** – switch "Update Flathub apps automatically": on → `flatpak update -y` (system and user); off
+  (default) → Discover tells, as KDE does.
+Settings: `~/.config/avola/ptla-updates.json`. Home installs and Homebrew stay with `avola-app update all`.
 
 ## Install (later)
 
