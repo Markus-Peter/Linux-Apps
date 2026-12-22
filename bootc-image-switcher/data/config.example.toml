@@ -5,6 +5,9 @@
 registry = "ghcr.io/markus-peter"
 base     = "fedora"          # this build's base; list only images with the same base
 channels = ["dev", "testing", "stable"]
+# Optional: the command behind "Restart now" (shown once a new image is staged); a list of words,
+# no shell. Without it: ["systemctl", "reboot"].
+reboot_command = ["avola-power", "reboot"]
 
 [images]
 "avola-os-kde-tuxedo-dx"   = "Avola OS KDE · TUXEDO DX"

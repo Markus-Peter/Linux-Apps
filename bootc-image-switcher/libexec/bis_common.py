@@ -24,7 +24,8 @@ CHANNELS = ["dev", "testing", "stable"]
 
 def load_config():
     """Merge the build's config files. Bad or missing values give an empty image list."""
-    cfg = {"registry": "", "base": "", "images": {}, "channels": CHANNELS, "look": {}}
+    cfg = {"registry": "", "base": "", "images": {}, "channels": CHANNELS, "look": {},
+           "reboot": ["systemctl", "reboot"]}
     for f in CONFIG_FILES:
         try:
             with open(f, "rb") as fh:
@@ -38,6 +39,11 @@ def load_config():
             cfg["images"] = dict(data["images"])
         if isinstance(data.get("look"), dict):
             cfg["look"] = dict(data["look"])
+        # the "Restart now" button (Markus 2026-12-22): the build's own restart command, e.g.
+        # Avola's ["avola-power", "reboot"]; a list of words, no shell
+        r = data.get("reboot_command")
+        if isinstance(r, list) and r and all(isinstance(x, str) and x for x in r):
+            cfg["reboot"] = list(r)
     reg = str(cfg["registry"]).strip().lower().rstrip("/")
     cfg["registry"] = reg if REGISTRY_RE.match(reg) else ""
     cfg["images"] = {k: str(v) for k, v in cfg["images"].items() if NAME_RE.match(str(k))}

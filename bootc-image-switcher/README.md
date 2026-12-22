@@ -35,7 +35,10 @@ theme; the same picture is the "System images" button of the Avola menu.
 
 1. **Header:** the running image, its channel, and whether it is locked.
 2. **Banner** when a newer image is ready ("newer than the one that broke – try it?"), with
-   *Install for next start*.
+   *Install for next start*. Once it is downloaded and waiting (staged): *Don't install it* and, on the
+   right, **Restart now** (2026-12-22) – click twice ("Click again to restart", 4 s), like the Avola
+   menu's power buttons. No password (a restart by the logged-in user). The command comes from the
+   config, `reboot_command` (Avola: `["avola-power", "reboot"]`), else `systemctl reboot`.
 3. **Image cards** – running, fallback, extra backup – each with version, channel, date, signed
    yes/no, a note, and its buttons.
 4. **Check for updates · Update now.**
@@ -54,6 +57,7 @@ theme; the same picture is the "System images" button of the Avola menu.
 | Remove | `ostree admin undeploy <n>` (confirmation; never the running image) |
 | Check / Update now | `rpm-ostree upgrade --check` / `rpm-ostree upgrade` |
 | Switch image | `bootc switch <ref>` |
+| Restart now (only while an image is staged) | `reboot_command` from the config, else `systemctl reboot` – no pkexec |
 
 **To work out for non-Fedora builds:** the `rpm-ostree` / `ostree` commands are Fedora's. A build
 without them (e.g. an Arch-based bootc image) needs the matching `bootc` commands

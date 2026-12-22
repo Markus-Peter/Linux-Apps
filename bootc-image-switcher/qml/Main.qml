@@ -312,6 +312,7 @@ ApplicationWindow {
                                  : qsTr("A newer image is ready."))
                     }
                     RowLayout {
+                        Layout.fillWidth: true
                         spacing: Math.round(8 * win.s)
                         Btn {
                             visible: !win.next
@@ -330,6 +331,27 @@ ApplicationWindow {
                             text: qsTr("Don't install it")
                             icon.name: "edit-delete"
                             onClicked: win.change(qsTr("Drop the waiting image"), ["remove", win.next.checksum])
+                        }
+                        Item { Layout.fillWidth: true; visible: !!win.next }
+                        // Restart now (Markus 2026-12-22): only while a new image is staged; click twice,
+                        // like the Avola menu's power buttons – a restart closes every app. No password:
+                        // a restart by the logged-in user changes nothing on the system.
+                        Btn {
+                            id: restartBtn
+                            property bool armed: false
+                            visible: !!win.next
+                            enabled: !win.busy
+                            accent: armed
+                            text: armed ? qsTr("Click again to restart") : qsTr("Restart now")
+                            icon.name: "system-reboot"
+                            onClicked: {
+                                if (!armed) { armed = true; disarm.restart(); return }
+                                armed = false
+                                const argv = (win.st && win.st.reboot && win.st.reboot.length) ? win.st.reboot : ["systemctl", "reboot"]
+                                win.msg = qsTr("Restarting …")
+                                win.call(argv, (code, text) => { if (code !== 0) { win.msg = qsTr("Restart failed: %1").arg((text || "").trim()); } })
+                            }
+                            Timer { id: disarm; interval: 4000; onTriggered: restartBtn.armed = false }
                         }
                     }
                 }

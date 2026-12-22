@@ -155,6 +155,7 @@ def cmd_status():
         "deployments": deps,
         "update": cached_check(),
         "look": c.read_look(cfg),
+        "reboot": cfg["reboot"],
     }))
 
 
