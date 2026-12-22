@@ -96,6 +96,13 @@ ApplicationWindow {
     }
 
     // --- running the backend ----------------------------------------------------------------
+    // "Portal To Lovely Apps" with the four initials of PTLA in the highlight colour, like SLIDE's tagline
+    function tagline(restAlpha) {
+        const rest = restAlpha < 1 ? Qt.rgba(sp.text.r, sp.text.g, sp.text.b, restAlpha) : sp.text;
+        return ["Portal", "To", "Lovely", "Apps"].map(w => "<font color='" + sp.highlight + "'><b>" + w[0] + "</b></font>"
+               + "<font color='" + rest + "'>" + w.slice(1) + "</font>").join("<font color='" + rest + "'> </font>");
+    }
+
     function run(args, done, onLine) {
         const id = runner.run([runner.libexec + "/backend"].concat(args));
         const j = Object.assign({}, jobs); j[id] = { done: done, line: onLine }; jobs = j;
@@ -201,7 +208,7 @@ ApplicationWindow {
                     ColumnLayout {
                         spacing: 0
                         Label { text: "PTLA-portal"; font.weight: Font.DemiBold }
-                        Label { text: qsTr("Portal to Lovely Apps"); opacity: 0.6
+                        Label { text: win.tagline(0.6); textFormat: Text.StyledText
                                 font.pixelSize: Math.round(Qt.application.font.pixelSize * 0.85 * win.s) }
                     }
                 }
@@ -253,7 +260,7 @@ ApplicationWindow {
                         Layout.fillWidth: true
                         spacing: Math.round(10 * win.s)
                         Label { text: "PTLA"; font.pixelSize: Math.round(46 * win.s); font.weight: Font.Bold; color: sp.highlight }
-                        Label { text: qsTr("Portal to Lovely Apps"); font.pixelSize: Math.round(20 * win.s); opacity: 0.8 }
+                        Label { text: win.tagline(1); textFormat: Text.StyledText; font.pixelSize: Math.round(20 * win.s) }
                         Label {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap

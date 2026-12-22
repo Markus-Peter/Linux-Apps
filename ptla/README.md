@@ -150,7 +150,7 @@ bird are not Firefox, Thunderbird or Brave).
 
 ## How it works (as designed)
 
-- **Welcome:** first start – big logo left, PTLA + "Portal to Lovely Apps", short introduction,
+- **Welcome:** first start – big logo left, PTLA + "Portal To Lovely Apps" (P T L A in the highlight colour, like SLIDE), short introduction,
   the four parts in a small list. From the second start on the page menu is always on the left.
   Opens by itself only at the first login ("Open again at next login" is off); always in the app
   menu as PTLA-portal.
