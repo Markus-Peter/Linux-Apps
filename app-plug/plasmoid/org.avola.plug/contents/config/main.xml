@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- Written by avola-dock buttons (Avola settings → Desktop → Roundness, bar buttons) into every
+         org.avola.* widget: icon size and pill strength in %, pill roundness 0 = square … 100 = round -->
+    <entry name="buttonSize" type="Int"><default>70</default></entry>
+    <entry name="buttonOpacity" type="Int"><default>12</default></entry>
+    <entry name="buttonRadius" type="Int"><default>100</default></entry>
+    <!-- The pin: the pop-up stays open until clicked again (Pin.qml) -->
+    <entry name="pin" type="Bool"><default>false</default></entry>
+    <!-- Folded category headings in the pop-up, comma separated keys (Sub.qml) -->
+    <entry name="foldedSections" type="String"><default></default></entry>
+  </group>
+</kcfg>

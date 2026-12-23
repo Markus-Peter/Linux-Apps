@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Avola OS"
+            }
+        ],
+        "Category": "Online Services",
+        "Description": "PLUG – Pause Lovely Uplinks Globally: which app may go online, and what it sends. Plug or unplug each app, pause everything at once; Bluetooth and the microphone too.",
+        "Description[de]": "PLUG – Pause Lovely Uplinks Globally: welche App online darf und was sie sendet. Jede App ein- oder ausstecken, alles auf einmal pausieren; auch Bluetooth und das Mikrofon.",
+        "Description[fr]": "PLUG – Pause Lovely Uplinks Globally : quelle application peut aller en ligne et ce qu'elle envoie. Brancher ou débrancher chaque application, tout mettre en pause d'un coup ; le Bluetooth et le micro aussi.",
+        "Description[es]": "PLUG – Pause Lovely Uplinks Globally: qué aplicación puede conectarse y qué envía. Conecta o desconecta cada aplicación, pausa todo a la vez; también Bluetooth y el micrófono.",
+        "Description[it]": "PLUG – Pause Lovely Uplinks Globally: quale app può andare online e cosa invia. Collega o scollega ogni app, metti tutto in pausa in un colpo; anche Bluetooth e microfono.",
+        "Description[pt_BR]": "PLUG – Pause Lovely Uplinks Globally: qual aplicativo pode ficar online e o que ele envia. Conecte ou desconecte cada aplicativo, pause tudo de uma vez; Bluetooth e microfone também.",
+        "Description[ru]": "PLUG – Pause Lovely Uplinks Globally: какое приложение может выходить в сеть и что оно отправляет. Включайте и отключайте каждое приложение, ставьте всё на паузу сразу; а также Bluetooth и микрофон.",
+        "Description[hi]": "PLUG – Pause Lovely Uplinks Globally: कौन-सा ऐप ऑनलाइन जा सकता है और वह क्या भेजता है। हर ऐप को जोड़ें या हटाएँ, सब कुछ एक साथ रोकें; ब्लूटूथ और माइक्रोफ़ोन भी।",
+        "Description[zh_CN]": "PLUG – Pause Lovely Uplinks Globally：哪个应用可以联网，以及它发送了什么。逐个接入或拔下应用，一键全部暂停；蓝牙和麦克风也可以。",
+        "Icon": "network-connect",
+        "Id": "org.avola.plug",
+        "Name": "PLUG",
+        "Version": "0.1",
+        "Website": "https://github.com/Markus-Peter/Linux-Apps"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

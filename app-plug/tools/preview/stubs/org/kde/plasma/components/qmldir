@@ -1,0 +1,7 @@
+module org.kde.plasma.components
+Label 1.0 Label.qml
+Button 1.0 Button.qml
+ToolButton 1.0 ToolButton.qml
+ToolTip 1.0 ToolTip.qml
+Switch 1.0 Switch.qml
+AbstractButton 1.0 AbstractButton.qml
