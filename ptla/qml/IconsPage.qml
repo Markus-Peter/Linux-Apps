@@ -77,6 +77,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         contentWidth: availableWidth
+        ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
         enabled: ip.st.mode === "theme"
         opacity: enabled ? 1 : 0.5
         GridLayout {

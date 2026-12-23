@@ -216,12 +216,14 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                    readonly property real barW: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0
                     model: win.pageList
                     spacing: Math.round(1 * win.s)
                     delegate: ItemDelegate {
                         required property var modelData
                         required property int index
-                        width: ListView.view.width
+                        width: ListView.view.width - ListView.view.barW
                         highlighted: index === win.page
                         // "&" would be read as a keyboard mnemonic in a button text
                         text: modelData.title.replace(/&/g, "&&") + (modelData.kind === "review" && win.count ? "  (" + win.count + ")" : "")
@@ -302,6 +304,7 @@ ApplicationWindow {
                 anchors.fill: parent
                 visible: win.cur.kind === "apps"
                 contentWidth: availableWidth
+                ScrollBar.vertical.policy: ScrollBar.vertical.size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
                 ColumnLayout {
                     width: groupView.availableWidth
                     spacing: win.gap
@@ -378,11 +381,13 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                    readonly property real barW: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0
                     model: win.results
                     spacing: Math.round(4 * win.s)
                     delegate: Rectangle {
                         required property var modelData
-                        width: ListView.view.width
+                        width: ListView.view.width - ListView.view.barW
                         height: Math.round(54 * win.s)
                         radius: win.cardRadius
                         color: win.pickedMore[modelData.id] ? win.tint(sp.highlight, 0.14) : win.tint(sp.text, 0.04)
@@ -434,13 +439,15 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                    readonly property real barW: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0
                     spacing: Math.round(4 * win.s)
                     model: Object.keys(win.prog).length ? Object.keys(win.prog) : win.chosen.concat(Object.keys(win.pickedMore))
                     delegate: Rectangle {
                         required property var modelData
                         readonly property var a: win.appByKey(modelData)
                         readonly property var p: win.prog[modelData]
-                        width: ListView.view.width
+                        width: ListView.view.width - ListView.view.barW
                         height: Math.round(48 * win.s)
                         radius: win.cardRadius
                         color: win.tint(sp.text, 0.04)
@@ -524,11 +531,13 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
+                    ScrollBar.vertical: ScrollBar { policy: size < 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+                    readonly property real barW: ScrollBar.vertical.visible ? ScrollBar.vertical.width : 0
                     spacing: Math.round(4 * win.s)
                     model: win.mine
                     delegate: Rectangle {
                         required property var modelData
-                        width: ListView.view.width
+                        width: ListView.view.width - ListView.view.barW
                         height: Math.round(52 * win.s)
                         radius: win.cardRadius
                         color: win.tint(sp.text, 0.04)
