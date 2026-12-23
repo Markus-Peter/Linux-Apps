@@ -271,4 +271,11 @@ Portuguese (Brazil), Hindi, Simplified Chinese and Russian – Qt's own system: 
 (KDE: System Settings → Region & Language), a missing text or language shows in English. After
 changing texts: `tools/i18n.sh update ptla ptla`, translate the new entries, `tools/i18n.sh release ptla
 ptla`, commit `.ts` and `.qm`. Names stay English (PTLA, "Portal To Lovely Apps", app names).
-Still English: the catalogue (app descriptions) and the backend's progress lines – next.
+**The catalogue and the progress lines** (app descriptions, pros and cons, how each is installed, page
+texts, "Getting … from …" lines): `catalogue/i18n/<lang>.json` maps the English text to its translation
+(`{"English": "Translation"}`); the backend (`ways.T()`) shows the translation for the desktop's language
+(LANGUAGE, LC_ALL, LC_MESSAGES, LANG), English for anything missing. App names, ids and commands stay
+as they are. After changing the catalogue: `python3 ptla/tools/i18n-strings.py` (writes
+`catalogue/i18n/strings.txt`, every text to translate) and `… check` (how many each language has);
+add the new texts to every `<lang>.json`. Texts in code: `T("…")` / `ways.T("…")`, or `N_("…")` where
+they are looked up later.

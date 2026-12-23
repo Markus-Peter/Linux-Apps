@@ -1,7 +1,23 @@
 [Desktop Entry]
 Type=Application
 Name=PTLA-portal (first login)
+Name[de]=PTLA-portal (erste Anmeldung)
+Name[fr]=PTLA-portal (première connexion)
+Name[es]=PTLA-portal (primer inicio de sesión)
+Name[it]=PTLA-portal (primo accesso)
+Name[pt_BR]=PTLA-portal (primeiro login)
+Name[ru]=PTLA-portal (первый вход)
+Name[hi]=PTLA-portal (पहला लॉगिन)
+Name[zh_CN]=PTLA-portal（首次登录）
 Comment=Shows the PTLA-portal welcome once, at the first login
+Comment[de]=Zeigt die PTLA-portal-Begrüßung einmal, bei der ersten Anmeldung
+Comment[fr]=Affiche l'accueil de PTLA-portal une fois, à la première connexion
+Comment[es]=Muestra la bienvenida de PTLA-portal una vez, en el primer inicio de sesión
+Comment[it]=Mostra il benvenuto di PTLA-portal una volta, al primo accesso
+Comment[pt_BR]=Mostra as boas-vindas do PTLA-portal uma vez, no primeiro login
+Comment[ru]=Один раз показывает приветствие PTLA-portal при первом входе
+Comment[hi]=पहले लॉगिन पर एक बार PTLA-portal का स्वागत दिखाता है
+Comment[zh_CN]=首次登录时显示一次 PTLA-portal 欢迎页
 Exec=ptla --first-login
 Icon=system-software-install
 NoDisplay=true

@@ -23,6 +23,8 @@ install(TARGETS ptla RUNTIME DESTINATION bin)
 install(PROGRAMS libexec/backend DESTINATION libexec/ptla)
 install(FILES libexec/ways.py DESTINATION libexec/ptla)
 install(FILES catalogue/pages.json DESTINATION share/ptla/catalogue)
+file(GLOB PTLA_CATALOGUE_I18N "${CMAKE_CURRENT_SOURCE_DIR}/catalogue/i18n/*.json")   # the catalogue in other languages
+install(FILES ${PTLA_CATALOGUE_I18N} DESTINATION share/ptla/catalogue/i18n)
 # the apps' real icons (monthly, ptla/tools/fetch-icons.py) + where each comes from and its licence
 install(DIRECTORY icons/ DESTINATION share/ptla/icons FILES_MATCHING PATTERN "*.svg" PATTERN "*.png"
         PATTERN "SOURCES.json" PATTERN "README.md")

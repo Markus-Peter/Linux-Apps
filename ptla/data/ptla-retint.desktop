@@ -1,7 +1,24 @@
 [Desktop Entry]
 Type=Application
 Name=PTLA-portal (icon check)
+Name[de]=PTLA-portal (Symbolprüfung)
+Name[fr]=PTLA-portal (vérification des icônes)
+Name[es]=PTLA-portal (comprobación de iconos)
+Name[it]=PTLA-portal (controllo icone)
+Name[pt_BR]=PTLA-portal (verificação de ícones)
+Name[ru]=PTLA-portal (проверка значков)
+Name[hi]=PTLA-portal (आइकन जाँच)
+Name[zh_CN]=PTLA-portal（图标检查）
 Comment=Redraws the tinted icons only when colours, choices or the image changed
+Comment[en_US]=Redraws the tinted icons only when colors, choices or the image changed
+Comment[de]=Zeichnet die getönten Symbole nur neu, wenn sich Farben, Auswahl oder das Abbild geändert haben
+Comment[fr]=Redessine les icônes teintées seulement si les couleurs, les choix ou l'image ont changé
+Comment[es]=Vuelve a dibujar los iconos teñidos solo si cambiaron los colores, la selección o la imagen
+Comment[it]=Ridisegna le icone tinte solo se sono cambiati colori, scelte o immagine
+Comment[pt_BR]=Redesenha os ícones tingidos só quando cores, escolhas ou a imagem mudaram
+Comment[ru]=Перерисовывает окрашенные значки, только если изменились цвета, выбор или образ
+Comment[hi]=रंगे आइकन तभी दोबारा बनाता है जब रंग, चुनाव या इमेज बदली हो
+Comment[zh_CN]=仅在颜色、选择或映像变化时重新绘制着色图标
 Exec=ptla --retint --if-changed
 Icon=system-software-install
 NoDisplay=true
