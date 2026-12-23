@@ -51,6 +51,13 @@ Sidebar, workspaces, many layout options.
 Smaller team than Firefox.
 Security & passwords
 Password managers and safety tools.
+Which app may go online, and what it sends. Plug or unplug each app, pause everything at once.
+Part of Avola
+Shows which apps go online, how much they send and where to – and lets you cut each one off.
+One click per app or for everything; a dock in a side panel; Bluetooth and microphone switches too.
+New: test version. Apps started from a terminal are recognised by their program file only.
+Part of Avola. Every change asks for your admin password.
+Comes with a later Avola update – then it is part of every Avola image.
 Offline password manager
 Offline password manager; your vault is one encrypted file.
 No cloud, no account; also makes 2FA codes.
@@ -479,7 +486,6 @@ Copies the text out of any screenshot or picture (OCR).
 Instant – grab text you cannot select.
 Works best with clear, printed text.
 Shows your system at a glance in the terminal
-Part of Avola
 Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.
 Fast; nice for screenshots and support questions.
 Just information – changes nothing.

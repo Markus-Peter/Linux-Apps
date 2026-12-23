@@ -206,6 +206,29 @@
    "extra": null,
    "apps": [
     {
+     "name": "PLUG – Pause Lovely Uplinks Globally",
+     "recommended": true,
+     "badge": "★ Recommended",
+     "summary": "Which app may go online, and what it sends. Plug or unplug each app, pause everything at once.",
+     "source": "Part of Avola",
+     "hover": {
+      "what": "Shows which apps go online, how much they send and where to – and lets you cut each one off.",
+      "pro": "One click per app or for everything; a dock in a side panel; Bluetooth and microphone switches too.",
+      "con": "New: test version. Apps started from a terminal are recognised by their program file only.",
+      "how": "Part of Avola. Every change asks for your admin password."
+     },
+     "needs": {
+      "commands": [
+       "app-plug"
+      ],
+      "why": "Comes with a later Avola update – then it is part of every Avola image."
+     },
+     "way": {
+      "method": "image",
+      "command": "app-plug"
+     }
+    },
+    {
      "name": "KeePassXC",
      "recommended": true,
      "badge": "★ Recommended",
