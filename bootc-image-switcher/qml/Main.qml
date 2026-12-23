@@ -82,7 +82,7 @@ ApplicationWindow {
         const el = (Date.now() - unpackStart) / 1000
         const left = expected - el
         prog = { fraction: Math.min(0.95, el / expected),
-                 text: unpackWhat + " · " + (left > 5 ? fmtLeft(left) + " " + qsTr("(estimated)")
+                 text: unpackWhat + " · " + (left > 5 ? qsTr("%1 (estimated)").arg(fmtLeft(left))
                                                       : qsTr("almost done (estimated)")) }
     }
     Timer { interval: 500; repeat: true; running: win.unpackStart > 0; onTriggered: win.unpackTick() }
@@ -152,7 +152,7 @@ ApplicationWindow {
     function refresh() {
         call([runner.libexec + "/backend", "status"], function (code, text) {
             const s = parse(text)
-            if (s.error) { msg = qsTr("Could not read the system images: ") + s.error; return }
+            if (s.error) { msg = qsTr("Could not read the system images: %1").arg(s.error); return }
             st = s
             if (!pickImage) {
                 const own = running && s.images.some(i => i.id === running.image)
@@ -177,7 +177,7 @@ ApplicationWindow {
         call([runner.libexec + "/backend", "check", "0"], function (code, text) {
             busy = ""
             const r = parse(text)
-            msg = r.error ? qsTr("Check failed: ") + r.error
+            msg = r.error ? qsTr("Check failed: %1").arg(r.error)
                 : r.ready ? (r.remoteVersion ? qsTr("%1 is available.").arg(r.remoteVersion)
                                              : qsTr("A newer image is available."))
                 : qsTr("You are up to date.")
@@ -206,9 +206,9 @@ ApplicationWindow {
             prog = null; progSamples = []; longJob = false
             if (outBuf && !outBuf.startsWith("@@progress ")) log += outBuf + "\n"
             outBuf = ""
-            msg = code === 0 ? what + " – " + qsTr("done.")
+            msg = code === 0 ? qsTr("%1 – done.").arg(what)
                 : code === 126 || code === 127 ? qsTr("Cancelled – no password given.")
-                : what + " – " + qsTr("failed. See the output below.")
+                : qsTr("%1 – failed. See the output below.").arg(what)
             if (code !== 0) showLog = true
             refresh()
             if (code === 0 && after) after()
@@ -466,7 +466,7 @@ ApplicationWindow {
                         wrapMode: Text.Wrap
                         opacity: 0.65
                         visible: !!win.tags && !!win.tags.error
-                        text: win.tags && win.tags.error ? qsTr("Could not read the versions: ") + win.tags.error : ""
+                        text: win.tags && win.tags.error ? qsTr("Could not read the versions: %1").arg(win.tags.error) : ""
                     }
                     Item { Layout.preferredWidth: 1 }
                     Btn {

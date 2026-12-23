@@ -2,6 +2,8 @@
 // output to the QML window; reading is done by `backend`, every change by `helper` through
 // pkexec (admin password every time).
 #include <QGuiApplication>
+#include <QLocale>
+#include <QTranslator>
 #include <QIcon>
 #include <QLocalServer>
 #include <QLocalSocket>
@@ -57,6 +59,10 @@ private:
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
+    // the desktop's language (KDE: System Settings → Region & Language); no file for it → English
+    QTranslator translator;
+    if (translator.load(QLocale(), QStringLiteral("slide"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+        app.installTranslator(&translator);
     app.setApplicationName(QStringLiteral("bootc-image-switcher"));
     app.setApplicationDisplayName(QStringLiteral("Bootc Image Switcher"));
     app.setDesktopFileName(QStringLiteral("io.github.markuspeter.BootcImageSwitcher"));

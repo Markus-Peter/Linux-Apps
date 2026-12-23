@@ -221,3 +221,12 @@ per layer) and turns them into the same bar (bytes of finished layers, time left
 the filled part in the desktop's accent; what moves (stripes while there are no numbers yet, a soft
 band over the filled part once there are) in a neighbouring colour of the accent (hue 30° away,
 a little lighter). Colours only from the desktop palette.
+
+## Languages (2026-12-23)
+English (British, in the code), US English, German, French, Spanish, Italian, Portuguese (Brazil),
+Hindi, Simplified Chinese and Russian – Qt's own system: `qsTr()` in the QML, `i18n/slide_<lang>.ts`
+(the translations), compiled `.qm` files built into the app. SLIDE follows the desktop's language
+(KDE: System Settings → Region & Language); a missing text or language shows in English. After
+changing texts: `tools/i18n.sh update bootc-image-switcher slide`, translate the new entries in the
+`.ts` files, `tools/i18n.sh release bootc-image-switcher slide`, commit the `.ts` and `.qm` files.
+The name and its tagline ("Switch Lovely Images Directly and Easily") stay English.
