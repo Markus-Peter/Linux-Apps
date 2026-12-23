@@ -142,7 +142,7 @@ ApplicationWindow {
     }
     property bool startDone: false
     onPageListChanged: if (startPage && !startDone && pages.length) {
-        const i = pageList.findIndex(p => p.kind === startPage || p.title === startPage);
+        const i = pageList.findIndex(p => p.kind === startPage || p.title === startPage || (p.page && p.page.id === startPage));
         if (i >= 0) { startDone = true; welcomeOnly = false; page = i; }
     }
     Component.onCompleted: {

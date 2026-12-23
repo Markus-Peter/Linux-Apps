@@ -34,6 +34,46 @@ BREW_BIN = Path("/home/linuxbrew/.linuxbrew/bin")
 UA = {"User-Agent": "PTLA-portal (Avola OS)", "Accept": "application/vnd.github+json"}
 
 
+# --- translations (Markus 2026-12-23) ------------------------------------------------------------
+# The catalogue and the progress lines in the desktop's language: catalogue/i18n/<lang>.json maps the
+# English text to the translation ({"English": "Übersetzung"}); a text that is missing stays English.
+# The language: LANGUAGE (KDE sets it from System Settings → Region & Language), LC_ALL, LC_MESSAGES, LANG.
+def languages():
+    out = []
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for part in (os.environ.get(var) or "").split(":"):
+            code = part.split(".")[0].split("@")[0]
+            if not code or code in ("C", "POSIX"):
+                continue
+            for c in (code, code.split("_")[0]):
+                if c not in out:
+                    out.append(c)
+        if out and var == "LANGUAGE":
+            break
+    return out
+
+
+_TR = None
+
+
+def T(text):
+    """The translation of a text (English when there is none)."""
+    global _TR
+    if _TR is None:
+        _TR = {}
+        here = Path(__file__).resolve().parent
+        dirs = [Path(os.environ.get("PTLA_DATA") or "/usr/share/ptla") / "catalogue/i18n",
+                here.parent / "catalogue/i18n"]
+        for lang in reversed(languages()):            # the first language wins
+            for d in dirs:
+                try:
+                    _TR.update(json.loads((d / f"{lang}.json").read_text()))
+                    break
+                except (OSError, ValueError):
+                    continue
+    return _TR.get(text, text) if text else text
+
+
 def say(key, state, text=""):
     print(f"@@app {key} {state} {text}", flush=True)
 
@@ -231,13 +271,13 @@ def no_fuse_fix(entry, key):
     new = re.sub(r"^Exec=(?!env APPIMAGE_EXTRACT_AND_RUN)", "Exec=env APPIMAGE_EXTRACT_AND_RUN=1 ", txt, flags=re.M)
     if new != txt:
         f.write_text(new)
-        say(key, "line", "No FUSE 2 on this system – the app unpacks itself at each start (a little slower)")
+        say(key, "line", T("No FUSE 2 on this system – the app unpacks itself at each start (a little slower)"))
 
 
 def install_appimage(key, a, w):
     name = a["name"]
     if not has_gearlever():
-        say(key, "line", "Gear Lever is missing – installing it first")
+        say(key, "line", T("Gear Lever is missing – installing it first"))
         if run(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", GEARLEVER], key):
             return 1, "Gear Lever could not be installed"
     APPIMAGES.mkdir(parents=True, exist_ok=True)
@@ -245,7 +285,7 @@ def install_appimage(key, a, w):
     tmpdir.mkdir(exist_ok=True)
     note = ""
     if w.get("repo"):
-        say(key, "line", f"Looking up the newest release of {w['repo']}")
+        say(key, "line", T("Looking up the newest release of {repo}").format(repo=w['repo']))
         try:
             rel, asset = github_release(w["repo"], w.get("asset"))
         except Exception as e:
@@ -260,7 +300,7 @@ def install_appimage(key, a, w):
         if got != want:
             dest.unlink(missing_ok=True)
             return 1, "checksum does not match – the download was deleted"
-        say(key, "line", f"Checksum OK ({how}) · {rel.get('tag_name', '')}")
+        say(key, "line", T("Checksum OK ({how}) · {version}").format(how=how, version=rel.get('tag_name', '')))
         upd = update_url(w["repo"], asset["name"])
         version = rel.get("tag_name", "")
     else:
@@ -298,7 +338,7 @@ def install_flatpak_bundle(key, a, w, quiet_if_same=False):
     STATE.mkdir(parents=True, exist_ok=True)
     dest = STATE / f".ptla-{key}.flatpak"
     if w.get("repo"):
-        say(key, "line", f"Looking up the newest release of {w['repo']}")
+        say(key, "line", T("Looking up the newest release of {repo}").format(repo=w['repo']))
         try:
             rel, asset = bundle_release(w["repo"], w.get("asset"))
         except Exception as e:
@@ -314,16 +354,16 @@ def install_flatpak_bundle(key, a, w, quiet_if_same=False):
         url = asset["browser_download_url"]
     else:
         url, want, how, version = w["url"], w["sha256"].lower(), "pinned SHA-256", w.get("version", "")
-    say(key, "line", f"Getting {a['name']} {version} from {url.split('/')[2]}")
+    say(key, "line", T("Getting {app} {version} from {site}").format(app=a['name'], version=version, site=url.split('/')[2]))
     got = download(url, dest, key)
     if got != want:
         dest.unlink(missing_ok=True)
         return 1, "checksum does not match – the download was deleted"
-    say(key, "line", f"Checksum OK ({how}) · {version}")
+    say(key, "line", T("Checksum OK ({how}) · {version}").format(how=how, version=version))
     code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--reinstall", "--bundle", str(dest)], key)
     dest.unlink(missing_ok=True)
     if code:
-        return code, "Flatpak could not install the file"
+        return code, T("Flatpak could not install the file")
     remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"], "version": version,
                    "source": w.get("repo") or url})
     return 0, "in the app menu · updated by PTLA once a day"
@@ -370,13 +410,13 @@ def update_all(find_app):
                 code, note = install_flatpak_bundle(key, a, w, quiet_if_same=True)
                 if code == 0 and note != "up to date":
                     done.append(f"{a['name']} {record()[key].get('version', '')}")
-                    say(key, "line", f"updated from {old}")
+                    say(key, "line", T("updated from {old}").format(old=old))
             elif rec.get("way") == "npm" and (BREW_BIN / "npm").exists():
                 env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
                 if run([str(BREW_BIN / "npm"), "update", "-g", "--prefix", str(HOME / ".local"), rec["package"]], key, env=env) == 0:
-                    say(key, "line", "npm: up to date")
+                    say(key, "line", T("npm: up to date"))
         except Exception as e:                       # one app's trouble never stops the others
-            say(key, "line", f"update skipped: {str(e)[:120]}")
+            say(key, "line", T("update skipped: {reason}").format(reason=str(e)[:120]))
     if any(r.get("way") == "quadlet" for r in record().values()) and shutil.which("podman"):
         run(["podman", "auto-update"], "update")     # pulls newer images of AutoUpdate=registry units
     if has_gearlever():
@@ -390,13 +430,13 @@ def update_all(find_app):
             except ValueError:
                 n = r.stdout.count("[Update available")
             if n:
-                notify("AppImage updates", f"{n} AppImage{'s' if n > 1 else ''} can be updated – open Gear Lever.")
+                notify(T("AppImage updates"), (T("{n} AppImages can be updated – open Gear Lever.") if n > 1 else T("1 AppImage can be updated – open Gear Lever.")).format(n=n))
     if st["flatpaks"] == "auto" and shutil.which("flatpak"):
         run(["flatpak", "update", "--system", "-y", "--noninteractive"], "update")
         run(["flatpak", "update", "--user", "-y", "--noninteractive"], "update")
-        notes.append("Flathub apps updated")
+        notes.append(T("Flathub apps updated"))
     if done:
-        notify("Apps updated", ", ".join(done))
+        notify(T("Apps updated"), ", ".join(done))
     return done + notes
 
 
@@ -408,8 +448,8 @@ def expand(p):
 def install_script(key, a, w):
     tmp = STATE / f".ptla-{key}-installer.sh"
     STATE.mkdir(parents=True, exist_ok=True)
-    say(key, "line", f"Getting the official installer from {w['url'].split('/')[2]}")
-    download(w["url"], tmp, key, "Getting the installer")
+    say(key, "line", T("Getting the official installer from {site}").format(site=w['url'].split('/')[2]))
+    download(w["url"], tmp, key, T("Getting the installer"))
     env = dict(os.environ)
     for k, v in (w.get("env") or {}).items():
         env[k] = os.path.expanduser(v)
@@ -433,7 +473,7 @@ def install_npm(key, a, w):
     if not brew.exists():
         return 1, "needs Homebrew first"
     if not (BREW_BIN / "npm").exists():
-        say(key, "line", "Installing Node.js with Homebrew")
+        say(key, "line", T("Installing Node.js with Homebrew"))
         if run([str(brew), "install", "node"], key):
             return 1, "Node.js could not be installed"
     env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
@@ -470,7 +510,7 @@ def systemctl(*a):
 def install_quadlet(key, a, w):
     if not shutil.which("podman"):
         return 1, "needs Podman"
-    say(key, "line", f"Getting {w['image']}")
+    say(key, "line", T("Getting {image}").format(image=w['image']))
     if run(["podman", "pull", w["image"]], key):
         return 1, "the container image could not be downloaded"
     QUADLETS.mkdir(parents=True, exist_ok=True)
@@ -590,15 +630,15 @@ def your_apps(names):
     for key, r in record().items():
         if r.get("way") == "script" and (expand(r.get("path")) or Path("/nonexistent")).exists() or \
                 r.get("way") == "script" and r.get("check") and (HOME / ".local/bin" / r["check"]).exists():
-            res.append({"kind": "script", "id": key, "name": r["name"], "how": "Home install · official installer",
+            res.append({"kind": "script", "id": key, "name": r["name"], "how": T("Home install · official installer"),
                         "icon": "", "removable": True, "data": False})
         elif r.get("way") == "npm" and (HOME / ".local/bin" / r["check"]).exists():
-            res.append({"kind": "npm", "id": key, "name": r["name"], "how": "npm · Homebrew's Node · in ~/.local",
+            res.append({"kind": "npm", "id": key, "name": r["name"], "how": T("npm · Homebrew's Node · in ~/.local"),
                         "icon": "", "removable": True, "data": False})
         elif r.get("way") == "quadlet" and (QUADLETS / f"ptla-{r['unit']}.container").exists():
             act = systemctl("is-active", f"ptla-{r['unit']}.service").stdout.strip()
             res.append({"kind": "quadlet", "id": key, "name": r["name"],
-                        "how": f"Podman service · {'running' if act == 'active' else act or 'stopped'}",
+                        "how": T("Podman service · {state}").format(state=T("running") if act == "active" else act or T("stopped")),
                         "icon": "", "removable": True, "data": True})
     return res
 

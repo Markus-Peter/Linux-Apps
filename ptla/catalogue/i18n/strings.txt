@@ -1,0 +1,811 @@
+Browsers
+Firefox is already installed. Add another browser if you like – most people keep two.
+★ Recommended
+Fast Chromium-based browser that blocks ads and trackers
+Flathub · verified
+Chromium-based browser with a built-in blocker for ads and trackers.
+Fast; blocks ads with no add-on; Chrome extensions work.
+Ships its own crypto wallet and rewards – easy to switch off.
+Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover.
+Firefox-based browser with vertical tabs and split view
+Firefox-based browser with a calm, modern layout.
+Vertical tabs, split view and workspaces built in.
+Young project; some Firefox add-ons behave differently.
+Privacy-hardened Firefox
+Firefox with telemetry removed and strict privacy settings.
+Very private out of the box, uBlock Origin included.
+Strict settings can break some sites; no Firefox Sync by default.
+Chromium without Google services
+Chromium with every Google service removed.
+Chrome compatibility without Google tracking.
+No Google sync; extensions need a manual setup.
+Google's browser
+Flathub
+Google's own browser.
+Best compatibility; Google account sync.
+Closed source; sends data to Google.
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover.
+Open-source base of Google Chrome
+The open-source base of Google Chrome.
+Open source, Chrome-compatible.
+Fewer privacy settings than Brave or Ungoogled Chromium.
+Chromium browser with many built-in tools
+Feature-rich Chromium browser for power users.
+Tab stacks, mail, calendar and notes built in.
+Interface is closed source; many options to learn.
+Microsoft's browser
+Microsoft's Chromium browser.
+Works best with Microsoft 365 and Teams.
+Closed source; tied to Microsoft services.
+Private browser from Mullvad and Tor
+Tor Browser's privacy without the Tor network.
+Strong protection against fingerprinting.
+Deletes everything when closed – no saved logins.
+Downloads and starts the Tor Browser
+Browses through the Tor network.
+Hides who you are and where you are.
+Slow; many sites block Tor.
+Customisable Firefox-based browser
+Firefox-based browser with a highly customisable layout.
+Sidebar, workspaces, many layout options.
+Smaller team than Firefox.
+Security & passwords
+Password managers and safety tools.
+Offline password manager
+Offline password manager; your vault is one encrypted file.
+No cloud, no account; also makes 2FA codes.
+Syncing between devices is up to you.
+Password manager, synced across devices
+Open-source password manager with cloud sync.
+Free plan, all devices, audited.
+Needs an account and a cloud.
+Two-factor login codes
+Small app for two-factor login codes.
+Simple, works offline.
+No sync between devices.
+Virus scanner (ClamAV) with a window
+Window for the ClamAV virus scanner.
+Checks files before you pass them on.
+Linux rarely needs it; scans are slow.
+Needs the ClamAV scanner on the system – it is part of Avola dx (off until you scan), not of mini.
+Encrypts files before they go to any cloud.
+Encrypts files before they reach Dropbox, Google Drive, OneDrive or Nextcloud.
+Works with every cloud that syncs a folder; open source and audited.
+Vaults appear as an extra drive – one more step when opening files.
+2FA codes with encrypted sync.
+Two-factor login codes with end-to-end encrypted backup and sync.
+Open source, audited, syncs phone and PC.
+Sync needs a free Ente account.
+Proton
+Why Proton – and how it is installed
+Avola has no ties to Proton and gets nothing for listing it here. We suggest Proton because its apps are open source, so anyone can check the code; because it is a complete suite – VPN, passwords, mail and two-factor codes – from one provider; and because it is based in Switzerland, under strong Swiss privacy law. Every Proton app is downloaded straight from Proton and checked against the signature or checksum Proton publishes. If anything does not match, nothing is installed – and every update is checked the same way. The Proton apps on Flathub are built by volunteers and not checked by Proton, so Avola does not use them.
+Hides your internet traffic and location. Kill switch, ad and tracker blocking, free plan.
+From Proton's repository · signature checked
+Hides your internet traffic and location.
+Free plan, kill switch, ad blocking (NetShield).
+Fastest servers need a paid plan.
+Installed from Proton's own repository. Proton's signature and checksums are checked first; updates are checked the same way.
+Proton VPN is part of the Avola dx image for TUXEDO and ROG (from Proton's signed repository); Avola mini can't add system packages.
+Passwords, passkeys and 2FA codes, end-to-end encrypted and synced. Hide-my-email aliases.
+From Proton · checksum checked
+Password manager from Proton.
+End-to-end encrypted, passkeys, email aliases.
+Best with a Proton account; some features paid.
+Downloaded from Proton into your home folder after checking Proton's checksum. Updated daily the same way.
+Encrypted email and calendar in its own window.
+Private mail from Switzerland.
+Needs a Proton account; paid plan for the desktop app.
+Two-factor login codes, with encrypted backup and sync. No Proton account needed.
+Two-factor login codes from Proton.
+Encrypted backup and sync; works without an account.
+New app.
+Backup & sync
+Keep copies of your files and move them between your devices.
+Folder comparison and sync
+Compares folders and copies only the differences.
+Fast, visual, great for USB drives and NAS.
+As Flatpak it cannot run scripts from the host.
+Backups with BorgBackup
+Scheduled backups with BorgBackup.
+Encrypted, deduplicated, fits KDE.
+Needs a backup place set up first (disk or server).
+Share files with nearby devices
+Sends files to nearby devices, like AirDrop.
+Works with Windows, Mac, Android, iPhone.
+Both devices must be on the same network.
+Dropbox's own app – syncs your Dropbox folder
+From Dropbox · official app
+Dropbox's own sync app.
+The official client; sync status and sharing right in Dolphin and Nautilus.
+Closed source; needs a Dropbox account.
+Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Installed together with the file manager integration: Dolphin's Dropbox plugin (sync status on files, share menu) and the Nautilus extension, plus the Dropbox folder in both sidebars.
+Syncthing with a tray icon
+Keeps folders in sync between your own devices.
+No cloud; your data stays with you.
+Each device needs Syncthing.
+Simple BorgBackup backups
+Simple BorgBackup backups.
+Very easy to use.
+GNOME look; fewer options than Vorta.
+Backups of your home folder
+The simplest backup of your home folder.
+Set up in a minute; disk or cloud.
+GNOME look; few options.
+Encrypted backups to disks or cloud
+Encrypted backups to disks or cloud storage.
+Many clouds, snapshots, fast.
+More settings to understand.
+Syncs files with your Nextcloud
+Syncs files with your Nextcloud server.
+Your own cloud.
+Only useful with a Nextcloud server.
+Sends files to anyone over the internet with a code.
+Sends files to another computer over the internet using a short code.
+End-to-end encrypted, no account, works across networks.
+Both sides need Warp (or a compatible Wormhole app).
+Fast, encrypted backups from the command line
+Homebrew
+Backs up folders into an encrypted repository – on a disk, a server or cloud storage.
+Encrypted and de-duplicated; restores single files; very reliable.
+Command line only (Pika Backup or Vorta are the friendly windows).
+Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps.
+Sync and mount cloud storage from the command line
+Copies, syncs and mounts more than 70 kinds of cloud storage (Google Drive, OneDrive, S3, WebDAV, Proton Drive …).
+Works with almost every cloud; `rclone mount` shows a cloud as a folder.
+Command line; setting up a remote takes a few questions.
+Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps. `rclone mount` uses the system's FUSE 3, which Avola already has.
+Encrypted, de-duplicated backups – the engine behind Vorta
+The backup program Vorta drives: encrypted, compressed backups that only store what changed.
+Small backups, fast; works with Vorta and BorgBase.
+Command line on its own – Vorta (in this list) is its window.
+Communication
+Chat, mail and video calls.
+Email, calendar and contacts
+Mail, calendar and contacts from Mozilla.
+Handles many accounts, encryption built in.
+Heavy for one webmail account.
+Private messenger
+Private messenger.
+End-to-end encrypted by default.
+Needs the phone app first.
+Voice, video and text chat
+Voice, video and text chat for communities.
+Where many gaming and open-source groups meet.
+Closed source; collects usage data.
+Messenger
+Messenger with groups and channels.
+Fast, big groups, works on every device.
+Chats are not end-to-end encrypted by default.
+WhatsApp in its own window
+WhatsApp in its own window.
+Qt app that fits KDE; notifications.
+Not made by WhatsApp; relies on WhatsApp Web.
+Encrypted chat on Matrix
+Encrypted chat on Matrix.
+Open network, many communities.
+Heavier than KDE's NeoChat.
+Video meetings
+Video meetings.
+What many companies use.
+Closed source.
+Microsoft Teams
+Microsoft Teams in a window.
+Works for most Teams meetings.
+Not made by Microsoft.
+Team chat
+Team chat for work.
+Widely used at work.
+Closed source; heavy.
+Free video meetings.
+No account needed, open source.
+Fewer features than Zoom.
+Discord client with extras
+Discord with themes and plugins.
+Screen sharing with sound works better.
+Unofficial client – against Discord's rules in theory.
+Reads news feeds (RSS).
+Feed reader that syncs with Miniflux, Nextcloud News, FreshRSS and others.
+Clean, fast, many sync services.
+Only useful if you follow sites by RSS.
+Office
+Documents, PDFs, notes and learning.
+★ Highly recommended
+Notes in plain Markdown files, linked like a wiki
+Notes, ideas and to-dos as plain Markdown files in a folder you choose.
+Your notes stay plain files; huge plugin library; Avola keeps its own app lists in it.
+Closed source; sync between devices is a paid add-on (or use Syncthing).
+Writer, Calc, Impress
+Full open-source office suite.
+Writer, Calc, Impress, Draw – free forever.
+Complex Word files may look a bit different.
+Office suite
+Office suite in the style of Microsoft Office.
+Very good with Word, Excel and PowerPoint files.
+Fewer extras than LibreOffice.
+PDF page tool
+Merge, split, rotate and reorder PDF pages.
+Simple and quick.
+Does not edit the text inside PDFs.
+PDF, e-book, comic viewer
+KDE's document viewer.
+PDF, e-books, comics; notes and forms.
+Probably already installed.
+E-book manager
+E-book library and converter.
+Converts and manages any e-book format.
+Old-fashioned interface.
+Handwritten notes
+Handwritten notes and notes on PDFs.
+Great with a pen tablet.
+Little use without a pen.
+Mind maps
+Mind maps.
+Quick to learn, exports many formats.
+GNOME look.
+Flashcards
+Flashcards that adapt to what you know.
+Proven learning method, huge shared decks.
+Takes some setup.
+Notes and to-dos
+Notes and to-dos, synced.
+Markdown, end-to-end encrypted sync.
+Fewer plugins than Obsidian.
+Task planner
+To-do lists and planner.
+Clean, Todoist sync.
+Collects sources and makes citations.
+Collects sources and creates citations and bibliographies.
+The standard for students and researchers; Word and LibreOffice plugins.
+The Flatpak is built by the community, not by Zotero.
+Handwritten notes and sketches.
+Handwritten notes, sketches and PDF annotation with a pen.
+Smooth pen input, endless canvas.
+Little use without a pen or tablet.
+Private notes, encrypted sync.
+Notes with end-to-end encrypted sync – a private Evernote.
+Encrypted sync on every device; free plan.
+Sync needs an account.
+Notes, tasks and databases, like Notion.
+Open-source Notion alternative: pages, tasks and databases.
+Works offline, your data stays local.
+Younger than Notion; fewer templates.
+Personal budget, envelope style.
+Personal budget app that gives every euro a job.
+Fast, private, optional sync server.
+Bank import needs a sync server or files.
+KDE's personal finance manager.
+KDE's finance manager for accounts, budgets and reports.
+Fits KDE, handles many accounts and currencies.
+Takes time to set up.
+Artwork & photo
+Photos, painting, vector graphics and 3D.
+Photo editing
+The standard open-source photo editor.
+Powerful, many plugins.
+Different workflow than Photoshop.
+Digital painting
+KDE's painting app.
+Excellent brushes, great with a pen tablet.
+Not meant for photo editing.
+Vector graphics
+Vector graphics editor.
+Logos and illustrations, SVG native.
+Can be slow with very large files.
+3D creation suite
+3D modelling, animation and rendering.
+Industry-grade and free.
+Steep learning curve.
+RAW photo editing
+RAW photo editing and photo library.
+Lightroom-like, non-destructive.
+Many modules to learn.
+RAW photo editing.
+Very good detail and colour tools.
+No photo library.
+Simple paint
+Simple paint program.
+Quick edits, easy to learn.
+Few advanced tools.
+Makes images bigger and sharper
+Makes images bigger and sharper with AI.
+Runs locally, private.
+Needs a GPU with Vulkan.
+Procedural materials
+Creates textures and materials for 3D.
+Node-based, exports to game engines.
+Niche tool.
+KDE's photo library.
+KDE's photo library: faces, tags, maps, RAW and editing.
+Handles huge collections, face recognition.
+Big app with many settings.
+ArtCraft
+New, built with AI, early development
+ArtCraft is a new suite of creative and office apps – photo, vector, video, design, documents and CAD. It was built with heavy help from AI and is in early development: try it out and have fun, but expect missing features and bugs, and keep important work in proven apps for now. PTLA-portal installs each app from ArtCraft's GitHub releases; the ArtCraft Launcher is optional.
+Installs and updates them all.
+GitHub release · checksum checked
+Installs and updates all ArtCraft apps.
+One place for the whole suite.
+Early development.
+AppImage from ArtCraft's GitHub release, checked against GitHub's checksum of the file; Gear Lever adds it to the app menu. From the launcher you can install and update every ArtCraft app.
+Photos, like Photoshop.
+Photo editing in the style of Photoshop.
+Familiar layout for Photoshop users.
+Early development, built with AI.
+AppImage from ArtCraft's own GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu and keeps it updated (the ArtCraft Launcher can manage the apps too).
+Vectors, like Illustrator.
+Vector illustration in the style of Illustrator.
+Familiar layout for Illustrator users.
+RAW photos, like Lightroom.
+RAW photos and library, like Lightroom.
+Familiar layout for Lightroom users.
+Video, like Premiere.
+Video editing, like Premiere.
+Familiar layout for Premiere users.
+Effects, like After Effects.
+Motion graphics, like After Effects.
+Familiar layout for After Effects users.
+UI design, like Figma.
+Interface design, like Figma.
+Works offline.
+Layout, like InDesign.
+Page layout, like InDesign.
+Familiar layout for InDesign users.
+Materials for 3D.
+Materials for 3D scenes.
+Part of the ArtCraft suite.
+Textures for 3D and games.
+2D animation.
+Documents, like Word.
+Spreadsheets, like Excel.
+Slides, like PowerPoint.
+Edit and sign PDFs.
+2D CAD, like AutoCAD.
+DWG-style drafting.
+CAD
+Technical drawings, real 3D parts and electronics.
+New and experimental
+These CAD apps are new. Most of them were written largely with the help of AI, and all of them are in early development – expect missing features and bugs, and keep backups of important drawings.
+Parametric 3D CAD
+Parametric 3D CAD for real parts.
+The most complete open-source CAD.
+Interface takes time to learn.
+Electronics design
+Electronics design: circuits and PCBs.
+Professional quality, free.
+Only for electronics.
+2D CAD
+2D drawings and plans.
+Light, DXF native.
+2D only; DWG support limited.
+Code-based 3D CAD
+3D models written as code.
+Precise, easy to change with numbers.
+You write code instead of drawing.
+Interior design
+Plan rooms and furniture in 2D, see them in 3D.
+Easy, big furniture library.
+Not for technical drawings.
+Parametric 2D/3D CAD
+Small parametric 2D/3D CAD.
+Tiny and fast.
+Limited for big projects.
+New parametric 3D CAD.
+Simple and fast.
+Young project.
+LEGO CAD
+Build virtual LEGO models.
+Huge LEGO parts library.
+LEGO only.
+New · built with AI
+Parametric 3D CAD, on the desktop or in the browser.
+GitHub release
+New parametric 3D CAD, also in the browser.
+Modern, AI agents can drive it.
+AppImage from the project's own GitHub releases, checked against its published checksum. Gear Lever adds it to the app menu and keeps it updated.
+2D and 3D CAD that opens and saves DWG and DXF.
+New 2D and 3D CAD with native DWG/DXF.
+Opens AutoCAD files without converters.
+Early development, built with AI – keep backups.
+New
+Parametric 3D CAD for parts and 3D printing.
+New parametric 3D CAD for parts and 3D printing.
+Imports STEP, IGES, STL and 3MF.
+3D printing
+Slicers turn a 3D model into a print job for your printer.
+Slicer for many printers
+Slicer for many 3D printers.
+Bambu, Prusa, Creality, QIDI, Voron and more.
+Many settings.
+Slicer for Bambu Lab
+Slicer for Bambu Lab printers.
+Best for Bambu printers and their cloud.
+Made for Bambu printers.
+Slicer from Prusa
+Slicer from Prusa.
+Excellent profiles for Prusa printers.
+Best with Prusa printers.
+Slicer
+Classic slicer for many printers.
+Huge plugin library.
+Slower than newer slicers.
+Resin slicer
+Slicer for resin printers.
+Very good supports for resin.
+Proprietary; best features paid.
+Mesh tool
+Inspect and repair 3D meshes.
+Fixes broken STL files.
+Technical interface.
+Music & video
+Play, cut and make music and video.
+Cuts the start and end of a video.
+Cuts the start and end of a video in seconds.
+No re-encoding – instant and lossless.
+Only trims; no other editing.
+Create, sync and convert subtitles.
+Developer's Flatpak · GitHub
+Edits subtitles with a waveform and video preview – sync, translate, fix errors, convert between 300+ formats, OCR of image subtitles.
+The most complete free subtitle editor; native on Linux since version 5.
+Big window with many tools; online translation services need a privacy check. Not on Flathub – PTLA updates it once a day from the developer's releases.
+The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover.
+Music and podcast streaming
+Spotify's desktop app: music, podcasts and audiobooks, your playlists and Spotify Connect.
+The full app – offline downloads (Premium), media keys, plays to other devices.
+Closed source; the Flathub package is community-made, not by Spotify (it repackages Spotify's own Linux release).
+DJ software.
+DJ software that works with most DJ controllers.
+Professional features, free.
+Some controllers need a mapping.
+Write and play sheet music.
+Write, play and print sheet music.
+The best free notation app; huge score library online.
+The Flatpak is built by the community, not by MuseScore.
+Background sounds for focus and sleep.
+Background sounds like rain, café and waves.
+Simple and calming; mix your own sounds.
+Just sounds – nothing more.
+System tools
+Small helpers that keep your files in order. Gear Lever is already installed.
+Instant file-name search, like Everything.
+Finds files by name instantly, like Everything on Windows.
+Results as you type, wildcards and RegEx.
+Searches names only, not text inside files.
+Finds duplicates and junk files.
+Finds duplicate files, similar photos, big and empty files.
+Very fast; frees disk space safely.
+Check before deleting – it shows candidates, you decide.
+Copies text out of pictures.
+Copies the text out of any screenshot or picture (OCR).
+Instant – grab text you cannot select.
+Works best with clear, printed text.
+Shows your system at a glance in the terminal
+Part of Avola
+Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.
+Fast; nice for screenshots and support questions.
+Just information – changes nothing.
+Part of every Avola image (Fedora's package) – nothing to install. Its look comes from the image: Avola's mark in your theme colours.
+Copy and paste from the command line (Wayland)
+`wl-copy` and `wl-paste`: use the clipboard from scripts and the terminal.
+Pipe any output into the clipboard.
+Command line only – Klipper stays the desktop clipboard.
+Part of every Avola image (Fedora's package, since 45.20261222.0) – nothing to install. Also Voxtype's fallback for dictation.
+Set up gaming mice – buttons, DPI, lights
+Configures gaming mice from Logitech, Razer, SteelSeries and others: button mapping, DPI steps, LED colours.
+No vendor software needed; settings are stored in the mouse.
+Only for supported mice (libratbag's list).
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in PTLA-portal → Your apps. Talks to ratbagd, the mouse service in Avola dx.
+Piper needs ratbagd, the mouse service that is part of the Avola dx image.
+Windows apps
+Run Windows programs on Avola
+Bottles runs many Windows programs without Windows. WinBoat and WinPodX run a real Windows in the background and show its programs as normal windows here – for the ones Bottles can't handle, like Microsoft 365 or Adobe apps. Avola does not include Windows: WinBoat and WinPodX download it from Microsoft during their setup, and you need your own Windows licence. They need virtualisation switched on in the BIOS, about 4 GB of free memory and 32 GB of disk space. Everything else they need is already part of Avola dx.
+Runs many Windows programs without Windows.
+Runs Windows programs with Wine, each in its own tidy “bottle”.
+No Windows licence needed; light, fast and sandboxed. Good for small tools and older games.
+Some programs don't run – for example Microsoft 365, Adobe Creative Cloud and games with anti-cheat.
+Beta
+Real Windows in the background; its programs open as normal windows.
+Runs a real Windows inside a container and shows each Windows program as its own window on your desktop.
+Almost every Windows program works; friendly setup window; your home folder is shared with Windows.
+Needs a Windows licence, 32 GB of disk and 4 GB of memory. No graphics acceleration. Still in beta.
+AppImage from WinBoat's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Podman or Docker, KVM and FreeRDP, which are already in Avola dx.
+Runs Windows in a Podman or Docker container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx.
+Early development
+Real Windows, deeply blended into the desktop. Built for Podman.
+Runs Windows in a Podman container and blends its programs into Linux: taskbar icons, file types, a grouped app menu.
+Made for Podman, like Avola. Opens Windows files straight from Dolphin.
+Needs a Windows licence and disk space. Young project that changes quickly.
+AppImage from WinPodX's GitHub releases, checked against the release's checksum. Gear Lever adds it to the app menu and keeps it updated. Uses Avola's Podman and KVM.
+Runs Windows in a Podman container and shows its programs over FreeRDP – Podman Compose, FreeRDP 3 and KVM are only in Avola dx.
+Software development
+Editors and developer tools. Podman is already set up.
+Microsoft's code editor
+From Microsoft · into your home folder
+Microsoft's code editor with the full extension marketplace.
+Every extension works, including Microsoft's own (Remote, Live Share).
+Closed source build with telemetry – VSCodium is the open build.
+Downloaded from Microsoft into your home folder by avola-app – Microsoft's licence doesn't allow it inside the image. Updated daily the same way.
+Command-line tools: Helix, Vim, Ollama, Codex …
+Pinned Homebrew release · checked
+Package manager for command-line tools, without touching the system.
+Thousands of up-to-date tools; nothing changes in the image.
+Command line only; tools come after the system's on the PATH.
+A pinned Homebrew release, checked before install, goes to /home/linuxbrew (avola-brew). Updated daily with Avola's app timer.
+Code editor
+KDE's code editor.
+Fast, many languages, fits KDE.
+May already be installed.
+VS Code without Microsoft's telemetry.
+Same editor, no tracking.
+Some Microsoft extensions are not available.
+Container GUI
+Window for containers.
+Manage Podman containers and images visually.
+Heavy for a few containers.
+Very fast code editor with AI features.
+Extremely fast, collaboration built in.
+Fewer extensions than VS Code.
+Distrobox GUI
+Window for Distrobox.
+Run other Linux distros' apps easily.
+Distrobox basics help.
+Manages Distrobox containers – Distrobox is only in Avola dx.
+SQL tool
+Tool for SQL databases.
+Works with almost every database.
+Heavy (Java).
+GitHub Desktop, kept up to date – a Git client for power users
+An up-to-date fork of GitHub Desktop with extra features: commit, branch, pull and push with clicks instead of commands.
+Looks and works like GitHub Desktop, maintained and updated.
+Made by a community developer (Pol Rivero), not by GitHub itself.
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time. (Markus 2026-12-20: replaces GitHub Desktop, whose Flatpak is no longer maintained.)
+API client
+API client.
+Open source, no account, Git-friendly.
+Fewer team features than Postman.
+Game engine
+Game engine for 2D and 3D.
+Free, light, open source.
+Fewer ready assets than Unity.
+Android IDE
+Android app development.
+Google's official tool.
+Very heavy.
+Arduino IDE
+Program Arduino boards.
+Official, many examples.
+Only for microcontrollers.
+From Sublime HQ · into your home folder
+Fast code editor.
+Very fast, polished.
+Paid licence (free to try).
+Sublime HQ's own Linux download, installed into your home folder by Avola (like VS Code) – nothing of it is in the image, it updates daily with Avola's app updates, removable any time. Paid software with a free evaluation.
+Terminal multiplexer – many terminals in one, sessions that keep running
+Splits one terminal into panes and windows and keeps sessions running after you close the window.
+Great over SSH; sessions survive a closed terminal.
+Keyboard shortcuts to learn.
+Pretty prompts and menus for your shell scripts
+Small building blocks for shell scripts: choose lists, input fields, confirmations, spinners.
+Makes scripts friendly in a few lines.
+Only useful if you write shell scripts.
+Control which CPUs and memory a program uses
+Runs a program on chosen CPU cores and memory nodes; shows the computer's NUMA layout.
+Useful for benchmarks and big local AI models.
+For developers and tuning – most people never need it.
+Podman in the terminal – containers, images, pods
+A terminal window for Podman: start, stop and inspect containers, images, pods and volumes.
+Quick overview without remembering commands.
+Terminal only (Podman Desktop is the window version).
+Build and test Flatpak apps
+The tool that builds Flatpak apps from a manifest – the same one Flathub uses.
+Build your own apps or test a Flathub change locally.
+Only for people who package apps.
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in PTLA-portal → Your apps. Run it as `flatpak run org.flatpak.Builder`.
+AI
+Assistants in the cloud and on your own computer – sorted by how much they are used.
+Claude, Anthropic's assistant, in its own window
+From Anthropic · into your home folder
+Anthropic's Claude as a desktop app: chat, projects, files and connectors.
+Same Claude as on the web, plus desktop extensions and your own folders.
+Needs a Claude account; runs in Anthropic's cloud.
+Downloaded from Anthropic into your home folder by avola-app – its licence doesn't allow it inside the image. Updated daily the same way.
+Claude in your terminal – reads, writes and runs code with you
+From Anthropic · official installer
+Anthropic's coding agent for the terminal.
+Works on whole projects; also opens from Avola's terminal table.
+Needs a Claude plan or an API key.
+Anthropic's official installer puts it into ~/.local/bin; it keeps itself up to date.
+OpenAI's assistant – chat, work tasks and Codex in one app
+From OpenAI · into your home folder · preview
+OpenAI's official desktop app for Linux (preview): ChatGPT, ChatGPT Work and Codex.
+The most used AI assistant; voice, images, Codex built in.
+Preview release; closed source; needs an OpenAI account.
+Downloaded from OpenAI (their rpm) into your home folder by avola-app, checked before install. Updated daily the same way.
+Google's assistant, with your Google apps
+Web app · gemini.google.com
+Google's AI assistant, connected to Gmail, Drive and Calendar if you like.
+Strong at research and long documents; free plan.
+No Linux app from Google yet – runs as a web app; needs a Google account.
+A menu entry that opens gemini.google.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Microsoft's assistant
+Web app · copilot.microsoft.com
+Microsoft's AI assistant, works with Microsoft 365.
+Free; good with Word, Excel and Outlook files.
+No Linux app; tied to a Microsoft account.
+A menu entry that opens copilot.microsoft.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Answers with sources from the web
+Web app · perplexity.ai
+AI search engine that answers with links to its sources.
+Every answer shows where it comes from.
+Best features need a paid plan.
+A menu entry that opens perplexity.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+xAI's assistant
+Web app · grok.com
+xAI's assistant, with live posts from X.
+Up-to-date with what is happening on X.
+Needs an X or xAI account for most use.
+A menu entry that opens grok.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Chinese assistant with open models
+Web app · chat.deepseek.com
+DeepSeek's chat; its models are also free to run locally (Ollama, LM Studio).
+Free, strong at maths and code.
+Servers in China – mind what you share.
+A menu entry that opens chat.deepseek.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Mistral's assistant – made in Europe
+Web app · chat.mistral.ai
+Mistral AI's assistant from France, under EU rules.
+European provider; fast; free plan.
+Fewer extras than ChatGPT or Gemini.
+A menu entry that opens chat.mistral.ai in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Google's image maker and editor
+Web app · inside Gemini
+Google's image model for making and editing pictures, used inside Gemini.
+Very good at editing photos while keeping faces and details.
+Runs in Google's cloud; needs a Google account.
+A menu entry that opens Gemini's image tool in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+The best-known AI image maker
+Web app · midjourney.com
+Makes artwork and photos from text.
+Outstanding style and quality.
+Paid plans only.
+A menu entry that opens midjourney.com in its own window – in a Chromium-based browser if you have one, otherwise in your default browser. Nothing is downloaded; remove it any time.
+Runs AI models on your own computer
+The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).
+Private and offline; Alpaca, Open WebUI and OpenClaw can use it.
+Good models need a strong GPU or lots of memory.
+Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer. Runs as your own background service only while switched on.
+Find, download and chat with local models
+From LM Studio · AppImage
+The best-known desktop app for local AI models.
+Easy model browser, GPU support, local server for other apps.
+Closed source (free to use); big models need lots of memory.
+LM Studio's AppImage from lmstudio.ai (LM Studio publishes no checksum, so only their own HTTPS download is used). Gear Lever adds it to the app menu and keeps it updated.
+from lmstudio.ai over HTTPS – LM Studio publishes no checksum
+OpenAI's coding agent for the terminal
+OpenAI's coding agent in the terminal (also inside the ChatGPT app).
+Works on whole projects; ChatGPT plan or API key.
+Needs a ChatGPT plan or an OpenAI API key.
+Installed with Homebrew into /home/linuxbrew – your home, no root. Updated daily with Avola's app timer.
+Google's coding agent for the terminal
+Google's open-source coding agent for the terminal.
+Open source; generous free use with a Google account.
+Needs a Google account or API key.
+Open-source coding agent, any model
+Terminal coding agent that works with Claude, GPT, Gemini or local models.
+Open source; bring your own model or key.
+You set up the model provider yourself.
+Personal AI agent you reach from your chat apps
+npm · with Homebrew's Node
+Self-hosted agent: talks to you over Telegram, WhatsApp, Signal and others and does tasks for you.
+Open source; runs on your computer; any model.
+Needs an API key or a local model; give it only the access it needs.
+Installed with npm into your home folder, using Homebrew's Node (its own script would need root). Its gateway runs as your own user service.
+set it up in a terminal: openclaw onboard --install-daemon
+Nous Research's agent with memory and skills
+From Nous Research · official installer
+Open-source agent that remembers, learns skills and runs scheduled tasks.
+MIT licence; works with many providers or local models.
+Needs a provider account or a local model.
+Nous Research's official installer (hermesagent.com) puts it into your home folder (~/.hermes, command in ~/.local/bin). Updates with `hermes update`.
+set it up in a terminal: hermes
+One terminal for a team of AI coding agents
+A terminal workspace for AI coding agents: panes and tabs with Claude Code, Codex & co. side by side, sessions that keep running, and a command line agents use to start and steer each other.
+Sees each agent's state; sessions survive a closed window; works over SSH (herdr --remote). Open source (Apache-2.0); Omarchy ships it.
+A terminal tool – keyboard shortcuts to learn; brings no agent itself.
+Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps. Start it in a terminal: herdr.
+Local image and video generation
+From Comfy · AppImage
+Comfy Desktop: node-based image, video and 3D generation on your own GPU.
+The most capable local image tool; huge community.
+Needs a strong GPU; takes time to learn.
+Comfy Desktop's official AppImage from its GitHub release, checked against GitHub's checksum of the file. Gear Lever adds it to the app menu.
+Automations with AI steps (like Zapier)
+Podman container
+Workflow automation: connect apps and add AI steps.
+Self-hosted; hundreds of integrations.
+Runs in the browser at a local address; some features need a licence.
+The official n8n image runs in Podman as your own background service (a Podman Quadlet in your home folder), opens at http://localhost:5678. Updated by Podman's auto-update.
+ChatGPT-style web interface for local models
+Web interface for Ollama and other model servers, with chats, documents and users.
+Feels like ChatGPT, fully local with Ollama.
+Opens in the browser at a local address.
+The official image runs in Podman as your own background service (a Podman Quadlet in your home folder), opens at http://localhost:3000 and talks to Ollama on this computer. Updated by Podman's auto-update.
+Local chat with your documents
+Nomic's app for chatting with local models and your own files.
+Runs on ordinary laptops, no GPU needed.
+Smaller models than LM Studio.
+Offline AI assistant
+ChatGPT-style assistant that runs models locally.
+Open source, offline, many models to download.
+Big models need lots of memory and disk space.
+Chat with AI models running on your own computer
+Chat window for local AI models (Ollama built in).
+Private and offline – nothing leaves your computer.
+Chat with your documents – local or cloud
+From Mintplex Labs · AppImage
+All-in-one app: your documents, local or cloud models, agents.
+Easy document chat; many providers.
+Large download.
+Mintplex Labs' own installer puts the AppImage into ~/AppImages and checks it against their published checksum; it adds the menu entry itself.
+AnythingLLM's installer checked the download against its published checksum
+Offline dictation and read-aloud
+Speech to text and text to speech, fully offline, many languages.
+Private; works in German and English.
+Models take some disk space.
+App icons
+Icons in your theme's colours – if you like
+Portal can make copies of your app icons in the colours of your theme, so they blend into your desktop. The shapes stay the same, so you still recognise every app. Your apps are not changed and the original icons stay on your system – switch back here at any time, or choose your icon theme in System Settings → Icons. When you change your theme, the icons follow; new apps are included if “All apps” is on.
+More apps
+Search everything on Flathub – for apps that are not in Portal's lists.
+KDE's video editor
+Flathub · verified · 35,584 installs last month
+Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Portal or Discover.
+Video editor
+Flathub · verified · 15,134 installs last month
+An easy to use, quick to learn, and surprisingly powerful video editor
+Flathub · 5,799 installs last month
+Losslessly trim audio and video
+Flathub · 7,143 installs last month
+Create and edit your own movies
+Flathub · verified · 1,387 installs last month
+Video Editor – Fast, Precise, Stable
+Flathub · verified · 1,373 installs last month
+Only available as a Fedora package – Avola dx installs it into a Distrobox; mini has no Distrobox.
+No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
+Gear Lever is missing – installing it first
+Looking up the newest release of {repo}
+The dropbox launcher is not in this image
+Checksum OK ({how}) · {version}
+not in the catalogue
+needs a terminal (Konsole)
+needs Homebrew first
+Getting {app} {version} from {site}
+stopped (code {code})
+Flatpak could not install the file
+not in this version of PTLA-portal
+already installed
+needs {app}, which did not install
+updated from {old}
+npm: up to date
+update skipped: {reason}
+Flatpak · {origin} · {who}
+for everyone
+only you
+Home install · version {version}
+Home install · Anthropic's installer
+1 AppImage can be updated – open Gear Lever.
+AppImage updates
+{n} AppImages can be updated – open Gear Lever.
+Flathub apps updated
+In /home/linuxbrew
+Apps updated
+Remove it with Homebrew's own uninstall script in a terminal
+Web app · a menu entry
+Getting the official installer from {site}
+Getting the installer
+Installing Node.js with Homebrew
+Getting {image}
+Home install · official installer
+npm · Homebrew's Node · in ~/.local
+Podman service · {state}
+running
+stopped
