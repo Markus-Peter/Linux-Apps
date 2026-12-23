@@ -89,9 +89,14 @@ Nothing in the catalogue is greyed for "next version" any more. New ways (`libex
   `X-PTLA-OriginalIcon` (a system entry gets a user copy, as KDE's menu editor does).
   "Original" puts everything back and switches to the user's theme again.
 - Second accent: Avola's partner colour (`avola-partner json`), else the opposite hue.
-- Choices: `~/.local/state/avola/icons.json`. **`ptla --retint`** redraws in the current colours – the
-  shell's `avola-colours` runs it after every theme / accent change, `avola-partner` after a change of
-  the bar-icon colour. **`ptla --retint --if-changed`** (autostart `ptla-retint.desktop`, every login)
+- Choices: `~/.local/state/avola/icons.json`. **`ptla --retint`** redraws in the current colours;
+  `avola-partner` runs it after a change of the bar-icon colour. **`ptla --retint --accent #rrggbb
+  --window #rrggbb --text #rrggbb`** draws them for the colours KDE is *about to get*: the shell's
+  `avola-colours` runs it (and waits, ~1.5 s) *before* every theme / accent change, then switches KDE's
+  colours (Markus 2026-12-23). Reason: Plasma's icons (Kirigami.Icon) reload when the colours, their
+  size or their state change – not when the icon theme changes – so icons switched after the colours
+  stayed old in the tray and the side panels until hovered. Afterwards `avola-colours` runs
+  `--retint --if-changed`, which redraws only if KDE ended up with other colours than expected. **`ptla --retint --if-changed`** (autostart `ptla-retint.desktop`, every login)
   redraws only when colours, choices or the image (`/usr/lib/os-release`) changed – a hash in
   `icons.json` → `sig`; otherwise it does nothing.
 - **Bar icons (2026-12-21):** with Avola settings → Colours in the bar → icons on Accent or Partner, and

@@ -31,6 +31,10 @@ public:
     // redraw with the current colours (after a theme change); false when icons are "Original"
     // onlyIfChanged (the login check): nothing happens when colours, choices and the image are the same
     bool retint(bool onlyIfChanged = false);
+    // the colours the desktop is about to get (`ptla --retint --accent … --window … --text …`): the shell
+    // builds the icons first and switches KDE's colours after, so every icon reloads with the new set
+    // at that moment – Plasma's icons reload on a colour change, not on an icon-theme change
+    void setColours(const QColor &accent, const QColor &window, const QColor &text);
     static QStringList styles();
     static QImage tint(const QImage &src, const QString &style, QColor acc, QColor dark, QColor light, QColor acc2);
 private:
@@ -38,4 +42,5 @@ private:
     void colours(QColor &acc, QColor &dark, QColor &light, QColor &acc2);
     QString baseTheme();
     QString m_base;
+    QColor m_accent, m_window, m_text;          // set: use these instead of the running palette
 };

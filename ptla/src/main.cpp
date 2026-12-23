@@ -69,7 +69,12 @@ int main(int argc, char *argv[]) {
     // theme or accent change); no window
     if (app.arguments().contains(QStringLiteral("--retint"))) {
         IconTinter t;
-        t.retint(app.arguments().contains(QStringLiteral("--if-changed")));   // --if-changed: the login check
+        // --accent/--window/--text #rrggbb: the colours the desktop is about to get (avola-colours
+        // builds the icons before it switches KDE's colours, so everything changes at once)
+        const QStringList a = app.arguments();
+        const auto arg = [&a](const char *k) { const int i = a.indexOf(QLatin1String(k)); return i >= 0 && i + 1 < a.size() ? QColor(a[i + 1]) : QColor(); };
+        t.setColours(arg("--accent"), arg("--window"), arg("--text"));
+        t.retint(a.contains(QStringLiteral("--if-changed")));   // --if-changed: the login check
         return 0;
     }
     // --first-login (the autostart entry): open by itself only until the welcome was seen once

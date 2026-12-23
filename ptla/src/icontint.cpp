@@ -123,17 +123,28 @@ QImage IconTinter::render(const QString &icon, int size) {
     return img;
 }
 
+// with colours given (setColours), avola-partner works out the partner colours for them too
+static QStringList g_partnerArgs{QStringLiteral("json")};
+
+void IconTinter::setColours(const QColor &accent, const QColor &window, const QColor &text) {
+    if (!accent.isValid() || !window.isValid() || !text.isValid()) return;
+    m_accent = accent; m_window = window; m_text = text;
+    g_partnerArgs = {QStringLiteral("json"), QStringLiteral("--accent"), accent.name(), QStringLiteral("--mode"),
+                     window.lightnessF() < 0.5 ? QStringLiteral("dark") : QStringLiteral("light")};
+}
+
 void IconTinter::colours(QColor &acc, QColor &dark, QColor &light, QColor &acc2) {
     const QPalette p = QGuiApplication::palette();
-    acc = p.color(QPalette::Highlight);
-    const QColor w = p.color(QPalette::Window), t = p.color(QPalette::WindowText);
+    acc = m_accent.isValid() ? m_accent : p.color(QPalette::Highlight);
+    const QColor w = m_window.isValid() ? m_window : p.color(QPalette::Window),
+                 t = m_text.isValid() ? m_text : p.color(QPalette::WindowText);
     const bool darkMode = w.lightnessF() < 0.5;
     dark = darkMode ? w : t;
     light = darkMode ? t : w;
     // the second accent: Avola's partner colour (Colours in the bar), else the opposite hue
     acc2 = QColor::fromHslF(std::fmod(acc.hslHueF() + 0.5 + 1.0, 1.0), std::clamp(acc.hslSaturationF(), 0.5f, 0.72f), 0.6f);
     QProcess pr;
-    pr.start(QStringLiteral("avola-partner"), {QStringLiteral("json")});
+    pr.start(QStringLiteral("avola-partner"), g_partnerArgs);
     if (pr.waitForFinished(3000)) {
         const QJsonObject j = QJsonDocument::fromJson(pr.readAllStandardOutput()).object();
         const auto parts = j.value(QStringLiteral("partners")).toArray();
@@ -363,7 +374,7 @@ static bool colourful(const QImage &img) {
 // paste) stay KDE's, because apps use them in their toolbars too.
 static QString barColour(const QColor &acc) {
     QProcess pr;
-    pr.start(QStringLiteral("avola-partner"), {QStringLiteral("json")});
+    pr.start(QStringLiteral("avola-partner"), g_partnerArgs);
     if (!pr.waitForFinished(3000)) return {};
     const QJsonObject j = QJsonDocument::fromJson(pr.readAllStandardOutput()).object();
     const QString mode = j.value(QStringLiteral("icons")).toString();
