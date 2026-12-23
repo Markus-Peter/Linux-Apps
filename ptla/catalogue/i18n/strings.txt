@@ -770,17 +770,22 @@ Flathub · verified · 1,387 installs last month
 Video Editor – Fast, Precise, Stable
 Flathub · verified · 1,373 installs last month
 Only available as a Fedora package – Avola dx installs it into a Distrobox; mini has no Distrobox.
+Part of another Avola image.
+Comes with the next Avola image (its home installer). Update the system, then it can be ticked.
+needs Avola's avola-brew
+needs Podman
+Flatpak is not installed
 No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
 Gear Lever is missing – installing it first
 Looking up the newest release of {repo}
-The dropbox launcher is not in this image
 Checksum OK ({how}) · {version}
+The dropbox launcher is not in this image
 not in the catalogue
 needs a terminal (Konsole)
 needs Homebrew first
 Getting {app} {version} from {site}
-stopped (code {code})
 Flatpak could not install the file
+stopped (code {code})
 not in this version of PTLA-portal
 already installed
 needs {app}, which did not install
@@ -790,14 +795,14 @@ update skipped: {reason}
 Flatpak · {origin} · {who}
 for everyone
 only you
-Home install · version {version}
-Home install · Anthropic's installer
 1 AppImage can be updated – open Gear Lever.
 AppImage updates
 {n} AppImages can be updated – open Gear Lever.
+Home install · version {version}
 Flathub apps updated
-In /home/linuxbrew
+Home install · Anthropic's installer
 Apps updated
+In /home/linuxbrew
 Remove it with Homebrew's own uninstall script in a terminal
 Web app · a menu entry
 Getting the official installer from {site}

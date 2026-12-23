@@ -157,6 +157,11 @@ def catalogue():
     return json.loads((DATA / "catalogue/pages.json").read_text())
 
 
+def N_(text):
+    """Marks a text for translating (tools/i18n-strings.py) where it is translated later (ways.T)."""
+    return text
+
+
 def state_of(a, have):
     """installed, can (can be ticked), why (when not)."""
     w = a.get("way") or {"method": "later", "why": ""}
@@ -191,15 +196,15 @@ def state_of(a, have):
     if m == "later":
         return False, False, "later:" + w.get("why", "")
     if m == "image":
-        return False, False, "needs:" + needs.get("why", "Part of another Avola image.")
+        return False, False, "needs:" + needs.get("why", N_("Part of another Avola image."))
     if m == "home" and w["id"] not in have.get("known", {}):
-        return False, False, "soon:Comes with the next Avola image (its home installer). Update the system, then it can be ticked."
+        return False, False, "soon:" + N_("Comes with the next Avola image (its home installer). Update the system, then it can be ticked.")
     if m in ("brew-setup",) and not shutil.which("avola-brew"):
-        return False, False, "later:needs Avola's avola-brew"
+        return False, False, "later:" + N_("needs Avola's avola-brew")
     if m == "quadlet" and not shutil.which("podman"):
-        return False, False, "later:needs Podman"
+        return False, False, "later:" + N_("needs Podman")
     if m in ("flatpak", "flatpak-bundle") and not shutil.which("flatpak"):
-        return False, False, "later:Flatpak is not installed"
+        return False, False, "later:" + N_("Flatpak is not installed")
     return False, True, ""
 
 

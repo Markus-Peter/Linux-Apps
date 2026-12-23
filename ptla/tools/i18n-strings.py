@@ -36,7 +36,7 @@ def code_strings():
     for f in ("libexec/backend", "libexec/ways.py"):
         src = (ROOT / f).read_text()
         for n in ast.walk(ast.parse(src)):
-            if isinstance(n, ast.Call) and (getattr(n.func, "id", None) == "T" or getattr(n.func, "attr", None) == "T") \
+            if isinstance(n, ast.Call) and (getattr(n.func, "id", None) in ("T", "N_") or getattr(n.func, "attr", None) == "T") \
                     and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
                 out.append((n.lineno, f, n.args[0].value))
     return [s for _, _, s in sorted(out)]
