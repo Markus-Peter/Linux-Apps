@@ -4,6 +4,8 @@
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
+#include <QLocale>
+#include <QTranslator>
 #include <QIcon>
 #include <QLocalServer>
 #include <QLocalSocket>
@@ -61,6 +63,10 @@ private:
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
+    // the desktop's language (KDE: System Settings → Region & Language); no file for it → English
+    QTranslator translator;
+    if (translator.load(QLocale(), QStringLiteral("ptla"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+        app.installTranslator(&translator);
     app.setApplicationName(QStringLiteral("ptla"));
     app.setApplicationDisplayName(QStringLiteral("PTLA-portal"));
     app.setDesktopFileName(QStringLiteral("io.github.markuspeter.PTLA"));

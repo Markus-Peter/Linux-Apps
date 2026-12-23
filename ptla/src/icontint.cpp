@@ -102,8 +102,8 @@ QVariantList IconTinter::apps() {
             const QVariantMap c = chosen.value(id).toMap();
             out << QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("name"), name},
                                {QStringLiteral("icon"), icon},
-                               {QStringLiteral("group"), image ? QStringLiteral("Part of Avola")
-                                                               : flat ? QStringLiteral("Flatpak") : QStringLiteral("Added by you")},
+                               {QStringLiteral("group"), image ? tr("Part of Avola")
+                                                               : flat ? QStringLiteral("Flatpak") : tr("Added by you")},
                                {QStringLiteral("chosen"), c.value(QStringLiteral("on"), true)},
                                {QStringLiteral("style"), c.value(QStringLiteral("style"), QStringLiteral("shaded"))}};
         }
@@ -512,7 +512,7 @@ QString IconTinter::apply(const QVariantMap &stIn) {
     QDir().mkpath(QFileInfo(stateFile()).path());
     QLockFile lock(stateFile() + QStringLiteral(".lock"));
     lock.setStaleLockTime(120000);
-    if (!lock.tryLock(120000)) return QStringLiteral("Another icon update is still running.");
+    if (!lock.tryLock(120000)) return tr("Another icon update is still running.");
     QVariantMap st = stIn;
     if (!m_base.isEmpty()) st[QStringLiteral("base")] = m_base;
     const QString cur = kread(QStringLiteral("kdeglobals"), QStringLiteral("Icons"), QStringLiteral("Theme"));
@@ -523,7 +523,7 @@ QString IconTinter::apply(const QVariantMap &stIn) {
         for (const QString &n : {QStringLiteral("Avola-Tinted-A"), QStringLiteral("Avola-Tinted-B")})
             QDir(iconsDir() + u'/' + n).removeRecursively();
         removeFallbacks();
-        return QStringLiteral("Icons are KDE's original ones again.");
+        return tr("Icons are KDE's original ones again.");
     }
     // Never rewrite the slot apps may still be using: the one KDE has now, and the one written last
     // (a theme change may have put another icon set into kdeglobals while apps still show it).
@@ -617,7 +617,7 @@ QString IconTinter::apply(const QVariantMap &stIn) {
     changeIcons(target);
     st[QStringLiteral("sig")] = signature(st, m_base, {acc, dark, light, acc2}, bar);
     writeJson(st);
-    return QStringLiteral("%1 icons in the theme's colours.").arg(n);
+    return tr("%1 icons in the theme's colours.").arg(n);
 }
 
 bool IconTinter::retint(bool onlyIfChanged) {

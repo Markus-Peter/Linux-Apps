@@ -9,6 +9,11 @@ qt_add_executable(ptla src/main.cpp src/icontint.cpp src/icontint.h)
 qt_add_resources(ptla "qml"
     PREFIX "/"
     FILES qml/Main.qml qml/AppCard.qml qml/Btn.qml qml/Tag.qml qml/IconsPage.qml)
+# translations (tools/i18n.sh): the compiled .qm files, built in as :/i18n/ptla_<lang>.qm
+file(GLOB PTLA_QM "${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.qm")
+if(PTLA_QM)
+    qt_add_resources(ptla "i18n" PREFIX "/i18n" BASE "${CMAKE_CURRENT_SOURCE_DIR}/i18n" FILES ${PTLA_QM})
+endif()
 target_compile_definitions(ptla PRIVATE
     PTLA_LIBEXEC="${CMAKE_INSTALL_PREFIX}/libexec/ptla")
 target_link_libraries(ptla PRIVATE

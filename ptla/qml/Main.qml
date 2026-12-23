@@ -452,7 +452,7 @@ ApplicationWindow {
                                 Label { text: a ? a.name : (win.pickedMore[modelData] || modelData); font.weight: Font.DemiBold }
                                 Label {
                                     Layout.fillWidth: true; elide: Text.ElideRight; opacity: 0.7
-                                    text: p ? p.text : (a ? (win.pulledIn(modelData) ? qsTr("added – another app needs it · ") : "") + a.source : qsTr("Flathub"))
+                                    text: p ? p.text : (a ? (win.pulledIn(modelData) ? qsTr("added – another app needs it · %1").arg(a.source) : a.source) : qsTr("Flathub"))
                                 }
                             }
                             BusyIndicator { visible: !!p && p.state === "running"; running: visible

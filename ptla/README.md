@@ -263,3 +263,12 @@ in the same icon set, if they are coloured (monochrome / `-symbolic` ones alread
 Names seen once are kept (`icons.json` → `trayIcons`), so apps that aren't running keep their tint. Icons in an
 app's own folder (`IconThemePath`) or sent as a picture (Electron apps) stay as they are. App icons →
 Tray icons: "Tinted too" (default) | "Leave them" (`tray: false`).
+
+## Languages (2026-12-23)
+The app's own texts in English (British, in the code), US English, German, French, Spanish, Italian,
+Portuguese (Brazil), Hindi, Simplified Chinese and Russian – Qt's own system: `qsTr()`/`tr()`,
+`i18n/ptla_<lang>.ts`, compiled `.qm` files built into the app; it follows the desktop's language
+(KDE: System Settings → Region & Language), a missing text or language shows in English. After
+changing texts: `tools/i18n.sh update ptla ptla`, translate the new entries, `tools/i18n.sh release ptla
+ptla`, commit `.ts` and `.qm`. Names stay English (PTLA, "Portal To Lovely Apps", app names).
+Still English: the catalogue (app descriptions) and the backend's progress lines – next.
