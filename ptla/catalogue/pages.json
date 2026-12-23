@@ -1996,6 +1996,23 @@
      }
     },
     {
+     "name": "Spotify",
+     "recommended": false,
+     "badge": "",
+     "summary": "Music and podcast streaming",
+     "source": "Flathub",
+     "hover": {
+      "what": "Spotify's desktop app: music, podcasts and audiobooks, your playlists and Spotify Connect.",
+      "pro": "The full app – offline downloads (Premium), media keys, plays to other devices.",
+      "con": "Closed source; the Flathub package is community-made, not by Spotify (it repackages Spotify's own Linux release).",
+      "how": "Flatpak from Flathub. Runs in a sandbox, updates with the system, removable any time in Discover."
+     },
+     "way": {
+      "method": "flatpak",
+      "id": "com.spotify.Client"
+     }
+    },
+    {
      "name": "Mixxx",
      "recommended": false,
      "badge": "",
@@ -2963,6 +2980,26 @@
        "~/.hermes"
       ],
       "note": "set it up in a terminal: hermes"
+     }
+    },
+    {
+     "name": "Herdr",
+     "recommended": false,
+     "badge": "",
+     "summary": "One terminal for a team of AI coding agents",
+     "source": "Homebrew",
+     "hover": {
+      "what": "A terminal workspace for AI coding agents: panes and tabs with Claude Code, Codex & co. side by side, sessions that keep running, and a command line agents use to start and steer each other.",
+      "pro": "Sees each agent's state; sessions survive a closed window; works over SSH (herdr --remote). Open source (Apache-2.0); Omarchy ships it.",
+      "con": "A terminal tool – keyboard shortcuts to learn; brings no agent itself.",
+      "how": "Installed with Homebrew into /home/linuxbrew – no root, updated daily with Avola's app timer, removable any time in PTLA-portal → Your apps. Start it in a terminal: herdr."
+     },
+     "requires": [
+      "Homebrew"
+     ],
+     "way": {
+      "method": "brew",
+      "formula": "herdr"
      }
     },
     {
