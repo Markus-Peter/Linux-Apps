@@ -765,7 +765,7 @@
 "Works offline, your data stays local.": "Fonctionne hors ligne, vos données restent locales.",
 "Works offline.": "Fonctionne hors ligne.",
 "Works on whole projects; ChatGPT plan or API key.": "Travaille sur des projets entiers ; abonnement ChatGPT ou clé d'API.",
-"Works on whole projects; also opens from Avola's terminal table.": "Travaille sur des projets entiers ; s'ouvre aussi depuis la table des terminaux d'Avola.",
+"Works on whole projects; also opens from Avola's terminal table.": "Travaille sur des projets entiers ; s'ouvre aussi depuis le Terminal Table d'Avola.",
 "Works with Windows, Mac, Android, iPhone.": "Fonctionne avec Windows, Mac, Android, iPhone.",
 "Works with almost every cloud; `rclone mount` shows a cloud as a folder.": "Fonctionne avec presque tous les clouds ; `rclone mount` affiche un cloud comme un dossier.",
 "Works with almost every database.": "Fonctionne avec presque toutes les bases de données.",

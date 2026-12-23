@@ -761,7 +761,7 @@
 "Works offline, your data stays local.": "可离线使用，数据留在本地。",
 "Works offline.": "可离线使用。",
 "Works on whole projects; ChatGPT plan or API key.": "可处理整个项目；需 ChatGPT 订阅或 API 密钥。",
-"Works on whole projects; also opens from Avola's terminal table.": "可处理整个项目；也能从 Avola 的终端台打开。",
+"Works on whole projects; also opens from Avola's terminal table.": "可处理整个项目；也能从 Avola 的 Terminal Table 打开。",
 "Works with Windows, Mac, Android, iPhone.": "支持 Windows、Mac、Android、iPhone。",
 "Works with almost every cloud; `rclone mount` shows a cloud as a folder.": "几乎支持所有云；`rclone mount` 把云显示为文件夹。",
 "Works with almost every database.": "几乎支持所有数据库。",
