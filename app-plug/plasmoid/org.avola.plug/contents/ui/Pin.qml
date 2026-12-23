@@ -3,9 +3,8 @@
 // in KDE's system tray and clipboard). Off: an outline in the text colour; on: lit in the theme's
 // partner colour (avola-partner json → the theme's own partner, else the opposite one).
 //   Pin { app: root }   – root has `pinned` (the widget's config entry "pin") and `exec`
-// Copies of this file live in org.avola.center, org.avola.settings, org.avola.meters and
-// org.avola.plug (keep them
-// the same).
+// Copies of this file live in org.avola.center, org.avola.settings, org.avola.meters (Avola-OS-KDE-Shell)
+// and org.avola.plug (Linux-Apps, app-plug/) – keep all four the same: sh tests/pin-copies-test.sh <Linux-Apps>.
 import QtQuick
 import QtQuick.Shapes
 import org.kde.plasma.components as PlasmaComponents
