@@ -485,14 +485,14 @@ Copies text out of pictures.
 Copies the text out of any screenshot or picture (OCR).
 Instant – grab text you cannot select.
 Works best with clear, printed text.
-Writes Avola, Fedora or any other ISO to a USB stick – and repairs broken sticks.
+Writes Avola, Fedora or any other ISO to a USB stick – and repairs sticks that look broken afterwards.
 Puts a system image (ISO) on a USB stick, so a computer can start and install from it. Can also download Fedora images itself.
-Repairs broken USB sticks with a high chance: "Restore" turns a stick that no longer works right – for example after an ISO was written to it – back into one clean, empty drive. Checks every stick it writes.
+Repairs USB sticks with a high chance: a stick with a system image (ISO) on it often looks broken or tiny – "Restore" turns it back into one clean, empty drive (exFAT). Checks every stick it writes.
 Its makers test only Fedora images; other ISOs work but aren't checked by them. Writing erases everything on the stick.
 KDE's own tool to write an ISO to a USB stick.
 Writes a system image (ISO) to a USB stick, in KDE's look.
 Simple: pick the ISO, pick the stick, write.
-Can't repair a broken stick; few extra features.
+Can't repair or empty a stick: there is no button for it. To use the stick for files again, format it with a disk tool such as KDE Partition Manager.
 Shows your system at a glance in the terminal
 Prints the system's logo, version, CPU, GPU, memory and desktop in the terminal.
 Fast; nice for screenshots and support questions.

@@ -2150,11 +2150,11 @@
      "name": "Fedora Media Writer",
      "recommended": true,
      "badge": "★ Highly recommended",
-     "summary": "Writes Avola, Fedora or any other ISO to a USB stick – and repairs broken sticks.",
+     "summary": "Writes Avola, Fedora or any other ISO to a USB stick – and repairs sticks that look broken afterwards.",
      "source": "Flathub · verified",
      "hover": {
       "what": "Puts a system image (ISO) on a USB stick, so a computer can start and install from it. Can also download Fedora images itself.",
-      "pro": "Repairs broken USB sticks with a high chance: \"Restore\" turns a stick that no longer works right – for example after an ISO was written to it – back into one clean, empty drive. Checks every stick it writes.",
+      "pro": "Repairs USB sticks with a high chance: a stick with a system image (ISO) on it often looks broken or tiny – \"Restore\" turns it back into one clean, empty drive (exFAT). Checks every stick it writes.",
       "con": "Its makers test only Fedora images; other ISOs work but aren't checked by them. Writing erases everything on the stick.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
      },
@@ -2172,7 +2172,7 @@
      "hover": {
       "what": "Writes a system image (ISO) to a USB stick, in KDE's look.",
       "pro": "Simple: pick the ISO, pick the stick, write.",
-      "con": "Can't repair a broken stick; few extra features.",
+      "con": "Can't repair or empty a stick: there is no button for it. To use the stick for files again, format it with a disk tool such as KDE Partition Manager.",
       "how": "Flatpak from Flathub, published by the developers themselves. Runs in a sandbox, updates with the system, removable any time in Discover."
      },
      "way": {
