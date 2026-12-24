@@ -209,13 +209,13 @@
      "name": "PLUG – Pause Lovely Uplinks Globally",
      "recommended": true,
      "badge": "★ Recommended",
-     "summary": "Which app may go online, and what it sends. Plug or unplug each app, pause everything at once.",
+     "summary": "Which app may go online, and what it sends. Plug or unplug each app, or unplug everything at once.",
      "source": "Part of Avola",
      "hover": {
       "what": "Shows which apps go online, how much they send and where to – and lets you cut each one off.",
       "pro": "One click per app or for everything; a dock in a side panel; Bluetooth and microphone switches too.",
-      "con": "New: test version. Apps started from a terminal are recognised by their program file only.",
-      "how": "Part of Avola. Every change asks for your admin password."
+      "con": "Not protection against malware. Commands in a terminal count as the terminal.",
+      "how": "Part of Avola, off until you switch it on. Unplugging is one click, plugging back in two; an app that was never allowed needs your admin password."
      },
      "needs": {
       "commands": [

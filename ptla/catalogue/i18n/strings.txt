@@ -51,12 +51,12 @@ Sidebar, workspaces, many layout options.
 Smaller team than Firefox.
 Security & passwords
 Password managers and safety tools.
-Which app may go online, and what it sends. Plug or unplug each app, pause everything at once.
+Which app may go online, and what it sends. Plug or unplug each app, or unplug everything at once.
 Part of Avola
 Shows which apps go online, how much they send and where to – and lets you cut each one off.
 One click per app or for everything; a dock in a side panel; Bluetooth and microphone switches too.
-New: test version. Apps started from a terminal are recognised by their program file only.
-Part of Avola. Every change asks for your admin password.
+Not protection against malware. Commands in a terminal count as the terminal.
+Part of Avola, off until you switch it on. Unplugging is one click, plugging back in two; an app that was never allowed needs your admin password.
 Comes with a later Avola update – then it is part of every Avola image.
 Offline password manager
 Offline password manager; your vault is one encrypted file.
