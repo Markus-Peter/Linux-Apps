@@ -6,7 +6,13 @@ set(CMAKE_AUTOMOC ON)
 set(PLUG_QT 6.6 CACHE STRING "the logo (Shape.CurveRenderer) needs Qt 6.6 where the window runs; an older one can still build it")
 find_package(Qt6 ${PLUG_QT} REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2)
 
-# the window; everything else of PLUG is Python, QML and data files
+# the engine (Rust; needs cargo, sqlite-devel and dbus-devel; the libraries are pinned with checksums in Cargo.lock)
+set(PLUGD "${CMAKE_CURRENT_BINARY_DIR}/engine/release/plugd")
+add_custom_target(plugd ALL
+    COMMAND cargo build --release --locked --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/engine/Cargo.toml" --target-dir "${CMAKE_CURRENT_BINARY_DIR}/engine"
+    BYPRODUCTS "${PLUGD}" USES_TERMINAL)
+
+# the window
 qt_add_executable(window src/main.cpp)
 qt_add_resources(window "qml" PREFIX "/" FILES qml/Main.qml qml/PlugMark.qml qml/Btn.qml qml/Tag.qml)
 file(GLOB PLUG_QM "${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.qm")
@@ -17,7 +23,7 @@ target_link_libraries(window PRIVATE Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt
 
 install(TARGETS window RUNTIME DESTINATION libexec/app-plug)
 install(PROGRAMS bin/app-plug DESTINATION bin)
-install(PROGRAMS libexec/plugd DESTINATION libexec/app-plug)
+install(PROGRAMS "${PLUGD}" DESTINATION libexec/app-plug)
 install(FILES data/app-plug.service DESTINATION lib/systemd/system)
 install(FILES data/io.github.markuspeter.Plug1.conf DESTINATION share/dbus-1/system.d)
 install(FILES data/io.github.markuspeter.Plug.policy DESTINATION share/polkit-1/actions)

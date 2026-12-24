@@ -16,15 +16,19 @@ HOMEFILES=("$HOME/.local/libexec/app-plug/window" "$DATA/applications/$ID.Plug.d
 ROOTFILES=(/usr/local/libexec/app-plug/plugd /etc/systemd/system/app-plug.service "/etc/dbus-1/system.d/$ID.Plug1.conf"
            "/etc/polkit-1/actions/$ID.Plug.policy" /etc/app-plug/config.toml)
 
+# the engine: from the package, else freshly built (cargo build --release in engine/)
+ENGINE=$SRC/prebuilt/plugd; [[ -x $ENGINE ]] || ENGINE=$SRC/engine/target/release/plugd
+
 root_reload() { systemctl daemon-reload; busctl call org.freedesktop.DBus / org.freedesktop.DBus ReloadConfig >/dev/null; systemctl try-restart polkit.service; }
 root_install() {
-    install -Dm755 "$SRC/libexec/plugd" "${ROOTFILES[0]}"
+    install -Dm755 "$ENGINE" "${ROOTFILES[0]}"
     install -d /etc/systemd/system
     sed 's#/usr/libexec/app-plug/#/usr/local/libexec/app-plug/#' "$SRC/data/app-plug.service" > "${ROOTFILES[1]}"
     install -Dm644 "$SRC/data/$ID.Plug1.conf" "${ROOTFILES[2]}"
     install -Dm644 "$SRC/data/$ID.Plug.policy" "${ROOTFILES[3]}"
     install -Dm644 "$SRC/data/config.toml" "${ROOTFILES[4]}"
     command -v restorecon >/dev/null && restorecon -RF /usr/local/libexec/app-plug "${ROOTFILES[@]:1}" || true
+    command -v chcon >/dev/null && chcon -t bin_t "${ROOTFILES[0]}" 2>/dev/null || true      # as in /usr/libexec, so systemd may start it
     root_reload
     systemctl try-restart app-plug.service          # already on: take the new version
 }
@@ -52,6 +56,8 @@ case ${1:-} in
         echo "PLUG is gone. Take the widget out of the panel if it is still there." ;;
     "")
         [[ $EUID -ne 0 ]] || { echo "Run this as yourself, not as root – it asks for the password once." >&2; exit 1; }
+        [[ -x $ENGINE ]] || { echo "No engine: run  cargo build --release  in $SRC/engine first." >&2; exit 1; }
+        if ldd "$ENGINE" | grep "not found"; then echo "the engine misses these libraries" >&2; exit 1; fi
         install -Dm755 "$SRC/bin/app-plug" "$HOME/.local/bin/app-plug"
         rm -rf "$DATA/plasma/plasmoids/org.avola.plug"; mkdir -p "$DATA/plasma/plasmoids"
         cp -r "$SRC/plasmoid/org.avola.plug" "$DATA/plasma/plasmoids/"

@@ -5,7 +5,7 @@ access, unplug everything at once, and see how much each app sends and where to.
 KDE first, with a widget for Avola's side panels and top bar. Later maybe macOS and Windows.
 
 The name and the tagline stay English in every language. **Status: engine, command, widget
-and window work with real data and passed four VM rounds (2026-12-24).
+and window work with real data and passed five VM rounds (2026-12-24), the last one with the Rust engine.
 Nothing here is installed by an image.**
 
 | | |
@@ -34,8 +34,8 @@ Nothing here is installed by an image.**
 ## The engine
 
 - **PLUG's own engine:** nftables in its own table next to firewalld, apps told apart by the systemd unit the desktop
-  starts them in. No OpenSnitch code (Markus dropped the OpenSnitch variant on 2026-12-24). Python now; the root part is
-  rewritten in Rust before PLUG goes into an image.
+  starts them in. No OpenSnitch code (Markus dropped the OpenSnitch variant on 2026-12-24). Written in Rust since 2026-12-24;
+  the first, Python version is in the history (`2e579b9`) and gave the same answers on the same data.
 
 ## Rules it follows
 
@@ -55,7 +55,7 @@ Nothing here is installed by an image.**
 - Texts: `qsTr` in the window, `i18n()` in the widget; en_GB base plus en_US, de, it, fr, es, pt_BR, hi,
   zh_CN, ru (the widget's description is in all of them; the rest comes with the first real build).
 
-## How the engine works (`libexec/plugd`, root, Python for now, Rust before it goes into an image)
+## How the engine works (`engine/`, a small Rust program, runs as root)
 
 - The desktop starts every app in its own systemd unit (`app-<id>@….service`, `app-flatpak-<id>-….scope`). plugd
   watches those cgroup folders and gives each unit a rule in its own table, `inet plug`. Other tables are never touched.
@@ -90,14 +90,14 @@ British English in the code; en_US, de, fr, es, it, pt_BR, hi, zh_CN, ru. PLUG a
 ## Trying it without an image
 
 `./dev-install.sh` (one password), `./dev-install.sh --check`, `./dev-install.sh --remove`. /usr is not touched.
-`sudo unshare -m -n python3 tests/engine-test.py` tests the engine with real traffic in its own network namespace.
+`cargo test` in `engine/` runs the small tests; `sudo unshare -m -n python3 tests/engine-test.py` tests the engine with real traffic in its own network namespace.
 
 ## Where the files go in an image
 
 | File | Goes to |
 |---|---|
 | `bin/app-plug` | `/usr/bin/` |
-| `libexec/plugd` | `/usr/libexec/app-plug/` |
+| `plugd` (built from `engine/`) | `/usr/libexec/app-plug/` |
 | `data/app-plug.service` | `/usr/lib/systemd/system/` (not enabled) |
 | `data/io.github.markuspeter.Plug1.conf` | `/usr/share/dbus-1/system.d/` |
 | `data/io.github.markuspeter.Plug.policy` | `/usr/share/polkit-1/actions/` |
@@ -107,7 +107,8 @@ British English in the code; en_US, de, fr, es, it, pt_BR, hi, zh_CN, ru. PLUG a
 | `plasmoid/org.avola.plug/` | `/usr/share/plasma/plasmoids/` |
 
 `cmake -B build -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build && cmake --install build` does all of it. The window
-needs Qt 6.6 or newer (Core, Gui, Network, Qml, Quick, QuickControls2).
+needs Qt 6.6 or newer (Core, Gui, Network, Qml, Quick, QuickControls2); the engine needs cargo 1.77 or newer, sqlite-devel and
+dbus-devel to build and the plain libraries to run. cargo loads its few libraries from crates.io, pinned in `engine/Cargo.lock`.
 
 Needs: nftables, systemd, polkit, python3-gobject; for Devices bluez, pipewire-utils, wireplumber.
 
@@ -129,5 +130,7 @@ Needs: nftables, systemd, polkit, python3-gobject; for Devices bluez, pipewire-u
 
 ## Next
 
-- The window open at shutdown comes back after login: KDE's own session setting, to be checked in the VM.
-- plugd in Rust, then the handover for an image.
+- Into an image: the handover for the shell and build chats is the project doc `claude/plug-image-handover.md`.
+- IPv6 has not been tested with real traffic yet.
+
+The window open at shutdown comes back after login through KDE's own session setting ("On last logout"), checked in the VM.

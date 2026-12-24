@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # A real test of plugd: real nftables, real cgroups, real traffic – in its own network and mount namespace, so
 # nothing on this computer changes. Needs root, nft, curl, dbus-daemon, python3-gobject.
-#   sudo unshare -m -n python3 tests/engine-test.py
+#   cargo build --release --manifest-path engine/Cargo.toml && sudo unshare -m -n python3 tests/engine-test.py
+# PLUGD=<file> tests another engine.
 import json, os, signal, subprocess, sys, tempfile, time
 from gi.repository import Gio, GLib
 HERE = os.path.dirname(os.path.abspath(__file__))
+PLUGD = [os.environ.get("PLUGD", HERE + "/../engine/target/release/plugd")]
 sh = lambda c: subprocess.run(c, shell=True, check=True, capture_output=True, text=True).stdout
 fails = 0
 def check(what, ok, extra=""):
@@ -71,7 +73,7 @@ KN, KN2, NEW = "app-org.known.App@aa11.service", "app-gnome-org.known.App-4242.s
 unit(KN); unit("xdg-portal.service"); unit("app-org.open.Already-5.scope")
 err = open(T + "/err", "w")
 def engine():
-    p = subprocess.Popen([sys.executable, HERE + "/../libexec/plugd"], stderr=err); time.sleep(2); return p
+    p = subprocess.Popen(PLUGD, stderr=err); time.sleep(2); return p
 d = engine()
 conn = Gio.bus_get_sync(Gio.BusType.SYSTEM)
 def call(m, sig, *a):
@@ -174,6 +176,8 @@ try:
     check("wrong input is refused", cli("app", "a;b", "plug").returncode and cli("app", "x", "mode", "nonsense").returncode)
     check("readable status", "ID" not in cli("status").stdout and "PLUG is on" in cli("status").stdout, cli("status").stdout)
     cli("app", "org.known.App", "unplug")
+    r = subprocess.run(PLUGD, capture_output=True, text=True, timeout=10)
+    check("a second engine gives up and leaves the rules alone", r.returncode and "inet plug" in sh("nft list tables") and not ok(run(KN, get("203.0.113.9"))), r)
     # restart, stop
     d.send_signal(signal.SIGTERM); d.wait(5)
     check("stopped: table gone, app online again", "inet plug" not in sh("nft list tables") and ok(run(KN, get("203.0.113.9"))))
@@ -187,7 +191,7 @@ try:
     c0 = cpu()
     for _ in range(5): status()
     print("     engine CPU while somebody looks:", round((cpu() - c0) / 13, 1), "% of one core,", len(os.listdir(SL)), "units; memory", int(open(f"/proc/{d.pid}/statm").read().split()[1]) // 256, "MB")
-    d.kill(); d.wait(); subprocess.run([sys.executable, HERE + "/../libexec/plugd", "--stop"]); check("after a crash --stop clears the table", "inet plug" not in sh("nft list tables"))
+    d.kill(); d.wait(); subprocess.run(PLUGD + ["--stop"]); check("after a crash --stop clears the table", "inet plug" not in sh("nft list tables"))
 finally:
     e = open(T + "/err").read(); print("--- engine log\n" + e[-1500:])
     for p in (d, web, lo, pk, bus, srv): p.kill()

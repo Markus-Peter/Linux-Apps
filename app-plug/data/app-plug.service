@@ -7,9 +7,9 @@ Before=systemd-user-sessions.service
 
 [Service]
 Type=notify
-ExecStart=/usr/bin/python3 -I /usr/libexec/app-plug/plugd
+ExecStart=/usr/libexec/app-plug/plugd
 # also after a crash: PLUG's table goes away, nothing stays blocked by accident
-ExecStopPost=/usr/bin/python3 -I /usr/libexec/app-plug/plugd --stop
+ExecStopPost=/usr/libexec/app-plug/plugd --stop
 Restart=on-failure
 RestartSec=1
 WatchdogSec=60
@@ -28,6 +28,9 @@ RestrictAddressFamilies=AF_UNIX AF_NETLINK
 RestrictNamespaces=yes
 LockPersonality=yes
 SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+MemoryDenyWriteExecute=yes
 
 [Install]
 WantedBy=multi-user.target
