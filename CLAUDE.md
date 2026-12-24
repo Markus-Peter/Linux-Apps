@@ -13,3 +13,6 @@ image builds (Avola OS KDE, formerly Gladsheim = Fedora Atomic KDE, Atomic Hyprl
 - Each app keeps its own README (what, how to install, config, status) up to date.
 - Working rules: explain before pushing, push only after Markus's OK; ask before every build;
   test in a VM first (no 3D acceleration); give a time estimate before long jobs.
+- **Every new app of our own gets its page in the "Welcome to Avola" tour right away** (Markus 2026-12-24): a page
+  and a picture like the others (dark and light), translated, added to `Exec`'s page list. The tour is in
+  `Markus-Peter/Avola-OS-KDE-Shell`, `share/welcome/` (read `docs/welcome-tour.md` there).
