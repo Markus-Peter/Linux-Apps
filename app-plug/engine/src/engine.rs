@@ -2,7 +2,7 @@
 use crate::names::{join, Names};
 use crate::nft::{self, Mode};
 use crate::state::State;
-use crate::units::{app_of, valid_id};
+use crate::units::{app_of, installed, valid_id};
 use nix::sys::inotify::{AddWatchFlags, InitFlags, Inotify, WatchDescriptor};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde_json::{json, Map, Value};
@@ -56,6 +56,7 @@ pub struct Engine {
     prev_place: HashMap<(String, String, u16), u64>,
     rate: HashMap<String, (f64, f64)>, // app → (up/s, down/s); "" = everything
     spark: VecDeque<u64>,
+    missing: HashSet<String>, // apps without their menu entry at the last check
     pub last: Instant,
     born: u128,
     services: Vec<String>,
@@ -113,11 +114,12 @@ impl Engine {
         nft::load(&nft::base()).map_err(|e| format!("nftables refused PLUG's table: {e}"))?;
         let mut e = Engine {
             state, db, names: Names::default(), units: BTreeMap::new(), have: BTreeSet::new(), key: HashMap::new(), once: BTreeSet::new(),
-            prev: HashMap::new(), prev_place: HashMap::new(), rate: HashMap::new(), spark: VecDeque::from(vec![0; 60]), last: Instant::now(),
+            prev: HashMap::new(), prev_place: HashMap::new(), rate: HashMap::new(), spark: VecDeque::from(vec![0; 60]), missing: HashSet::new(), last: Instant::now(),
             born: SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos(), services: config(),
             ino: Inotify::init(InitFlags::IN_NONBLOCK | InitFlags::IN_CLOEXEC)?, watched: HashMap::new(),
         };
         e.scan(false);
+        e.look_for_uninstalled();
         Ok(e)
     }
 
@@ -244,21 +246,38 @@ impl Engine {
         }
         self.units = units;
         self.have = all;
-        let (time, mut new) = (now(), false);
+        let (time, mut new) = (now(), vec![]);
         for (app, is_app) in running {
             let a = self.state.app(&app);
             if a.seen.is_none() {
                 a.seen = Some(time);
                 a.service |= !is_app;
-                new = true;
+                new.push(app);
             }
         }
-        if new {
+        if !new.is_empty() {
+            let found = installed().0; // note the menu entry right away, so that uninstalling is noticed later
+            for app in new {
+                self.state.app(&app).entry = found.get(&app).copied();
+            }
             if let Err(e) = self.state.save() {
                 eprintln!("state.json: {e}");
             }
         }
         true
+    }
+
+    /// at the start, ten minutes later, then every hour
+    pub fn look_for_uninstalled(&mut self) {
+        let (found, users) = installed();
+        let running: HashSet<&str> = self.units.values().map(|u| u.app.as_str()).collect();
+        let (missing, changed) = self.state.uninstalled(now(), &found, &users, &running, &self.missing);
+        self.missing = missing;
+        if changed {
+            if let Err(e) = self.state.save() {
+                eprintln!("state.json: {e}");
+            }
+        }
     }
 
     // ---- counting -------------------------------------------------------------------------------------------------
@@ -402,7 +421,7 @@ impl Engine {
         }
         let ids: BTreeSet<&str> = run.keys().copied().chain(sums.keys().map(String::as_str))
             .chain(self.state.apps.iter().filter(|(_, a)| a.seen.is_some() || a.mode.as_deref() != Some("online")).map(|(i, _)| i.as_str()))
-            .filter(|i| *i != "_system").collect();
+            .filter(|i| run.contains_key(i) || self.state.apps.get(*i).is_some_and(|a| a.gone.is_none())).collect(); // uninstalled: only in the totals
         let (mut apps, mut waiting) = (Map::new(), vec![]);
         for a in &ids {
             let st = self.state.apps.get(*a).cloned().unwrap_or_default();
@@ -441,7 +460,7 @@ impl Engine {
                 Ok(json!({"app": r.get::<_, String>(0)?, "host": if host.is_empty() { ip } else { host }, "port": r.get::<_, i64>(3)?,
                     "first": r.get::<_, i64>(4)?, "blocked": r.get::<_, bool>(5)?}))
             })?.collect::<Result<_, _>>()?;
-        let quiet: Vec<&String> = self.state.apps.iter().filter(|(i, a)| a.allowed && !ids.contains(i.as_str())).map(|x| x.0).collect();
+        let quiet: Vec<&String> = self.state.apps.iter().filter(|(i, a)| a.allowed && a.gone.is_none() && !ids.contains(i.as_str())).map(|x| x.0).collect();
         let all = self.rate.get("").copied().unwrap_or_default();
         let sum = |i: usize| sums.values().map(|v| v[i]).sum::<i64>();
         let mut out = json!({"engine": "plug", "paused": self.state.paused, "rate": {"up": all.0.round() as i64, "down": all.1.round() as i64},

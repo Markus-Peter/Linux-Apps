@@ -1,6 +1,6 @@
 //! systemd unit name → app id, and the apps installed on this computer.
 use nix::unistd::{Uid, User};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
 use std::os::unix::fs::OpenOptionsExt;
@@ -54,26 +54,40 @@ pub fn valid_id(i: &str) -> bool {
     !i.is_empty() && i.chars().count() < 200 && i.chars().all(|c| c.is_alphanumeric() || "_.+@:- ".contains(c))
 }
 
-/// Every app installed right now, {menu entry: the other name it may run under}. Some apps move into a unit of their
+/// Whose menu an app is in: 0 = the system's, else the user's id. A user's menu can only be read while he is logged in.
+pub type Owner = u32;
+
+/// Every app installed right now, {name: owner}, and the users who are logged in. An app counts under its menu entry's
+/// name and under the other name it may run under. Some apps move into a unit of their
 /// own name after the start (Claude Desktop: avola-claude-desktop → com.anthropic.Claude); the menu entry knows
 /// that name (StartupWMClass).
-pub fn installed() -> BTreeMap<String, String> {
-    let mut dirs: Vec<String> = ["/usr/share/applications", "/usr/local/share/applications", "/etc/xdg/autostart",
-        "/var/lib/flatpak/exports/share/applications"].map(String::from).to_vec();
+pub fn installed() -> (BTreeMap<String, Owner>, BTreeSet<Owner>) {
+    let mut users = BTreeSet::new();
+    let mut dirs: Vec<(Owner, String)> = ["/usr/share/applications", "/usr/local/share/applications", "/etc/xdg/autostart",
+        "/var/lib/flatpak/exports/share/applications"].map(|d| (0, d.to_string())).to_vec();
     for e in fs::read_dir("/run/user").into_iter().flatten().flatten() {
-        let uid = e.file_name().to_str().and_then(|n| n.parse().ok());
+        let uid: Option<u32> = e.file_name().to_str().and_then(|n| n.parse().ok()).filter(|u| *u != 0);
         if let Some(u) = uid.and_then(|u| User::from_uid(Uid::from_raw(u)).ok().flatten()) {
             let home = u.dir.to_string_lossy().into_owned();
+            // the home folder itself is not there (not mounted yet): say nothing about this user's apps
+            if !Path::new(&home).is_dir() {
+                continue;
+            }
+            users.insert(u.uid.as_raw());
             for d in [".local/share/applications", ".config/autostart", ".local/share/flatpak/exports/share/applications"] {
-                dirs.push(format!("{home}/{d}"));
+                dirs.push((u.uid.as_raw(), format!("{home}/{d}")));
             }
         }
     }
     let mut out = BTreeMap::new();
-    for d in dirs {
-        walk(Path::new(&d), "", 0, &mut out);
+    for (owner, d) in dirs {
+        let mut found = BTreeMap::new();
+        walk(Path::new(&d), "", 0, &mut found);
+        for name in found.into_iter().flat_map(|(id, other)| [id, other]).filter(|n| !n.is_empty()) {
+            out.entry(name).or_insert(owner); // the system comes first
+        }
     }
-    out
+    (out, users)
 }
 
 fn walk(dir: &Path, prefix: &str, depth: u8, out: &mut BTreeMap<String, String>) {

@@ -227,7 +227,9 @@ fn work(mut s: Service, signals: &SignalFd) -> Res<()> {
     eprintln!("PLUG engine runs, {} units", s.engine.count());
 
     let beat = Duration::from_secs(2);
-    let (mut next, mut tidy) = (Instant::now() + beat, Instant::now());
+    let hour = Duration::from_secs(3600);
+    let (mut next, mut tidy) = (Instant::now() + beat, Instant::now() + hour);
+    let mut look = Instant::now() + Duration::from_secs(600);
     loop {
         let left = next.saturating_duration_since(Instant::now()).as_millis().min(2000) as u16;
         let (bus, units, quit) = {
@@ -269,8 +271,12 @@ fn work(mut s: Service, signals: &SignalFd) -> Res<()> {
                     eprintln!("counting: {e}");
                 }
             }
-            if tidy.elapsed() > Duration::from_secs(3600) {
-                tidy = Instant::now();
+            if Instant::now() >= look {
+                look = Instant::now() + hour;
+                s.engine.look_for_uninstalled();
+            }
+            if Instant::now() >= tidy {
+                tidy = Instant::now() + hour;
                 if let Err(e) = s.engine.tidy() {
                     eprintln!("tidying: {e}");
                 }

@@ -66,6 +66,9 @@ Nothing here is installed by an image.**
   and switches them as one app. The same goes for helpers such as `org.kde.discover.notifier`.
 - Cut: refused at once (TCP reset / ICMP), local network too; programs on this computer (127.0.0.1) still reachable.
 - A unit without a rule yet is held for the milliseconds until it has one, so a new app cannot slip out.
+- An app that is uninstalled leaves the list, and a day later PLUG forgets its permission and every other choice: installed
+  again, it has to ask (Markus 2026-12-24). The day protects apps that are only missing for a moment, e.g. during an update.
+  What it sent stays in the totals. An app without a menu entry of its own is never treated as uninstalled.
 - When the engine stops or crashes, its table goes away and every app is online.
 
 **What it can not do**

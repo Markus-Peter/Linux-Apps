@@ -57,7 +57,7 @@ os.makedirs("/usr/local/share/applications", exist_ok=True); sh("mount -t tmpfs 
 open("/usr/local/share/applications/org.known.App.desktop", "w").write("[Desktop Entry]\nName=Known\n")
 D = "/usr/local/share/applications/"
 open(D + "vendor-claude.desktop", "w").write("[Desktop Entry]\nName=Claude\nIcon=claude\nStartupWMClass=com.vendor.Claude\n")   # runs under another name
-open(D + "org.shop.desktop", "w").write("[Desktop Entry]\nName=Shop\n"); open(D + "org.shop.notifier.desktop", "w").write("[Desktop Entry]\nName=Shop\nNoDisplay=true\n")
+open(D + "org.leaving.App.desktop", "w").write("[Desktop Entry]\nName=Leaving\n"); open(D + "org.shop.desktop", "w").write("[Desktop Entry]\nName=Shop\n"); open(D + "org.shop.notifier.desktop", "w").write("[Desktop Entry]\nName=Shop\nNoDisplay=true\n")
 FW = "table inet other { chain c { type filter hook output priority 0; counter; }; }"
 sh(f"nft '{FW}'")
 
@@ -155,6 +155,7 @@ try:
     check("stamp: same while nothing happens, new after a change", s1 == s2 != s3, (s1, s2, s3))
     r = subprocess.run("busctl --address=unix:path=" + T + "/bus --timeout=5 call io.github.markuspeter.Plug1 /io/github/markuspeter/Plug1 io.github.markuspeter.Plug1 Stamp", shell=True, capture_output=True, text=True)
     check("… readable the way the widget does it", s1 in r.stdout or len(r.stdout) > 18, r)
+    check("the app that will leave is online", ok(run("app-org.leaving.App@1.service", get("203.0.113.9")))); time.sleep(1.6)
     # the command app-plug against the live engine
     cli = lambda *a: subprocess.run([sys.executable, HERE + "/../bin/app-plug", *a], capture_output=True, text=True)
     s = json.loads(cli("status", "--json", "--app", "org.known.App").stdout); a = [x for c in s["categories"] for x in c.get("apps", []) if x["id"] == "org.known.App"]
@@ -182,6 +183,14 @@ try:
     d.send_signal(signal.SIGTERM); d.wait(5)
     check("stopped: table gone, app online again", "inet plug" not in sh("nft list tables") and ok(run(KN, get("203.0.113.9"))))
     check("app-plug says when PLUG is off", "PLUG is off" in cli("status").stdout and json.loads(cli("status", "--json").stdout)["off"])
+    # uninstalling: gone from the list at once, the permission after a day (engine/src/state.rs tests the waiting)
+    sf = T + "/state/state.json"; st = json.load(open(sf)); check("menu entries are noted", st["apps"]["org.leaving.App"]["entry"] == 0 and "entry" not in st["apps"]["org.new.App"], st["apps"]["org.leaving.App"])
+    os.unlink(D + "org.leaving.App.desktop"); L = "app-org.leaving.App@1.service"; os.rmdir(f"{SL}/{L}")
+    d = engine(); s = status(); check("an uninstalled app leaves the list, the others stay", "org.leaving.App" not in s["apps"] and "org.leaving.App" not in s["quiet"] and "org.known.App" in s["apps"], list(s["apps"]))
+    d.send_signal(signal.SIGTERM); d.wait(5); st = json.load(open(sf)); a = st["apps"]["org.leaving.App"]; check("… and keeps its permission for a day", a["allowed"] and a["gone"] > 0, a)
+    st["apps"].pop("org.leaving.App"); json.dump(st, open(sf, "w")); open(D + "org.leaving.App.desktop", "w").write("[Desktop Entry]\nName=Leaving\n")   # what the engine does after the day
+    d = engine(); check("installed again: has to ask", not ok(run(L, get("203.0.113.9")))); s = status(); check("… and waits for an answer", "org.leaving.App" in [w["id"] for w in s["waiting"]], s["waiting"])
+    d.send_signal(signal.SIGTERM); d.wait(5)
     open(T + "/cache", "w").write("a.example IN CNAME net.example\nb.example IN CNAME net.example\nnet.example IN A 203.0.113.9\n")
     d = engine(); run("app-org.shop@1.service", get("203.0.113.9")); h = {p["host"] for p in status("org.shop")["detail"]["places"] if p["port"] == 80 and not p["blocked"]}
     check("a name saved earlier does not hide the other candidates", h == {"a.example / b.example / wrong.example"}, h)
