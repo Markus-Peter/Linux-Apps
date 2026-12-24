@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PLUG\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-24 22:45+0100\n"
+"Last-Translator: Avola OS\n"
+"Language-Team: Avola OS\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:69
+msgid "PLUG – every category"
+msgstr "PLUG – 所有类别"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Click again to plug everything back in"
+msgstr "再点一次，全部重新接上"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Plug everything back in"
+msgstr "全部重新接上"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Unplug everything"
+msgstr "全部拔下"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:117
+msgid "%1 – %2 of %3 plugged in"
+msgstr "%1 – 已接入 %2/%3"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:76
+msgid "PLUG is off: every app is online and nothing is counted."
+msgstr "PLUG 已关闭：所有应用都在线，不做任何统计。"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:83
+msgid ""
+"Switched on, the apps you have now stay online. An app installed later has to ask before it goes online. "
+"What each app sends is counted on this computer only."
+msgstr "开启后，现有的应用保持在线。之后安装的应用联网前必须先询问。每个应用发送的数据只在本机统计。"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:85
+msgid "Switch PLUG on"
+msgstr "开启 PLUG"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:128 plasmoid/org.avola.plug/contents/ui/main.qml:128
+msgid "%1 of %2 apps plugged in"
+msgstr "已接入 %1/%2 个应用"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:129
+msgid "1 waits for you"
+msgid_plural "%1 wait for you"
+msgstr[0] "%1 个在等待你的决定"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:151
+msgid "All categories"
+msgstr "所有类别"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:174
+msgid "WAITS FOR YOU"
+msgstr "等待你的决定"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:185
+msgid "<b>%1</b> wants to go online for the first time: %2, port %3"
+msgstr "<b>%1</b> 首次请求联网：%2，端口 %3"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:194
+msgid "Allow"
+msgstr "允许"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:195
+msgid "Once"
+msgstr "仅一次"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:196
+msgid "Block"
+msgstr "阻止"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:228
+msgid "%1 of %2"
+msgstr "%1/%2"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Click again"
+msgstr "再点一次"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Partly plugged"
+msgstr "部分接入"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Plugged"
+msgstr "已接入"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242 plasmoid/org.avola.plug/contents/ui/Panel.qml:333
+msgid "Unplugged"
+msgstr "已拔下"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+msgid "Click to unplug all of %1"
+msgstr "点击拔下“%1”中的全部应用"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+msgid "Click twice to plug all of %1 back in"
+msgstr "点击两次，重新接上“%1”中的全部应用"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:264
+msgid "Open PLUG"
+msgstr "打开 PLUG"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "This computer has no Bluetooth adapter"
+msgstr "此电脑没有蓝牙适配器"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "Off"
+msgstr "关"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "Connected over Bluetooth"
+msgstr "已通过蓝牙连接"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+msgid "Not connected"
+msgstr "未连接"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+msgid "Listening – an app is using it"
+msgstr "正在收音，有应用在使用"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279 plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+msgid "Muted"
+msgstr "已静音"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+msgid "On, no app is using it"
+msgstr "已开启，没有应用在使用"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+msgid "On · 1 device connected"
+msgid_plural "On · %1 devices connected"
+msgstr[0] "已开启 · 已连接 %1 台设备"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+msgid "On, nothing connected"
+msgstr "已开启，未连接设备"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:330
+msgid "Click again to plug it back in"
+msgstr "再点一次，重新接上"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:331
+msgid "New – has to ask before it goes online"
+msgstr "新应用，联网前必须询问"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:332
+msgid "Unplugged · tried once today"
+msgid_plural "Unplugged · tried %1 times today"
+msgstr[0] "已拔下 · 今天尝试了 %1 次"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:334
+msgid "Local network only"
+msgstr "仅本地网络"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:335
+msgid "↑ %1  ↓ %2 today"
+msgstr "今天 ↑ %1  ↓ %2"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:336
+msgid "Nothing sent today"
+msgstr "今天没有发送"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:349
+msgid "Plugged – click to unplug %1"
+msgstr "已接入，点击拔下 %1"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:350
+msgid "Unplugged – click twice to plug %1 back in"
+msgstr "已拔下，点击两次重新接上 %1"
+
+#: plasmoid/org.avola.plug/contents/ui/Pin.qml:41
+msgid "Stays open – click to let it close again"
+msgstr "保持打开，点击后恢复自动关闭"
+
+#: plasmoid/org.avola.plug/contents/ui/Pin.qml:41
+msgid "Keep open"
+msgstr "保持打开"
+
+#: plasmoid/org.avola.plug/contents/ui/Sub.qml:52
+msgid "Show this part"
+msgstr "显示此部分"
+
+#: plasmoid/org.avola.plug/contents/ui/Sub.qml:52
+msgid "Fold this part away"
+msgstr "折叠此部分"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "AI"
+msgstr "AI"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Web browsers"
+msgstr "网页浏览器"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Office"
+msgstr "办公"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Mail and chat"
+msgstr "邮件和聊天"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "System"
+msgstr "系统"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Games"
+msgstr "游戏"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Other apps"
+msgstr "其他应用"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Devices"
+msgstr "设备"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:50
+msgid "PLUG's service does not answer"
+msgstr "PLUG 的服务没有响应"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:56
+msgid "Not allowed – nothing was changed."
+msgstr "未获允许，没有任何更改。"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:57
+msgid "PLUG was not switched on."
+msgstr "PLUG 没有开启。"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:58
+msgid "PLUG was not switched off."
+msgstr "PLUG 没有关闭。"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:126
+msgid "Switched off – every app is online"
+msgstr "已关闭，所有应用都在线"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:127
+msgid "Every app is unplugged"
+msgstr "所有应用都已拔下"

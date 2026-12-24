@@ -1,0 +1,417 @@
+#!/usr/bin/python3
+# app-plug – PLUG's command: what the widget, the window and you in a terminal use. Runs as you, never as root;
+# every change goes to the engine (plugd) over the system bus, and polkit decides there.
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+BUS = "io.github.markuspeter.Plug1"
+PATH = "/io/github/markuspeter/Plug1"
+UNIT = "app-plug.service"
+HOME = os.path.expanduser("~")
+CONF = os.environ.get("XDG_CONFIG_HOME", HOME + "/.config") + "/app-plug"
+
+HELP = """PLUG – Pause Lovely Uplinks Globally
+
+  app-plug on | off                      switch PLUG on or off (admin password)
+  app-plug status [--json] [--range today|7d|30d] [--app ID]
+  app-plug app ID unplug                 cut its connection
+  app-plug app ID plug                   let it back in
+  app-plug app ID mode plugged|lan|unplugged
+  app-plug category NAME unplug|plug     ai, web, office, mail, system, games, other
+  app-plug category NAME add ID          put an app into a category
+  app-plug all unplug|plug               every app at once
+  app-plug answer ID allow|once|block    an app that wants to go online for the first time (admin password)
+  app-plug device ID on|off              Bluetooth, a Bluetooth device, a microphone
+"""
+
+
+def die(text, code=1):
+    print(text, file=sys.stderr)
+    raise SystemExit(code)
+
+
+# ---- the engine ---------------------------------------------------------------------------------------------
+def engine(method, sig=None, *args, off_ok=False):
+    from gi.repository import Gio, GLib
+    try:
+        r = Gio.bus_get_sync(Gio.BusType.SYSTEM).call_sync(BUS, PATH, BUS, method, GLib.Variant(sig, args) if sig else None, None,
+                                                           Gio.DBusCallFlags.NO_AUTO_START, 600000, None)
+        r = r.unpack()
+        return r[0] if r else None
+    except GLib.Error as e:
+        name = Gio.DBusError.get_remote_error(e) or ""
+        if name.endswith("ServiceUnknown") or name.endswith("NameHasNoOwner"):
+            if off_ok:
+                return None
+            die("PLUG is off. Switch it on with: app-plug on")
+        if name.endswith("NotAllowed"):
+            die("Not allowed – nothing was changed.")
+        die(re.sub(r"^GDBus\.Error:\S+: ", "", e.message))
+
+
+# ---- the apps on this computer: name, icon, category ----------------------------------------------------------
+AI = ("ollama", "lmstudio", "lm-studio", "lm_studio", "openwebui", "open-webui", "claude", "chatgpt", "codex", "gpt4all", "jan.", "ai.jan",
+      "alpaca", "anythingllm", "comfyui", "n8n", "opencode", "openclaw", "hermes", "perplexity", "gemini", "copilot", "speechnote", "mistral", "deepseek", "grok")
+CATS = [("web", {"WebBrowser"}), ("mail", {"Email", "InstantMessaging", "Chat", "IRCClient", "VideoConference", "Telephony", "ContactManagement"}),
+        ("games", {"Game"}), ("office", {"Office", "WordProcessor", "Spreadsheet", "Presentation"}),
+        ("system", {"System", "Settings", "PackageManager", "FileManager", "TerminalEmulator", "Monitor"})]
+ORDER = ["ai", "web", "office", "mail", "system", "games", "other"]
+
+
+def app_dirs():
+    d = [os.environ.get("XDG_DATA_HOME", HOME + "/.local/share")]
+    d += os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":")
+    d += [HOME + "/.local/share/flatpak/exports/share", "/var/lib/flatpak/exports/share"]
+    return [x for x in dict.fromkeys(p.rstrip("/") for p in d) if x]
+
+
+def desktop_files():
+    lang = (os.environ.get("LANGUAGE", "").split(":")[0] or os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG", "")).split(".")[0]
+    dirs = [d + "/applications" for d in app_dirs()]
+    stamp = [lang] + [[d, os.stat(d).st_mtime] for d in dirs if os.path.isdir(d)]
+    cache = os.environ.get("XDG_RUNTIME_DIR", "") + "/app-plug-apps.json"
+    try:
+        c = json.load(open(cache))
+        if c["stamp"] == stamp:
+            return c["apps"]
+    except (OSError, ValueError, KeyError):
+        pass
+    out = {}
+    for d in dirs:
+        for root, _, files in os.walk(d):
+            rel = os.path.relpath(root, d)
+            pre = "" if rel == "." else rel.replace("/", "-") + "-"
+            for f in files:
+                i = pre + f[:-8]
+                if not f.endswith(".desktop") or i in out:
+                    continue
+                v = {}
+                try:
+                    for line in open(os.path.join(root, f), encoding="utf-8", errors="replace"):
+                        if line.startswith("[") and v is not None and line.strip() != "[Desktop Entry]":
+                            break
+                        k, eq, x = line.partition("=")
+                        if eq:
+                            v[k.strip()] = x.strip()
+                except OSError:
+                    continue
+                out[i] = {"name": v.get(f"Name[{lang}]") or v.get(f"Name[{lang.split('_')[0]}]") or v.get("Name", i), "icon": v.get("Icon", ""),
+                          "cats": [c for c in v.get("Categories", "").split(";") if c], "hidden": "true" in (v.get("NoDisplay"), v.get("Hidden")),
+                          "wm": v.get("StartupWMClass", "")}
+    if cache.startswith("/"):
+        try:
+            with open(cache + ".new", "w") as f:
+                json.dump({"stamp": stamp, "apps": out}, f)
+            os.replace(cache + ".new", cache)
+        except OSError:
+            pass
+    return out
+
+
+def describe(i, files):
+    """the menu entry of an app id: exact, else by the window name or the last part (firefox ↔ org.mozilla.firefox).
+    "id" is the entry it belongs to: avola-claude-desktop and com.anthropic.Claude are one app, one row."""
+    e, at = files.get(i), i
+    if e and e["hidden"]:                                        # a helper of an app: org.kde.discover.notifier
+        up = next((k for k, v in files.items() if not v["hidden"] and i.startswith(k + ".")), None)
+        e, at = (files[up], up) if up else (e, i)
+    if not e:
+        low = i.lower()
+        tail = low.split(".")[-1]
+        for k, v in sorted(files.items(), key=lambda x: x[1]["hidden"]):
+            kl = k.lower()
+            if kl == low or v["wm"].lower() == low or (len(tail) > 3 and (kl == tail or kl.split(".")[-1] == low)):
+                e, at = v, k
+                break
+    return {**e, "id": at} if e else {"id": i, "name": i.split(".")[-1] if i.count(".") >= 2 else i, "icon": "", "cats": [], "hidden": True, "wm": ""}
+
+
+def service_name(i):
+    """a background service without a menu entry: the description it gives itself"""
+    d = out(["systemctl", "--user", "show", "-P", "Description", "--", i + ".service"]).strip()
+    if d.startswith(i):
+        return ""
+    if len(d) > 40:                                              # a whole sentence: only its main part
+        d = d.split(": ", 1)[-1]                                 # "Avola OS: update apps …" is not Avola OS itself
+        d = d[:1].upper() + d[1:]
+        d = re.split(r" [–—(-]|[:;.,] ", d)[0].rstrip(".")
+    return d if len(d) <= 40 else d[:40].rsplit(" ", 1)[0] + " …"
+
+
+def members(i, raw, files):
+    """every id of the engine that belongs to the same app as i"""
+    at = describe(i, files)["id"]
+    return [x for x in [*raw["apps"], *raw["quiet"]] if x == i or describe(x, files)["id"] == at] or [i]
+
+
+def switch(ids, how, raw):
+    """only names that were allowed before; a new one is held anyway and has to ask by itself"""
+    known = [x for x in ids if x in raw["quiet"] or raw["apps"].get(x, {}).get("allowed")]
+    if known or ids:
+        engine("SetMode", "(ass)", known or ids, how)
+
+
+def own_categories():
+    try:
+        return json.load(open(CONF + "/categories.json"))
+    except (OSError, ValueError):
+        return {}
+
+
+def category(i, e, own):
+    if own.get(i) in ORDER:
+        return own[i]
+    low = (i + " " + e["name"]).lower()
+    if any(a in low for a in AI):
+        return "ai"
+    return next((c for c, s in CATS if s & set(e["cats"])), "other")
+
+
+def icon_path(icon):
+    if icon.startswith("/"):
+        return icon if os.path.isfile(icon) else ""
+    if not icon:
+        return ""
+    for d in app_dirs():
+        for s in ("scalable/apps/%s.svg", "128x128/apps/%s.png", "256x256/apps/%s.png", "64x64/apps/%s.png", "48x48/apps/%s.png"):
+            p = f"{d}/icons/hicolor/{s % icon}"
+            if os.path.isfile(p):
+                return p
+        for x in ("svg", "png"):
+            if os.path.isfile(f"{d}/pixmaps/{icon}.{x}"):
+                return f"{d}/pixmaps/{icon}.{x}"
+    return ""
+
+
+# ---- devices: KDE's own switches (BlueZ, PipeWire), only flipped here --------------------------------------------
+def out(argv, t=3):
+    try:
+        r = subprocess.run(argv, text=True, capture_output=True, timeout=t)
+        return r.stdout if r.returncode == 0 else ""
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def bluez():
+    if not os.path.isdir("/sys/class/bluetooth") or not os.listdir("/sys/class/bluetooth"):
+        return None                                              # no adapter: do not even ask, BlueZ would hang
+    try:
+        return json.loads(out(["busctl", "--json=short", "call", "org.bluez", "/", "org.freedesktop.DBus.ObjectManager", "GetManagedObjects"]))["data"][0]
+    except (ValueError, KeyError, IndexError):
+        return None
+
+
+def mics():
+    try:
+        nodes = json.loads(out(["pw-dump"]))
+    except ValueError:
+        return []
+    res = []
+    for n in nodes:
+        p = n.get("info", {}).get("props", {}) if n.get("type", "").endswith(":Node") else {}
+        if p.get("media.class") == "Audio/Source":
+            res.append({"id": f"mic-{n['id']}", "name": p.get("node.description") or p.get("node.name", ""), "icon": "audio-input-microphone",
+                        "on": "MUTED" not in out(["wpctl", "get-volume", str(n["id"])]),
+                        "note": "listening" if n["info"].get("state") == "running" else "quiet"})
+    return res
+
+
+def devices():
+    items = []
+    b = bluez()
+    if b is None:
+        items.append({"id": "bluetooth", "name": "Bluetooth", "icon": "network-bluetooth", "on": False, "switchable": False, "note": "no-adapter"})
+    else:
+        powered = any(o.get("org.bluez.Adapter1", {}).get("Powered", {}).get("data") for o in b.values())
+        devs = [(p, o["org.bluez.Device1"]) for p, o in b.items() if "org.bluez.Device1" in o]
+        items.append({"id": "bluetooth", "name": "Bluetooth", "icon": "network-bluetooth", "on": powered, "note": "on" if powered else "off",
+                      "n": sum(bool(d.get("Connected", {}).get("data")) for _, d in devs)})
+        for p, d in devs:
+            if powered and d.get("Paired", {}).get("data"):
+                c = bool(d.get("Connected", {}).get("data"))
+                items.append({"id": "bt-" + p.rsplit("/", 1)[1], "name": d.get("Alias", {}).get("data", ""), "icon": d.get("Icon", {}).get("data", "bluetooth"),
+                              "on": c, "note": "connected" if c else "not-connected"})
+    return items + mics()
+
+
+def device(i, on):
+    if i == "bluetooth":
+        for p, o in (bluez() or {}).items():
+            if "org.bluez.Adapter1" in o:
+                subprocess.run(["busctl", "set-property", "org.bluez", p, "org.bluez.Adapter1", "Powered", "b", str(on).lower()], check=True)
+    elif re.fullmatch(r"bt-dev_[0-9A-F_]+", i):
+        p = next((p for p in bluez() or {} if p.endswith("/" + i[3:])), None) or die("unknown device")
+        subprocess.run(["busctl", "call", "org.bluez", p, "org.bluez.Device1", "Connect" if on else "Disconnect"], check=True)
+    elif re.fullmatch(r"mic-\d+", i):
+        subprocess.run(["wpctl", "set-mute", i[4:], "0" if on else "1"], check=True)
+    else:
+        die("unknown device")
+
+
+# ---- status -------------------------------------------------------------------------------------------------------
+def look():
+    import tomllib
+    for p in ("/etc/app-plug/config.toml", "/usr/share/app-plug/config.toml"):
+        try:
+            l = tomllib.load(open(p, "rb")).get("look")
+        except (OSError, ValueError):
+            continue
+        if l:
+            n = l.get("roundness_default", 100)
+            try:
+                m = re.search(rf"^{re.escape(l['roundness_key'])}=(\d+)", open(os.path.expanduser(l["roundness_file"])).read(), re.M)
+                n = int(m[1]) if m else n
+            except (OSError, KeyError):
+                pass
+            return {"roundness": max(0, min(100, n))}
+    return None
+
+
+def negative():
+    """KDE's red for warnings, for the second click in the window; other desktops: none, the window has its own"""
+    try:
+        t = open(os.environ.get("XDG_CONFIG_HOME", HOME + "/.config") + "/kdeglobals", encoding="utf-8", errors="replace").read()
+        m = re.search(r"^\[Colors:Window\]\n(?:(?!\[).*\n)*?ForegroundNegative=(\d+),(\d+),(\d+)", t, re.M)
+        return "#%02x%02x%02x" % tuple(min(255, int(x)) for x in m.groups()) if m else ""
+    except OSError:
+        return ""
+
+
+def status(rng="today", app="", light=False):
+    raw = engine("Status", "(ss)", rng, "", off_ok=True)
+    s = {"off": True, "paused": False, "rate": {"up": 0, "down": 0}, "spark": [], "apps": {}, "waiting": [], "hours": {}, "feed": [],
+         "totals": {"up": 0, "down": 0, "blocked": 0}} if raw is None else json.loads(raw)
+    files, own, cats, names, rows = desktop_files(), own_categories(), {}, {}, {}
+    if app and raw is not None:
+        s["detail"] = detail(rng, [x for x in members(app, s, files) if x in s["apps"]])
+    s.pop("quiet", None)
+    for i, a in s.pop("apps").items():
+        e = describe(i, files)
+        if e["id"] == "io.github.markuspeter.Plug":              # PLUG's own window never goes online
+            continue
+        names[i] = e["name"]
+        # helpers of the desktop (portals, daemons) only when they send something or are cut
+        if (not a["app"] or e["hidden"]) and not (a["up"] or a["down"] or a["blocked"] or a["mode"] in ("paused", "lan")):
+            continue
+        cat = category(e["id"], e, own)
+        if not a["app"] and not e["icon"]:                       # a background service without a menu entry
+            names[i] = e["name"] = service_name(i) or e["name"]
+            e["icon"], cat = "applications-system", own.get(i) or ("system" if cat == "other" else cat)
+        row = {
+            "id": e["id"], "name": e["name"], "icon": e["icon"] or "application-x-executable", "iconPath": icon_path(e["icon"]),
+            "on": a["mode"] in ("online", "lan") or a["once"], "mode": a["mode"], "asks": a["mode"] == "new" and not a["once"], "running": a["running"], "allowed": a["allowed"],
+            "up": a["up"], "down": a["down"], "lan": a["lanup"] + a["landown"], "blocked": a["blocked"], "conns": a["conns"], "rate": a["rate"]}
+        one = rows.get(e["id"])
+        if not one:
+            rows[e["id"]] = row
+            cats.setdefault(cat, []).append(row)
+            continue
+        if (row["allowed"], row["up"] + row["down"]) > (one["allowed"], one["up"] + one["down"]):   # the busier name decides
+            one["mode"] = row["mode"]
+        if row["allowed"] == one["allowed"]:
+            one["on"] = one["on"] or row["on"]
+        elif row["allowed"]:
+            one["on"] = row["on"]
+        one.update(asks=one["asks"] and row["asks"], running=one["running"] or row["running"], allowed=one["allowed"] or row["allowed"],
+                   rate=[x + y for x, y in zip(one["rate"], row["rate"])], **{k: one[k] + row[k] for k in ("up", "down", "lan", "blocked", "conns")})
+    s["categories"] = [{"id": c, "glyph": c, "apps": sorted(cats[c], key=lambda a: (-a["up"] - a["down"], a["name"].lower()))} for c in ORDER if c in cats]
+    s["categories"].append({"id": "devices", "glyph": "devices", "devices": True, "items": [] if light else devices()})
+    for w in s["waiting"]:
+        e = describe(w["id"], files)
+        w.update(name=e["name"], row=e["id"], icon=e["icon"] or "application-x-executable", category=category(e["id"], e, own))
+    h = s.pop("hours")
+    top = sorted((a for a in h if a != "_system" and sum(h[a])), key=lambda a: -sum(h[a]))[:3]
+    rest = [sum(h[a][i] for a in h if a not in top) for i in range(24)]
+    s["hourly"] = {"series": [{"id": a, "name": names.get(a) or describe(a, files)["name"], "values": h[a]} for a in top] + ([{"id": "other", "name": "Other", "values": rest}] if any(rest) else [])}
+    for f in s["feed"]:
+        f.update(id=f["app"], app=names.get(f["app"]) or describe(f["app"], files)["name"], time=time.strftime("%H:%M", time.localtime(f["first"])),
+                 result="blocked" if f["blocked"] else "allowed")
+    s["look"], s["negative"] = look(), negative()
+    return s
+
+
+def detail(rng, ids):
+    """one app in detail; an app that runs under two names is added up"""
+    ds = [json.loads(engine("Status", "(ss)", rng, i))["detail"] for i in ids]
+    if not ds:
+        return {"days": [], "units": [], "places": []}
+    sums = {}
+    for p in (p for d in ds for p in d["places"]):
+        o = sums.setdefault((p["host"], p["port"], p["blocked"]), {**p, "up": 0, "down": 0, "conns": 0})
+        o.update(up=o["up"] + p["up"], down=o["down"] + p["down"], conns=o["conns"] + p["conns"], last=max(o["last"], p["last"]))
+    return {"days": [[x[0][0], sum(v for _, v in x)] for x in zip(*(d["days"] for d in ds))], "units": [u for d in ds for u in d["units"]],
+            "places": sorted(sums.values(), key=lambda p: (p["blocked"], -p["up"], -p["conns"]))}
+
+
+def human(n):
+    for u in ("B", "KB", "MB", "GB"):
+        if n < 1000 or u == "GB":
+            return f"{n:.0f} {u}" if u == "B" or n >= 100 else f"{n:.1f} {u}"
+        n /= 1000
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help", "help"):
+        return print(HELP, end="")
+    cmd, a = a[0], a[1:]
+    if cmd == "status":
+        o = {a[i]: a[i + 1] for i in range(len(a) - 1) if a[i] in ("--range", "--app")}
+        s = status(o.get("--range", "today"), o.get("--app", ""), "--light" in a)
+        if "--json" in a:
+            return print(json.dumps(s, ensure_ascii=False))
+        if s.get("off"):
+            return print("PLUG is off. Switch it on with: app-plug on")
+        print("Everything is unplugged." if s["paused"] else "PLUG is on.", f"Sent {human(s['totals']['up'])}, received {human(s['totals']['down'])}.")
+        for w in s["waiting"]:
+            print(f"  WAITS     {w['name']} ({w['id']}) wants to reach {w['host']}, port {w['port']}")
+        for c in s["categories"]:
+            for x in c.get("apps", []):
+                print(f"  {'plugged' if x['on'] and not s['paused'] else 'new' if x['asks'] else 'unplugged':9} {x['name'][:28]:28} {c['id']:7} ↑ {human(x['up']):>8}  ↓ {human(x['down']):>8}  {x['id']}")
+    elif cmd in ("on", "off") and not a:
+        r = subprocess.run(["pkexec", "/usr/bin/systemctl", "enable" if cmd == "on" else "disable", "--now", UNIT]).returncode
+        raise SystemExit(r and die("PLUG was not switched " + cmd + "."))
+    elif cmd == "app" and len(a) == 2 and a[1] in ("plug", "unplug"):
+        raw = json.loads(engine("Status", "(ss)", "today", ""))
+        switch(members(a[0], raw, desktop_files()), "paused" if a[1] == "unplug" else "plug", raw)
+    elif cmd == "app" and len(a) == 3 and a[1] == "mode":
+        raw = json.loads(engine("Status", "(ss)", "today", ""))
+        switch(members(a[0], raw, desktop_files()), {"plugged": "online", "unplugged": "paused"}.get(a[2], a[2]), raw)
+    elif cmd == "category" and len(a) == 2 and a[0] in ORDER and a[1] in ("plug", "unplug"):
+        rows = {x["id"] for c in status(light=True)["categories"] if c["id"] == a[0] for x in c.get("apps", []) if x["allowed"]}
+        raw, files = json.loads(engine("Status", "(ss)", "today", "")), desktop_files()
+        if rows:
+            switch([i for i in [*raw["apps"], *raw["quiet"]] if describe(i, files)["id"] in rows], "paused" if a[1] == "unplug" else "plug", raw)
+    elif cmd == "category" and len(a) == 3 and a[0] in ORDER and a[1] == "add":
+        own = own_categories()
+        own[a[2]] = a[0]
+        os.makedirs(CONF, exist_ok=True)
+        with open(CONF + "/categories.json", "w") as f:
+            json.dump(own, f, indent=1, sort_keys=True)
+    elif cmd == "all" and a in (["unplug"], ["plug"]):
+        engine("SetAll", "(b)", a[0] == "unplug")
+    elif cmd == "answer" and len(a) == 2 and a[1] in ("allow", "once", "block"):
+        raw = json.loads(engine("Status", "(ss)", "today", ""))
+        ask = [i for i in members(a[0], raw, desktop_files()) if raw["apps"].get(i, {}).get("mode") == "new"]
+        for i in [a[0]] if a[0] in ask or not ask else ask:
+            engine("Answer", "(ss)", i, a[1])
+    elif cmd == "device" and len(a) == 2 and a[1] in ("on", "off"):
+        device(a[0], a[1] == "on")
+    elif cmd == "window":
+        exe = next((p for p in (HOME + "/.local/libexec/app-plug/window", "/usr/libexec/app-plug/window") if os.access(p, os.X_OK)), None)
+        os.environ["PATH"] = os.path.dirname(os.path.realpath(__file__)) + ":" + os.environ.get("PATH", "/usr/bin")
+        os.execv(exe, [exe, *a]) if exe else die("The PLUG window is not installed yet.")
+    else:
+        die(HELP, 2)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except subprocess.CalledProcessError as e:
+        die(str(e))
+    except BrokenPipeError:
+        pass

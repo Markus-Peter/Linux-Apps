@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=PLUG
+GenericName=Network per App
+GenericName[de]=Netzwerk pro App
+GenericName[fr]=Réseau par application
+GenericName[es]=Red por aplicación
+GenericName[it]=Rete per app
+GenericName[pt_BR]=Rede por aplicativo
+GenericName[ru]=Сеть по приложениям
+GenericName[hi]=हर ऐप का नेटवर्क
+GenericName[zh_CN]=按应用管理网络
+Comment=Pause Lovely Uplinks Globally: see what each app sends, plug and unplug it
+Comment[de]=Pause Lovely Uplinks Globally: sehen, was jede App sendet, sie ein- und ausstecken
+Comment[fr]=Pause Lovely Uplinks Globally: voir ce que chaque application envoie, la brancher et la débrancher
+Comment[es]=Pause Lovely Uplinks Globally: ver lo que envía cada aplicación, conectarla y desconectarla
+Comment[it]=Pause Lovely Uplinks Globally: vedere cosa invia ogni app, collegarla e scollegarla
+Comment[pt_BR]=Pause Lovely Uplinks Globally: ver o que cada aplicativo envia, conectar e desconectar
+Comment[ru]=Pause Lovely Uplinks Globally: смотреть, что отправляет каждое приложение, подключать и отключать его
+Comment[hi]=Pause Lovely Uplinks Globally: देखें कि हर ऐप क्या भेजता है, उसे जोड़ें और अलग करें
+Comment[zh_CN]=Pause Lovely Uplinks Globally: 查看每个应用发送了什么，接入或拔下它
+Exec=app-plug window
+Icon=io.github.markuspeter.Plug
+Categories=Network;Monitor;
+Keywords=network;firewall;traffic;privacy;internet;
+StartupWMClass=io.github.markuspeter.Plug
+StartupNotify=true

@@ -10,6 +10,9 @@ image builds (Avola OS KDE, formerly Gladsheim = Fedora Atomic KDE, Atomic Hyprl
 - **Colours** come from the desktop's colour scheme, never hard-coded.
 - **Security:** anything that changes the system goes through polkit and asks for the admin
   password every time (`auth_admin`, nothing remembered). Never add "allow without asking" rules.
+  **One exception, for PLUG only** (`app-plug`, Markus 2026-12-24): cutting an app off is one click without a password;
+  letting an app, a category or everything back in is two clicks (red, then done) without a password; an app that was
+  never allowed before needs the admin password every time.
 - Each app keeps its own README (what, how to install, config, status) up to date.
 - Working rules: explain before pushing, push only after Markus's OK; ask before every build;
   test in a VM first (no 3D acceleration); give a time estimate before long jobs.

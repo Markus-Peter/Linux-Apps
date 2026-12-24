@@ -1,0 +1,259 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PLUG\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-24 22:45+0100\n"
+"Last-Translator: Avola OS\n"
+"Language-Team: Avola OS\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:69
+msgid "PLUG – every category"
+msgstr "PLUG – सभी श्रेणियाँ"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Click again to plug everything back in"
+msgstr "सब कुछ फिर से जोड़ने के लिए दोबारा क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Plug everything back in"
+msgstr "सब कुछ फिर से जोड़ें"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
+msgid "Unplug everything"
+msgstr "सब कुछ अलग करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:117
+msgid "%1 – %2 of %3 plugged in"
+msgstr "%1 – %3 में से %2 जुड़े"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:76
+msgid "PLUG is off: every app is online and nothing is counted."
+msgstr "PLUG बंद है: हर ऐप ऑनलाइन है और कुछ भी गिना नहीं जाता।"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:83
+msgid ""
+"Switched on, the apps you have now stay online. An app installed later has to ask before it goes online. "
+"What each app sends is counted on this computer only."
+msgstr ""
+"चालू करने पर आपके मौजूदा ऐप ऑनलाइन रहते हैं। बाद में इंस्टॉल किए गए ऐप को ऑनलाइन जाने से पहले पूछना होगा। हर"
+" ऐप क्या भेजता है, यह केवल इसी कंप्यूटर पर गिना जाता है।"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:85
+msgid "Switch PLUG on"
+msgstr "PLUG चालू करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:128 plasmoid/org.avola.plug/contents/ui/main.qml:128
+msgid "%1 of %2 apps plugged in"
+msgstr "%2 में से %1 ऐप जुड़े"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:129
+msgid "1 waits for you"
+msgid_plural "%1 wait for you"
+msgstr[0] "%1 आपकी प्रतीक्षा में"
+msgstr[1] "%1 आपकी प्रतीक्षा में"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:151
+msgid "All categories"
+msgstr "सभी श्रेणियाँ"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:174
+msgid "WAITS FOR YOU"
+msgstr "आपकी प्रतीक्षा में"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:185
+msgid "<b>%1</b> wants to go online for the first time: %2, port %3"
+msgstr "<b>%1</b> पहली बार ऑनलाइन जाना चाहता है: %2, पोर्ट %3"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:194
+msgid "Allow"
+msgstr "अनुमति दें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:195
+msgid "Once"
+msgstr "एक बार"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:196
+msgid "Block"
+msgstr "रोकें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:228
+msgid "%1 of %2"
+msgstr "%2 में से %1"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Click again"
+msgstr "दोबारा क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Partly plugged"
+msgstr "आंशिक रूप से जुड़ा"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+msgid "Plugged"
+msgstr "जुड़ा"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242 plasmoid/org.avola.plug/contents/ui/Panel.qml:333
+msgid "Unplugged"
+msgstr "अलग"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+msgid "Click to unplug all of %1"
+msgstr "%1 के सभी ऐप अलग करने के लिए क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+msgid "Click twice to plug all of %1 back in"
+msgstr "%1 के सभी ऐप फिर से जोड़ने के लिए दो बार क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:264
+msgid "Open PLUG"
+msgstr "PLUG खोलें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "This computer has no Bluetooth adapter"
+msgstr "इस कंप्यूटर में ब्लूटूथ अडैप्टर नहीं है"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "Off"
+msgstr "बंद"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+msgid "Connected over Bluetooth"
+msgstr "ब्लूटूथ से कनेक्टेड"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+msgid "Not connected"
+msgstr "कनेक्ट नहीं है"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+msgid "Listening – an app is using it"
+msgstr "सुन रहा है – कोई ऐप इसे इस्तेमाल कर रहा है"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279 plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+msgid "Muted"
+msgstr "म्यूट"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+msgid "On, no app is using it"
+msgstr "चालू, कोई ऐप इस्तेमाल नहीं कर रहा"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+msgid "On · 1 device connected"
+msgid_plural "On · %1 devices connected"
+msgstr[0] "चालू · %1 डिवाइस कनेक्टेड"
+msgstr[1] "चालू · %1 डिवाइस कनेक्टेड"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+msgid "On, nothing connected"
+msgstr "चालू, कुछ कनेक्ट नहीं"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:330
+msgid "Click again to plug it back in"
+msgstr "फिर से जोड़ने के लिए दोबारा क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:331
+msgid "New – has to ask before it goes online"
+msgstr "नया – ऑनलाइन जाने से पहले पूछना होगा"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:332
+msgid "Unplugged · tried once today"
+msgid_plural "Unplugged · tried %1 times today"
+msgstr[0] "अलग · आज %1 प्रयास"
+msgstr[1] "अलग · आज %1 प्रयास"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:334
+msgid "Local network only"
+msgstr "केवल स्थानीय नेटवर्क"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:335
+msgid "↑ %1  ↓ %2 today"
+msgstr "↑ %1  ↓ %2 आज"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:336
+msgid "Nothing sent today"
+msgstr "आज कुछ नहीं भेजा"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:349
+msgid "Plugged – click to unplug %1"
+msgstr "जुड़ा – %1 को अलग करने के लिए क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:350
+msgid "Unplugged – click twice to plug %1 back in"
+msgstr "अलग – %1 को फिर से जोड़ने के लिए दो बार क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Pin.qml:41
+msgid "Stays open – click to let it close again"
+msgstr "खुला रहता है – फिर से बंद होने देने के लिए क्लिक करें"
+
+#: plasmoid/org.avola.plug/contents/ui/Pin.qml:41
+msgid "Keep open"
+msgstr "खुला रखें"
+
+#: plasmoid/org.avola.plug/contents/ui/Sub.qml:52
+msgid "Show this part"
+msgstr "यह भाग दिखाएँ"
+
+#: plasmoid/org.avola.plug/contents/ui/Sub.qml:52
+msgid "Fold this part away"
+msgstr "यह भाग समेटें"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "AI"
+msgstr "एआई"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Web browsers"
+msgstr "वेब ब्राउज़र"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Office"
+msgstr "ऑफ़िस"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "Mail and chat"
+msgstr "मेल और चैट"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+msgid "System"
+msgstr "सिस्टम"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Games"
+msgstr "गेम"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Other apps"
+msgstr "अन्य ऐप"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+msgid "Devices"
+msgstr "डिवाइस"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:50
+msgid "PLUG's service does not answer"
+msgstr "PLUG की सेवा जवाब नहीं दे रही"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:56
+msgid "Not allowed – nothing was changed."
+msgstr "अनुमति नहीं मिली – कुछ नहीं बदला।"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:57
+msgid "PLUG was not switched on."
+msgstr "PLUG चालू नहीं हुआ।"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:58
+msgid "PLUG was not switched off."
+msgstr "PLUG बंद नहीं हुआ।"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:126
+msgid "Switched off – every app is online"
+msgstr "बंद – हर ऐप ऑनलाइन है"
+
+#: plasmoid/org.avola.plug/contents/ui/main.qml:127
+msgid "Every app is unplugged"
+msgstr "सभी ऐप अलग हैं"

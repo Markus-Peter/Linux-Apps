@@ -83,4 +83,15 @@ Item {{
 '''
 for rel in ("../qml/PlugMark.qml", "../plasmoid/org.avola.plug/contents/ui/PlugMark.qml"):
     open(os.path.join(HERE, rel), "w").write(qml)
-print("PlugMark.qml written (2 copies)")
+
+# the app icon: the same drawing, cable ripping out, in Avola's gold (an icon file cannot follow the desktop's colours)
+INK, GOLD, GROUND = "#E9E9EC", "#E6C15A", "#1E1F24"
+f = lambda k, c: f'<path d="{P[k]}" fill="{c}"/>'
+l = lambda k, c, w: f'<path d="{P[k]}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+svg = "\n".join(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" width="128" height="128">',
+    f'<circle cx="27" cy="27" r="25" fill="{GROUND}"/><circle cx="27" cy="27" r="25" fill="{GOLD}" fill-opacity=".14" stroke="{GOLD}" stroke-width="1.8"/>',
+    f("head", INK), l("tunerLines", INK, .48), f("tunerBtns", INK), f("posts", GROUND), f("nut", GOLD), f("body", GOLD), f("neck", INK),
+    f("pickups", GROUND), f("covers", INK), f("bridge", GROUND), f("knobs", GROUND), f("jackPlate", GROUND),
+    l("cableRipping", INK, 1.76), f("plugRipping", INK), l("sparks", INK, 1.23), "</svg>\n"])
+open(os.path.join(HERE, "../data/io.github.markuspeter.Plug.svg"), "w").write(svg)
+print("PlugMark.qml written (2 copies), icon written")

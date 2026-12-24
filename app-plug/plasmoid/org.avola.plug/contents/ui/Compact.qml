@@ -40,7 +40,7 @@ Item {
             width: c.tile * 0.82; height: width
             small: true
             mode: c.app.paused ? "unplugged" : "plugged"
-            accent: c.app.paused ? c.tint(c.ink, 0.6) : c.acc
+            accent: c.app.paused || c.app.off ? c.tint(c.ink, 0.6) : c.acc
             ink: c.ink; ground: Kirigami.Theme.backgroundColor
         }
         Rectangle {                                  // an app waits for an answer
@@ -71,16 +71,18 @@ Item {
                 anchors.fill: parent
                 anchors.margins: 1
                 mode: c.app.paused ? "unplugged" : "plugged"
-                accent: c.app.paused ? c.tint(c.ink, 0.6) : c.acc
+                accent: c.app.paused || c.app.off ? c.tint(c.ink, 0.6) : c.acc
                 ink: c.ink; ground: Kirigami.Theme.backgroundColor
             }
         }
-        // pause everything (lit while paused: a click plugs everything back in)
+        // unplug everything (lit while unplugged: a click plugs everything back in)
         Tile {
+            visible: !c.app.off
             lit: c.app.paused
+            armed: c.app.armed === "all"
             border: true
             onClicked: c.app.setAll(!c.app.paused)
-            label: c.app.paused ? i18n("Plug everything back in") : i18n("Pause everything")
+            label: c.app.armed === "all" ? i18n("Click again to plug everything back in") : c.app.paused ? i18n("Plug everything back in") : i18n("Unplug everything")
             Shape {
                 anchors.centerIn: parent
                 width: 24; height: 24
@@ -112,7 +114,7 @@ Item {
                 Tile {
                     lit: c.app.expanded && c.app.focusCat === cat.id
                     onClicked: c.app.openCategory(cat.id)
-                    label: cat.devices ? cat.name : i18n("%1 – %2 of %3 online", cat.name, on, total)
+                    label: cat.devices ? cat.name : i18n("%1 – %2 of %3 plugged in", cat.name, on, total)
                     CategoryGlyph {
                         anchors.centerIn: parent
                         width: c.tile * 0.5; height: width
@@ -160,6 +162,7 @@ Item {
         id: t
         property bool lit: false
         property bool border: false
+        property bool armed: false                   // waits for its second click: red, as Avola's power buttons
         property string label
         signal clicked()
         default property alias content: inner.data
@@ -169,9 +172,9 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: Math.min(width, height) / 2 * c.app.round
-            color: t.lit ? c.tint(c.acc, 0.32) : c.tint(c.ink, hover.hovered ? 0.12 : 0.06)
+            color: t.armed ? c.tint(Kirigami.Theme.negativeTextColor, 0.55) : t.lit ? c.tint(c.acc, 0.32) : c.tint(c.ink, hover.hovered ? 0.12 : 0.06)
             border.width: 1
-            border.color: t.lit || t.border ? c.acc : c.tint(c.ink, 0.14)
+            border.color: t.armed ? Kirigami.Theme.negativeTextColor : t.lit || t.border ? c.acc : c.tint(c.ink, 0.14)
         }
         Item { id: inner; anchors.fill: parent }
         HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }

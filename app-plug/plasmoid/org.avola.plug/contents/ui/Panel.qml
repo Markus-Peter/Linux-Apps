@@ -65,8 +65,29 @@ Item {
             Pin { app: panel.a }
         }
 
+        // ---- switched off: what PLUG does, and the button to switch it on -------------------------
+        ColumnLayout {
+            visible: panel.a.off
+            Layout.fillWidth: true
+            spacing: panel.sp * 1.5
+            PlasmaComponents.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                text: i18n("PLUG is off: every app is online and nothing is counted.")
+            }
+            PlasmaComponents.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                opacity: 0.7
+                font: Kirigami.Theme.smallFont
+                text: i18n("Switched on, the apps you have now stay online. An app installed later has to ask before it goes online. What each app sends is counted on this computer only.")
+            }
+            Pill { Layout.fillWidth: true; accent: true; text: i18n("Switch PLUG on"); onClicked: panel.a.switchOn() }
+        }
+
         // ---- what goes out now, and Pause everything ---------------------------------------------
         RowLayout {
+            visible: !panel.a.off
             Layout.fillWidth: true
             spacing: panel.sp * 2
             Spark {
@@ -91,17 +112,20 @@ Item {
                 }
             }
         }
-        PillButton {
+        ArmPill {
+            visible: !panel.a.off
             Layout.fillWidth: true
-            accent: panel.a.paused
-            text: panel.a.paused ? i18n("Plug everything back in") : i18n("Pause everything")
+            accent: panel.a.paused && !armed
+            armed: panel.a.armed === "all"
+            text: armed ? i18n("Click again to plug everything back in") : panel.a.paused ? i18n("Plug everything back in") : i18n("Unplug everything")
             onClicked: panel.a.setAll(!panel.a.paused)
         }
         PlasmaComponents.Label {
+            visible: !panel.a.off
             Layout.fillWidth: true
             readonly property int on: panel.a.cats.reduce((n, c) => n + panel.a.onlineCount(c), 0)
             readonly property int all: panel.a.cats.reduce((n, c) => n + (c.apps ? c.apps.length : 0), 0)
-            text: i18n("%1 of %2 apps online", on, all)
+            text: i18n("%1 of %2 apps plugged in", on, all)
                   + (panel.a.waiting.length ? " · " + i18np("1 waits for you", "%1 wait for you", panel.a.waiting.length) : "")
             font: Kirigami.Theme.smallFont
             opacity: 0.7
@@ -123,7 +147,7 @@ Item {
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
             }
-            PillButton {
+            Pill {
                 text: i18n("All categories")
                 font: Kirigami.Theme.smallFont
                 onClicked: panel.a.focusCat = ""
@@ -167,9 +191,9 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 3
-                        PillButton { Layout.fillWidth: true; accent: true; text: i18n("Allow"); onClicked: panel.a.answer(modelData.id, "allow") }
-                        PillButton { Layout.fillWidth: true; text: i18n("Once"); onClicked: panel.a.answer(modelData.id, "once") }
-                        PillButton { Layout.fillWidth: true; text: i18n("Block"); onClicked: panel.a.answer(modelData.id, "block") }
+                        Pill { Layout.fillWidth: true; accent: true; text: i18n("Allow"); onClicked: panel.a.answer(modelData.id, "allow") }
+                        Pill { Layout.fillWidth: true; text: i18n("Once"); onClicked: panel.a.answer(modelData.id, "once") }
+                        Pill { Layout.fillWidth: true; text: i18n("Block"); onClicked: panel.a.answer(modelData.id, "block") }
                     }
                 }
             }
@@ -195,12 +219,31 @@ Item {
                         readonly property var cat: modelData
                         Layout.fillWidth: true
                         spacing: panel.sp * 0.75
-                        Sub {
-                            visible: a.focusCat === ""
-                            text: catCol.cat.devices ? catCol.cat.name
-                                  : catCol.cat.name + " · " + i18n("%1 of %2", a.onlineCount(catCol.cat), catCol.cat.apps.length)
-                            fold: catCol.cat.id
-                            panel: a
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: panel.sp
+                            Sub {
+                                visible: a.focusCat === ""
+                                text: catCol.cat.devices ? catCol.cat.name
+                                      : catCol.cat.name + " · " + i18n("%1 of %2", a.onlineCount(catCol.cat), catCol.cat.apps.length)
+                                fold: catCol.cat.id
+                                panel: a
+                            }
+                            Item { visible: panel.a.focusCat !== ""; Layout.fillWidth: true }
+                            // the whole category. It shows the state, like the guitars; one click unplugs, two clicks plug back in
+                            ArmPill {
+                                id: catSwitch
+                                readonly property bool on: !catCol.cat.devices && panel.a.onlineCount(catCol.cat) > 0
+                                visible: !catCol.cat.devices && !panel.a.paused && (catCol.cat.apps || []).some(x => x.allowed)
+                                armed: panel.a.armed === "cat:" + catCol.cat.id
+                                readonly property bool partly: on && (catCol.cat.apps || []).some(x => x.allowed && !x.on)
+                                accent: on && !partly && !armed
+                                font: Kirigami.Theme.smallFont
+                                text: armed ? i18n("Click again") : partly ? i18n("Partly plugged") : on ? i18n("Plugged") : i18n("Unplugged")
+                                PlasmaComponents.ToolTip.visible: hovered
+                                PlasmaComponents.ToolTip.text: on ? i18n("Click to unplug all of %1", catCol.cat.name) : i18n("Click twice to plug all of %1 back in", catCol.cat.name)
+                                onClicked: panel.a.setCategory(catCol.cat.id, !on)
+                            }
                         }
                         Repeater {
                             model: panel.a.focusCat !== "" || !panel.a.isFolded(catCol.cat.id) ? (catCol.cat.apps || []) : []
@@ -216,7 +259,7 @@ Item {
         }
 
         // ---- bottom: the window, and the message line ---------------------------------------------------
-        PillButton {
+        Pill {
             Layout.fillWidth: true
             text: i18n("Open PLUG")
             icon.name: "window-new"
@@ -231,11 +274,40 @@ Item {
         }
     }
 
+    function note(i) {
+        return ({ "no-adapter": i18n("This computer has no Bluetooth adapter"), "off": i18n("Off"), "connected": i18n("Connected over Bluetooth"),
+                  "not-connected": i18n("Not connected"), "listening": i.on ? i18n("Listening – an app is using it") : i18n("Muted"),
+                  "quiet": i.on ? i18n("On, no app is using it") : i18n("Muted"),
+                  "on": i.n ? i18np("On · 1 device connected", "On · %1 devices connected", i.n) : i18n("On, nothing connected") })[i.note] || "";
+    }
+
+    // the menu's button with room for round ends (Plasma's own margins are too tight for them)
+    component Pill: PillButton {
+        leftPadding: panel.gu * 0.7; rightPadding: panel.gu * 0.7
+        topPadding: panel.sp * 1.25; bottomPadding: panel.sp * 1.25
+    }
+
+    // a pill that can wait for its second click: red, as Avola's power buttons
+    component ArmPill: Pill {
+        id: ap
+        property bool armed: false
+        Rectangle {
+            anchors.fill: parent
+            z: -1
+            visible: ap.armed
+            radius: Math.min(width, height) / 2 * ap.round
+            color: panel.tint(Kirigami.Theme.negativeTextColor, 0.55)
+            border.width: 1
+            border.color: Kirigami.Theme.negativeTextColor
+        }
+    }
+
     // one app: its icon, name, today's traffic, the guitar switch
     component AppRow: Rectangle {
         id: r
         property var item
         readonly property bool on: item.on && !panel.a.paused
+        readonly property bool armed: panel.a.armed === "app:" + item.id
         Layout.fillWidth: true
         implicitHeight: Math.max(panel.gu * 2.6, rc.implicitHeight + panel.sp * 2)
         radius: Kirigami.Units.cornerRadius * 1.5
@@ -255,7 +327,11 @@ Item {
                 PlasmaComponents.Label { Layout.fillWidth: true; text: r.item.name; elide: Text.ElideRight }
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
-                    text: r.item.note ? r.item.note
+                    text: r.armed ? i18n("Click again to plug it back in")
+                          : r.item.asks ? i18n("New – has to ask before it goes online")
+                          : !r.on && r.item.blocked ? i18np("Unplugged · tried once today", "Unplugged · tried %1 times today", r.item.blocked)
+                          : !r.on ? i18n("Unplugged")
+                          : r.item.mode === "lan" ? i18n("Local network only")
                           : (r.item.up || r.item.down) ? i18n("↑ %1  ↓ %2 today", panel.a.bytes(r.item.up), panel.a.bytes(r.item.down))
                           : i18n("Nothing sent today")
                     font: Kirigami.Theme.smallFont
@@ -268,15 +344,16 @@ Item {
                 Layout.preferredWidth: panel.gu * 2.2
                 Layout.preferredHeight: Layout.preferredWidth
                 padding: 3
-                onClicked: panel.a.setApp(r.item.id, !r.item.on)
-                PlasmaComponents.ToolTip.text: r.on ? i18n("Plugged in – click to pause %1", r.item.name)
-                                                    : i18n("Paused – click to plug %1 back in", r.item.name)
+                enabled: !panel.a.paused
+                onClicked: r.item.asks ? panel.a.answer(r.item.id, "allow") : panel.a.setApp(r.item.id, !r.item.on)
+                PlasmaComponents.ToolTip.text: r.on ? i18n("Plugged – click to unplug %1", r.item.name)
+                                                    : i18n("Unplugged – click twice to plug %1 back in", r.item.name)
                 PlasmaComponents.ToolTip.visible: hovered
                 background: Rectangle {
                     radius: width / 2 * Math.max(0.35, panel.a.round)
-                    color: r.on ? panel.tint(panel.acc, sw.down ? 0.5 : 0.22) : panel.tint(panel.ink, sw.hovered ? 0.12 : 0.06)
+                    color: r.armed ? panel.tint(Kirigami.Theme.negativeTextColor, 0.55) : r.on ? panel.tint(panel.acc, sw.down ? 0.5 : 0.22) : panel.tint(panel.ink, sw.hovered ? 0.12 : 0.06)
                     border.width: 1
-                    border.color: r.on ? panel.acc : panel.tint(panel.ink, 0.3)
+                    border.color: r.armed ? Kirigami.Theme.negativeTextColor : r.on ? panel.acc : panel.tint(panel.ink, 0.3)
                 }
                 contentItem: PlugMark {
                     small: true
@@ -309,7 +386,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 0
                 PlasmaComponents.Label { Layout.fillWidth: true; text: d.item.name; elide: Text.ElideRight }
-                PlasmaComponents.Label { Layout.fillWidth: true; text: d.item.note || ""; font: Kirigami.Theme.smallFont; opacity: 0.65; elide: Text.ElideRight }
+                PlasmaComponents.Label { Layout.fillWidth: true; text: panel.note(d.item); font: Kirigami.Theme.smallFont; opacity: 0.65; elide: Text.ElideRight }
             }
             PlasmaComponents.Switch {
                 visible: d.item.switchable !== false

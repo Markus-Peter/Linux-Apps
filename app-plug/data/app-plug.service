@@ -1,0 +1,33 @@
+[Unit]
+Description=PLUG – per-app network control and counting
+Documentation=https://github.com/Markus-Peter/Linux-Apps/tree/main/app-plug
+# before anybody logs in, so an app that is cut stays cut from its first packet
+After=dbus.service polkit.service firewalld.service
+Before=systemd-user-sessions.service
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 -I /usr/libexec/app-plug/plugd
+# also after a crash: PLUG's table goes away, nothing stays blocked by accident
+ExecStopPost=/usr/bin/python3 -I /usr/libexec/app-plug/plugd --stop
+Restart=on-failure
+RestartSec=1
+WatchdogSec=60
+StateDirectory=app-plug
+StateDirectoryMode=0700
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- PLUG (Markus 2026-12-24, an exception from "the admin password every time", for PLUG only):
+     cut  – stricter: one click, no password.
+     plug – an app that was allowed before goes back online: two clicks in the interface, no password.
+     allow – an app that was never allowed: the admin password every time, nothing remembered.
+     Only the person sitting at the computer (allow_active); everybody else needs the admin password. -->
+<policyconfig>
+  <vendor>PLUG</vendor>
+  <vendor_url>https://github.com/Markus-Peter/Linux-Apps</vendor_url>
+  <action id="io.github.markuspeter.Plug.cut">
+    <description>Cut an app off the network</description>
+    <message>Cutting an app off the network needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+  <action id="io.github.markuspeter.Plug.plug">
+    <description>Let an app back online that was allowed before</description>
+    <message>Letting an app back online needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+  <action id="io.github.markuspeter.Plug.allow">
+    <description>Allow an app online for the first time</description>
+    <message>An app wants to go online for the first time. Allowing it needs the administrator password.</message>
+    <message xml:lang="de">Eine App möchte zum ersten Mal online gehen. Um sie zu erlauben, ist das Administratorpasswort nötig.</message>
+    <message xml:lang="fr">Une application veut aller en ligne pour la première fois. L'autoriser demande le mot de passe administrateur.</message>
+    <message xml:lang="es">Una aplicación quiere conectarse por primera vez. Para permitirlo se necesita la contraseña de administrador.</message>
+    <message xml:lang="it">Un'app vuole andare online per la prima volta. Per consentirlo serve la password di amministratore.</message>
+    <message xml:lang="pt_BR">Um aplicativo quer ficar online pela primeira vez. Para permitir, é necessária a senha de administrador.</message>
+    <message xml:lang="ru">Приложение впервые хочет выйти в сеть. Чтобы разрешить это, нужен пароль администратора.</message>
+    <message xml:lang="hi">एक ऐप पहली बार ऑनलाइन जाना चाहता है। अनुमति देने के लिए व्यवस्थापक पासवर्ड चाहिए।</message>
+    <message xml:lang="zh_CN">有应用首次请求联网。允许它需要管理员密码。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="io.github.markuspeter.Plug.status">
+    <description>See which app sends how much, and where to</description>
+    <message>Seeing the network traffic of the apps needs administrator rights.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

@@ -1,0 +1,10 @@
+# PLUG – what a build may set (installed as /usr/share/app-plug/config.toml; /etc/app-plug/config.toml wins)
+
+[look]                                   # optional: take the button roundness from the desktop (Avola's slider)
+roundness_file    = "~/.local/state/avola/bar-buttons"
+roundness_key     = "radius"
+roundness_default = 100
+
+[engine]
+# system services that count as apps, besides ollama.service
+services = []
