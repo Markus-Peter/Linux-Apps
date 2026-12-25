@@ -694,7 +694,6 @@
 "The best-known AI image maker": "Le générateur d'images IA le plus connu",
 "The best-known desktop app for local AI models.": "L'app de bureau la plus connue pour les modèles d'IA locaux.",
 "The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover.": "Le propre fichier Flatpak du développeur sur GitHub (la publication la plus récente), vérifié avec le SHA-256 du fichier fourni par GitHub, puis installé comme Flatpak – son environnement d'exécution vient de Flathub. PTLA cherche une nouvelle publication une fois par jour. Tourne dans un bac à sable, se retire à tout moment dans PTLA-portal ou Discover.",
-"The dropbox launcher is not in this image": "Le lanceur Dropbox n'est pas dans cette image",
 "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).": "Le moteur qu'utilisent la plupart des apps d'IA locales : télécharge et fait tourner des modèles ouverts (Llama, Mistral, DeepSeek, Qwen …).",
 "The full app – offline downloads (Premium), media keys, plays to other devices.": "L'app complète – téléchargements hors ligne (Premium), touches multimédia, lecture sur d'autres appareils.",
 "The most capable local image tool; huge community.": "L'outil d'images local le plus capable ; immense communauté.",
@@ -823,6 +822,5 @@
 "★ Recommended": "★ Recommandé",
 "No internet connection, or the server can't be reached. Try again when you are online.": "Pas de connexion Internet, ou le serveur est injoignable. Réessayez une fois en ligne.",
 "Flathub is not set up yet – setting it up first": "Flathub n'est pas encore configuré – configuration d'abord",
-"Gear Lever could not be installed: {why}": "Gear Lever n'a pas pu être installé : {why}",
-"The Dropbox download did not finish. Check your internet connection and try again.": "Le téléchargement de Dropbox n'est pas allé au bout. Vérifiez votre connexion Internet et réessayez."
+"Gear Lever could not be installed: {why}": "Gear Lever n'a pas pu être installé : {why}"
 }

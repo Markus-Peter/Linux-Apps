@@ -120,12 +120,6 @@ Share files with nearby devices
 Sends files to nearby devices, like AirDrop.
 Works with Windows, Mac, Android, iPhone.
 Both devices must be on the same network.
-Dropbox's own app – syncs your Dropbox folder
-From Dropbox · official app
-Dropbox's own sync app.
-The official client; sync status and sharing right in Dolphin and Nautilus.
-Closed source; needs a Dropbox account.
-Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Installed together with the file manager integration: Dolphin's Dropbox plugin (sync status on files, share menu) and the Nautilus extension, plus the Dropbox folder in both sidebars.
 Syncthing with a tray icon
 Keeps folders in sync between your own devices.
 No cloud; your data stays with you.
@@ -792,29 +786,27 @@ Comes with the next Avola image (its home installer). Update the system, then it
 needs Avola's avola-brew
 needs Podman
 Flatpak is not installed
-The dropbox launcher is not in this image
-The Dropbox download did not finish. Check your internet connection and try again.
 not in the catalogue
-No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
 needs a terminal (Konsole)
-Gear Lever is missing – installing it first
 needs Homebrew first
+No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
+Gear Lever is missing – installing it first
 Gear Lever could not be installed: {why}
+not in this version of PTLA-portal
 Looking up the newest release of {repo}
 Checksum OK ({how}) · {version}
-not in this version of PTLA-portal
 already installed
 needs {app}, which did not install
-Getting {app} {version} from {site}
 Flatpak · {origin} · {who}
 for everyone
 only you
 Home install · version {version}
-Flatpak could not install the file
 Home install · Anthropic's installer
 In /home/linuxbrew
 Remove it with Homebrew's own uninstall script in a terminal
+Getting {app} {version} from {site}
 Web app · a menu entry
+Flatpak could not install the file
 updated from {old}
 npm: up to date
 update skipped: {reason}

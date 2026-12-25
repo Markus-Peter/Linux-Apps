@@ -695,7 +695,6 @@
 "The best-known AI image maker": "Самый известный ИИ-генератор изображений",
 "The best-known desktop app for local AI models.": "Самое известное настольное приложение для локальных моделей ИИ.",
 "The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover.": "Собственный файл Flatpak разработчика с GitHub (самый новый релиз), проверенный по SHA-256 файла от GitHub и затем установленный как Flatpak – его среда выполнения берётся с Flathub. PTLA раз в день ищет более новый релиз. Работает в песочнице, удаляется в любой момент в PTLA-portal или Discover.",
-"The dropbox launcher is not in this image": "Лаунчера Dropbox нет в этом образе",
 "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).": "Движок, которым пользуются большинство локальных ИИ-приложений: скачивает и запускает открытые модели (Llama, Mistral, DeepSeek, Qwen …).",
 "The full app – offline downloads (Premium), media keys, plays to other devices.": "Полное приложение – офлайн-загрузки (Premium), медиаклавиши, воспроизведение на других устройствах.",
 "The most capable local image tool; huge community.": "Самый мощный локальный инструмент для изображений; огромное сообщество.",
@@ -824,6 +823,5 @@
 "★ Recommended": "★ Рекомендуем",
 "No internet connection, or the server can't be reached. Try again when you are online.": "Нет подключения к интернету, или сервер недоступен. Повторите попытку, когда будете в сети.",
 "Flathub is not set up yet – setting it up first": "Flathub ещё не настроен – сначала настраиваем его",
-"Gear Lever could not be installed: {why}": "Не удалось установить Gear Lever: {why}",
-"The Dropbox download did not finish. Check your internet connection and try again.": "Загрузка Dropbox не завершилась. Проверьте подключение к интернету и повторите попытку."
+"Gear Lever could not be installed: {why}": "Не удалось установить Gear Lever: {why}"
 }

@@ -693,7 +693,6 @@
 "The best-known AI image maker": "El creador de imágenes con IA más conocido",
 "The best-known desktop app for local AI models.": "La app de escritorio más conocida para modelos de IA locales.",
 "The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover.": "El propio archivo Flatpak del desarrollador en GitHub (la versión más reciente), comprobado con el SHA-256 del archivo que da GitHub y luego instalado como Flatpak – su entorno de ejecución viene de Flathub. PTLA busca una versión nueva una vez al día. Funciona en un entorno aislado, se puede quitar cuando quieras en PTLA-portal o Discover.",
-"The dropbox launcher is not in this image": "El lanzador de Dropbox no está en esta imagen",
 "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).": "El motor que usan la mayoría de apps de IA locales: descarga y ejecuta modelos abiertos (Llama, Mistral, DeepSeek, Qwen …).",
 "The full app – offline downloads (Premium), media keys, plays to other devices.": "La app completa – descargas sin conexión (Premium), teclas multimedia, reproduce en otros dispositivos.",
 "The most capable local image tool; huge community.": "La herramienta de imágenes local más capaz; comunidad enorme.",
@@ -822,6 +821,5 @@
 "★ Recommended": "★ Recomendado",
 "No internet connection, or the server can't be reached. Try again when you are online.": "No hay conexión a Internet o no se puede acceder al servidor. Inténtalo de nuevo cuando estés en línea.",
 "Flathub is not set up yet – setting it up first": "Flathub aún no está configurado – se configura primero",
-"Gear Lever could not be installed: {why}": "No se pudo instalar Gear Lever: {why}",
-"The Dropbox download did not finish. Check your internet connection and try again.": "La descarga de Dropbox no terminó. Comprueba tu conexión a Internet e inténtalo de nuevo."
+"Gear Lever could not be installed: {why}": "No se pudo instalar Gear Lever: {why}"
 }

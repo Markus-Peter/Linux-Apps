@@ -488,23 +488,6 @@
      }
     },
     {
-     "name": "Dropbox",
-     "recommended": true,
-     "badge": "★ Recommended",
-     "summary": "Dropbox's own app – syncs your Dropbox folder",
-     "source": "From Dropbox · official app",
-     "hover": {
-      "what": "Dropbox's own sync app.",
-      "pro": "The official client; sync status and sharing right in Dolphin and Nautilus.",
-      "con": "Closed source; needs a Dropbox account.",
-      "how": "Dropbox's own app, downloaded from Dropbox into your home folder; it keeps itself up to date. Installed together with the file manager integration: Dolphin's Dropbox plugin (sync status on files, share menu) and the Nautilus extension, plus the Dropbox folder in both sidebars."
-     },
-     "installNote": "dropbox-official: 1) Dropbox's own download into ~/.dropbox-dist (the image's `dropbox` launcher from nautilus-dropbox), 2) Nautilus: the nautilus-dropbox extension (in the image) is active once the daemon runs, 3) Dolphin: switch on KDE's Dropbox plugin from dolphin-plugins (in the image) – Dolphin's own setting dolphinrc [VersionControl] enabledPlugins += Dropbox (KDE first: only switched, never replaced), 4) the Dropbox folder in both sidebars (as avola-user-setup does today). Removing undoes 3 and 4.",
-     "way": {
-      "method": "dropbox"
-     }
-    },
-    {
      "name": "SyncThingy (Syncthing)",
      "recommended": false,
      "badge": "",

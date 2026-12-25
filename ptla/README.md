@@ -41,7 +41,6 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 | `brew` | `brew install <formula>` | Ollama, Codex CLI, Gemini CLI, OpenCode |
 | `script` | the official installer | Claude Code: `curl -fsSL https://claude.ai/install.sh \| bash` |
 | `webapp` | a menu entry: own window in a Chromium-based Flatpak browser if one is installed, else the default browser | Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney |
-| `dropbox` | `dropbox start -i` (Dropbox's own download) + KDE's Dolphin Dropbox plugin switched on; the sidebar entries come from the image's `avola-user-setup` at the next login | Dropbox |
 | `image` | part of the image | Proton VPN (dx), fastfetch, wl-clipboard (since 45.20261222.0) |
 | `flatpak-bundle` | a developer's own `.flatpak` file – with `repo` the newest GitHub release, checked against GitHub's SHA-256 of the file (or `url` + pinned `sha256`), then `flatpak install --system --bundle` (runtime from Flathub); updated by the daily update (2026-12-22) | Subtitle Edit (not on Flathub) |
 
@@ -54,8 +53,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 - **Part of the image:** an `image` way may name its rpm (`package`); installed = its command or its rpm,
   shown as "Part of Avola ✓" (Proton VPN on dx).
 - **WinBoat:** Podman or Docker (dx has Docker CE now). Nothing in the list pulls ROCm (local AI uses Vulkan).
-- **Dropbox:** after `dropbox start -i` the image's original entry (`/usr/share/avola/dropbox/dropbox.desktop`)
-  is copied to `~/.local/share/applications/` – the menu entry shows at once.
+- **Dropbox** is no longer in PTLA (Markus 2026-12-25): it comes ready with the image, only the sign-in is left.
 - A home install the image's `avola-app` doesn't know yet reads "Comes with the next Avola image".
 
 ### Version 2 (2026-12-20 evening, Markus: "finish it") – every app installs
@@ -164,14 +162,12 @@ bird are not Firefox, Thunderbird or Brave).
   Software development, AI), then App icons, More apps, Review & install. Nothing is ticked by
   default; "★ Recommended" is only a badge. Every app has a hover card.
 - **Nothing is installed at first boot except Flathub and Gear Lever** (Markus 2026-12-20). What
-  used to come by itself is now in PTLA, marked **"★ Highly recommended"** (Dropbox: "★ Recommended"; first in its group,
+  used to come by itself is now in PTLA, marked **"★ Highly recommended"** (first in its group,
   accent-coloured badge), installed exactly the way it was before:
   Obsidian (Office, Flatpak), Visual Studio Code
   (Software development, `avola-app` home install), Homebrew (Software development, `avola-brew
   setup`), Claude Desktop (AI, `avola-app` home install), Claude Code (AI, Anthropic's official
-  installer into ~/.local/bin). **Dropbox** (Backup & sync) is only "★ Recommended"; it installs
-  Dropbox's own download together with the Dolphin plugin (KDE's setting switched on) and the Nautilus
-  extension, plus the sidebar entries. The **AI** group (Markus 2026-12-20) lists 26 apps by how much they are used: Claude Desktop,
+  installer into ~/.local/bin). The **AI** group (Markus 2026-12-20) lists 26 apps by how much they are used: Claude Desktop,
   Claude Code (★ Highly recommended), then for fairness the big competitors – ChatGPT (OpenAI's Linux rpm,
   home install), Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney (web apps: a
   menu entry that opens the site in its own window) – then Ollama and LM Studio (★ Recommended), Codex CLI,
@@ -225,7 +221,7 @@ bird are not Firefox, Thunderbird or Brave).
 `pages.json` format 2: per app `name`, `badge`, `summary`, `source`, `hover` (what, pro, con, how),
 optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps, by name), and `way`:
 `flatpak` (`id`), `home` (`id`), `brew-setup`, `brew` (`formula`), `script` (`url`, `check` | `path`,
-`env`, `remove`, `note`), `webapp` (`url`), `dropbox`, `image` (`command`, `package`), `appimage`
+`env`, `remove`, `note`), `webapp` (`url`), `image` (`command`, `package`), `appimage`
 (`repo` [+ `asset` regex] | `url` [+ `file`, `update_url`, `note`], `match`), `npm` (`package`,
 `args`, `check`, `note`), `quadlet` (`image`, `unit`, `ports`, `volumes`, `env`, `network`, `open`),
 `flatpak-bundle` (`id`, `repo` [+ `asset` regex] | `url` + `sha256` [+ `version`]).

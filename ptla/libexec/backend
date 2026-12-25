@@ -181,8 +181,6 @@ def state_of(a, have):
         installed = claude_code()
     elif m == "webapp":
         installed = slug(a["name"]) in have["web"]
-    elif m == "dropbox":
-        installed = (HOME / ".dropbox-dist").is_dir()
     elif m in ("appimage", "script", "npm", "quadlet") and not (m == "script" and w.get("check") == "claude"):
         installed = ways.installed_by_way(slug(a["name"]), w, have.get("gl"))
     elif m == "image":
@@ -296,42 +294,6 @@ def install_webapp(a, url):
     return 0, note
 
 
-def install_dropbox(key):
-    if not shutil.which("dropbox"):
-        say(key, "line", ways.T("The dropbox launcher is not in this image"))
-        return 1
-    # Two steps (Markus's laptop, 2026-12-25): "dropbox start -i" downloads AND starts Dropbox, which then kept PTLA's
-    # output open, so nothing after it was installed – and it reports success even when the download failed.
-    # "dropbox update" only downloads (Dropbox's own window, signature checked); PTLA then starts it by itself.
-    daemon = HOME / ".dropbox-dist/dropboxd"
-    if not os.access(daemon, os.X_OK):
-        code = stream(["dropbox", "update"], key)
-        if not os.access(daemon, os.X_OK):
-            if code == 0 or not ways.LAST.get(key):
-                ways.LAST[key] = ways.T("The Dropbox download did not finish. Check your internet connection and try again.")
-            return code or 1
-    # On Fedora Atomic /home is only a link to /var/home, and Dropbox then says "Your Dropbox folder is on a file system
-    # that is no longer supported" (Markus 2026-12-25) – it gets the real path of the home folder
-    code = 0 if ways.start_app("dropbox", str(daemon), env={"HOME": str(HOME.resolve())}) else 1
-    # the menu entry at once (the image hides Fedora's dropbox.desktop until Dropbox is installed;
-    # avola-user-setup would bring it back only at the next login)
-    src = Path("/usr/share/avola/dropbox/dropbox.desktop")
-    if code == 0 and src.is_file():
-        APPS.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, APPS / "dropbox.desktop")
-        sh("update-desktop-database", str(APPS))
-    # Dolphin: switch on KDE's own Dropbox plugin (dolphin-plugins) – only switched, KDE's setting
-    if shutil.which("kreadconfig6") and shutil.which("kwriteconfig6"):
-        cur = subprocess.run(["kreadconfig6", "--file", "dolphinrc", "--group", "VersionControl",
-                              "--key", "enabledPlugins"], capture_output=True, text=True).stdout.strip()
-        plugins = [x for x in cur.split(",") if x]
-        if "Dropbox" not in plugins:
-            plugins.append("Dropbox")
-            subprocess.run(["kwriteconfig6", "--file", "dolphinrc", "--group", "VersionControl",
-                            "--key", "enabledPlugins", ",".join(plugins)])
-    return code
-
-
 def install_one(key):
     a = find_app(key)
     if not a:
@@ -375,8 +337,6 @@ def install_one(key):
             return False
     elif m == "webapp":
         code, note = install_webapp(a, w["url"])
-    elif m == "dropbox":
-        code = install_dropbox(key)
     else:
         say(key, "failed", ways.T("not in this version of PTLA-portal"))
         return False

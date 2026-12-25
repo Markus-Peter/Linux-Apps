@@ -690,7 +690,6 @@
 "The best-known AI image maker": "最知名的 AI 图像生成工具",
 "The best-known desktop app for local AI models.": "最知名的本地 AI 模型桌面应用。",
 "The developer's own Flatpak file from GitHub (the newest release), checked against GitHub's SHA-256 of the file, then installed as a Flatpak – its runtime comes from Flathub. PTLA looks for a newer release once a day. Runs in a sandbox, removable any time in PTLA-portal or Discover.": "开发者自己在 GitHub 上发布的 Flatpak 文件（最新发布版），用 GitHub 提供的文件 SHA-256 核对后以 Flatpak 安装 – 运行时来自 Flathub。PTLA 每天检查一次新版本。在沙盒中运行，可随时在 PTLA-portal 或 Discover 中移除。",
-"The dropbox launcher is not in this image": "此映像中没有 Dropbox 启动器",
 "The engine most local AI apps use: downloads and runs open models (Llama, Mistral, DeepSeek, Qwen …).": "大多数本地 AI 应用使用的引擎：下载并运行开放模型（Llama、Mistral、DeepSeek、Qwen …）。",
 "The full app – offline downloads (Premium), media keys, plays to other devices.": "完整应用 – 离线下载（Premium）、媒体键、可在其他设备上播放。",
 "The most capable local image tool; huge community.": "最强大的本地图像工具；社区庞大。",
@@ -820,6 +819,5 @@
 "★ Recommended": "★ 推荐",
 "No internet connection, or the server can't be reached. Try again when you are online.": "没有网络连接，或无法访问服务器。请联网后重试。",
 "Flathub is not set up yet – setting it up first": "Flathub 尚未设置 – 先进行设置",
-"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}",
-"The Dropbox download did not finish. Check your internet connection and try again.": "Dropbox 下载未完成。请检查网络连接后重试。"
+"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}"
 }
