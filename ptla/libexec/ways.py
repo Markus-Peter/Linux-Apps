@@ -151,19 +151,19 @@ def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
     return p.wait()
 
 
-def start_app(app_id, *cmd):
+def start_app(app_id, *cmd, env=None):
     """Start a program on its own, like the start menu does: its own systemd unit named after the app (so PLUG counts
     it as that app, not as PTLA), no pipe to PTLA; it lives on when PTLA is closed or the program restarts itself."""
     if shutil.which("systemd-run"):
         unit = f"app-{app_id}@ptla{os.getpid()}.service"
         r = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--slice=app.slice", f"--unit={unit}",
-                            "--property=ExitType=cgroup", *cmd],
+                            "--property=ExitType=cgroup", *(f"--setenv={k}={v}" for k, v in (env or {}).items()), *cmd],
                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if r.returncode == 0:
             return True
     try:
         subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         cwd=str(HOME), start_new_session=True)
+                         cwd=str(HOME), start_new_session=True, env={**os.environ, **(env or {})})
         return True
     except OSError:
         return False

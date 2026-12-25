@@ -310,7 +310,9 @@ def install_dropbox(key):
             if code == 0 or not ways.LAST.get(key):
                 ways.LAST[key] = ways.T("The Dropbox download did not finish. Check your internet connection and try again.")
             return code or 1
-    code = 0 if ways.start_app("dropbox", str(daemon)) else 1
+    # On Fedora Atomic /home is only a link to /var/home, and Dropbox then says "Your Dropbox folder is on a file system
+    # that is no longer supported" (Markus 2026-12-25) – it gets the real path of the home folder
+    code = 0 if ways.start_app("dropbox", str(daemon), env={"HOME": str(HOME.resolve())}) else 1
     # the menu entry at once (the image hides Fedora's dropbox.desktop until Dropbox is installed;
     # avola-user-setup would bring it back only at the next login)
     src = Path("/usr/share/avola/dropbox/dropbox.desktop")
