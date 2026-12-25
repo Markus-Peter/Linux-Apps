@@ -120,7 +120,8 @@ Needs: nftables, systemd, polkit, python3-gobject; for Devices bluez, pipewire-u
 - `qml/` – the window (QtQuick.Controls only; `Btn.qml`, `Tag.qml` from SLIDE; `PlugMark.qml`).
 - `plasmoid/org.avola.plug/` – the widget (`PillButton`, `Seg`, `Sub`, `Pin`, `Exec` copied from Avola
   settings / PULSE in Avola-OS-KDE-Shell; keep the copies the same).
-- `tools/plug-mark.py` – writes `PlugMark.qml` (both copies) from `tools/plug-mark-paths.json`.
+- `tools/plug-mark.py` – writes `PlugMark.qml` (both copies) and the app icon from `tools/plug-mark-paths.json`: the guitar Markus built
+  himself, traced from his photo (plugged / ripping), and an acoustic one (unplugged).
 - `tools/preview/` – renders the previews with example data and stand-in Plasma / Kirigami modules:
   ```sh
   pip install PySide6        # plus xvfb for real OpenGL clipping

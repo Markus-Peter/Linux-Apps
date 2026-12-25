@@ -345,7 +345,7 @@ Item {
                 id: sw
                 Layout.preferredWidth: panel.gu * 2.2
                 Layout.preferredHeight: Layout.preferredWidth
-                padding: 3
+                padding: 0
                 enabled: !panel.a.paused
                 onClicked: r.item.asks ? panel.a.answer(r.item.id, "allow") : panel.a.setApp(r.item.id, !r.item.on)
                 PlasmaComponents.ToolTip.text: r.on ? i18n("Plugged – click to unplug %1", r.item.name)

@@ -39,7 +39,7 @@ Item {
         }
         PlugMark {
             anchors.centerIn: parent
-            width: c.tile * 0.82; height: width
+            width: c.tile; height: width
             small: true
             mode: c.app.paused ? "unplugged" : "plugged"
             accent: c.app.paused || c.app.off ? c.tint(c.ink, 0.6) : c.acc
@@ -67,11 +67,12 @@ Item {
         // the guitar: everything
         Tile {
             lit: c.app.expanded && c.app.focusCat === ""
+            mark: c.app.paused || c.app.off ? c.tint(c.ink, 0.6) : c.acc
             onClicked: c.app.openCategory("")
             label: i18n("PLUG – every category")
             PlugMark {
                 anchors.fill: parent
-                anchors.margins: 1
+                ring: false                          // the tile is the ring
                 mode: c.app.paused ? "unplugged" : "plugged"
                 accent: c.app.paused || c.app.off ? c.tint(c.ink, 0.6) : c.acc
                 ink: c.ink; ground: Kirigami.Theme.backgroundColor
@@ -164,6 +165,7 @@ Item {
         id: t
         property bool lit: false
         property bool border: false
+        property color mark: "transparent"           // the guitar: a ring in this colour, a hint of it inside
         property bool armed: false                   // waits for its second click: red, as Avola's power buttons
         property string label
         signal clicked()
@@ -174,9 +176,9 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: Math.min(width, height) / 2 * c.app.round
-            color: t.armed ? c.tint(Kirigami.Theme.negativeTextColor, 0.55) : t.lit ? c.tint(c.acc, 0.32) : c.tint(c.ink, hover.hovered ? 0.12 : 0.06)
+            color: t.armed ? c.tint(Kirigami.Theme.negativeTextColor, 0.55) : t.lit ? c.tint(c.acc, 0.32) : t.mark.a > 0 ? c.tint(t.mark, (hover.hovered ? 0.3 : 0.2) * t.mark.a) : c.tint(c.ink, hover.hovered ? 0.12 : 0.06)
             border.width: 1
-            border.color: t.armed ? Kirigami.Theme.negativeTextColor : t.lit || t.border ? c.acc : c.tint(c.ink, 0.14)
+            border.color: t.armed ? Kirigami.Theme.negativeTextColor : t.lit || t.border ? c.acc : t.mark.a > 0 ? t.mark : c.tint(c.ink, 0.14)
         }
         Item { id: inner; anchors.fill: parent }
         HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }

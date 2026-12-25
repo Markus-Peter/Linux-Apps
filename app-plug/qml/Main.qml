@@ -305,7 +305,7 @@ ApplicationWindow {
         onClicked: win.setApp(app.id, !app.on)
         ToolTip.visible: hovered; ToolTip.delay: 500
         ToolTip.text: armed ? qsTr("Click again to plug it back in") : on ? qsTr("Plugged – click to unplug %1").arg(app.name) : qsTr("Unplugged – click twice to plug %1 back in").arg(app.name)
-        padding: Math.round(4 * win.s)
+        padding: 0
         implicitWidth: Math.round(40 * win.s); implicitHeight: implicitWidth
         background: Rectangle {
             radius: width / 2 * Math.max(0.35, win.look ? win.round : 1)
