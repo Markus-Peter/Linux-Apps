@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // The pop-up (Markus 2026-12-23): the header (mark, PLUG, tagline, pin), what goes out right now, Pause
 // everything, an app waiting for an answer, then the categories – all of them, or the one opened from the dock –
 // with one row per app (its own icon, never recoloured; today's traffic; the guitar switch). Devices: Bluetooth,

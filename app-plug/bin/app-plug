@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Markus Peter
 # app-plug – PLUG's command: what the widget, the window and you in a terminal use. Runs as you, never as root;
 # every change goes to the engine (plugd) over the system bus, and polkit decides there.
 import json

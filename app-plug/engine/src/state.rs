@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! What the user decided: /var/lib/app-plug/state.json. Same file as the first (Python) engine wrote.
 use crate::units::{installed, Owner};
 use serde_json::{json, Map, Value};

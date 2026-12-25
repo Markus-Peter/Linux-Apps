@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! PLUG's engine, runs as root (app-plug.service, off by default).
 //!
 //! What it does: KDE (and GNOME, uwsm …) starts every app in its own systemd unit, named after the app

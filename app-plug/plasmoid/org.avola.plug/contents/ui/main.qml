@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // PLUG – "Pause Lovely Uplinks Globally" – the widget (Markus 2026-12-23).
 // Three levels: the dock strip (in a vertical side panel: guitar, pause, one icon per category) or the guitar
 // alone (in the top bar) → the pop-up (one category or all of them, plug / unplug per app) → the PLUG window

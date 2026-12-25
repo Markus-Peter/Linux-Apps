@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! address → the names it was looked up under, from systemd-resolved's cache. Big delivery networks put many websites on
 //! one address; then resolved cannot tell which app asked for which name, and all candidates are kept ("a / b").
 use crate::run::run;

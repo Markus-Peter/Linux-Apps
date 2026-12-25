@@ -17,6 +17,7 @@
         "Description[hi]": "PLUG – Pause Lovely Uplinks Globally: कौन-सा ऐप ऑनलाइन जा सकता है और वह क्या भेजता है। हर ऐप को जोड़ें या हटाएँ, या सब कुछ एक साथ अलग करें; ब्लूटूथ और माइक्रोफ़ोन भी।",
         "Description[zh_CN]": "PLUG – Pause Lovely Uplinks Globally：哪个应用可以联网，以及它发送了什么。逐个接入或拔下应用，或一键全部拔下；蓝牙和麦克风也可以。",
         "Icon": "network-connect",
+        "License": "GPL-3.0-only",
         "Id": "org.avola.plug",
         "Name": "PLUG",
         "Version": "0.1",

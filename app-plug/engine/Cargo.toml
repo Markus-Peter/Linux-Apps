@@ -4,6 +4,7 @@ version = "0.2.0"
 edition = "2021"
 rust-version = "1.77"
 description = "PLUG's engine: per-app network control and counting"
+license = "GPL-3.0-only"
 publish = false
 
 # Few and small on purpose, this runs as root. D-Bus and SQLite are the system's own libraries.

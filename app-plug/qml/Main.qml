@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // PLUG – "Pause Lovely Uplinks Globally" – the window (Markus 2026-12-23). The header with the mark, the
 // name and the tagline sits on every page. Pages on the left: Overview, Apps (and one app), Devices, Settings.
 // Colours only from the desktop palette (SystemPalette). Reading: `app-plug status --json` (no password).

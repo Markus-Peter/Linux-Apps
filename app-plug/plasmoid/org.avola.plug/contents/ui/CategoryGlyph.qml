@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // The symbol of a category (Markus 2026-12-23: "AI as letters, office a sheet …"), drawn in one colour:
 // ai, web, office, mail, system, games, devices, other.
 import QtQuick

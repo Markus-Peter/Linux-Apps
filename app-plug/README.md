@@ -137,3 +137,9 @@ Needs: nftables, systemd, polkit, python3-gobject; for Devices bluez, pipewire-u
 - IPv6 has not been tested with real traffic yet.
 
 The window open at shutdown comes back after login through KDE's own session setting ("On last logout"), checked in the VM.
+
+## Licence
+
+GPL-3.0-only, see `LICENSE` (Markus 2026-12-25): everybody may use, change and share PLUG; whoever passes on a changed version
+shares its source code too. The libraries it uses (Rust crates, Qt, SQLite, D-Bus) keep their own licences. This covers
+`app-plug/` only, not the other apps in this repo.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! Starting nft and resolvectl.
 use std::io::{Read, Write};
 use std::process::{Command, Stdio};

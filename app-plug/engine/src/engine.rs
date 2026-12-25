@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! Watching the apps' units, keeping the rules, counting.
 use crate::names::{join, Names};
 use crate::nft::{self, Mode};

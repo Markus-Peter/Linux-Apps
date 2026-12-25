@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // In a panel. Vertical side panel: the dock strip – the guitar (opens everything), the pause button, a thin
 // line, then one icon per category (opens that category). Top bar: only the guitar, with a gold dot when an
 // app waits for an answer.

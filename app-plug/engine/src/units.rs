@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! systemd unit name → app id, and the apps installed on this computer.
 use nix::unistd::{Uid, User};
 use std::collections::{BTreeMap, BTreeSet};

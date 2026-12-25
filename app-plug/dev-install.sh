@@ -1,4 +1,6 @@
 #!/usr/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Markus Peter
 # Try PLUG on a running system WITHOUT building an image. Atomic systems too: /usr is not touched.
 #
 #   ./dev-install.sh            your part:  widget → ~/.local/share/plasma/plasmoids/org.avola.plug, app-plug → ~/.local/bin
@@ -70,5 +72,5 @@ case ${1:-} in
         fi
         pkexec bash "$SRC/dev-install.sh" --root-install
         check ;;
-    *) sed -n '2,13p' "$0"; exit 2 ;;
+    *) sed -n '4,15p' "$0"; exit 2 ;;
 esac

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Markus Peter
 # A real test of plugd: real nftables, real cgroups, real traffic – in its own network and mount namespace, so
 # nothing on this computer changes. Needs root, nft, curl, dbus-daemon, python3-gobject.
 #   cargo build --release --manifest-path engine/Cargo.toml && sudo unshare -m -n python3 tests/engine-test.py

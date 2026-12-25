@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 // PLUG – the window. All it does in C++ is start `app-plug …` and hand the answer to the QML window. It never runs
 // as root: the engine (plugd) and polkit decide about every change.
 //   window [--page overview|apps|app:ID|devices|settings]      a second start brings the first window to the front

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Markus Peter
 //! PLUG's own nftables table, "inet plug". Nobody else's table is ever touched.
 use crate::run::run;
 use serde_json::Value;
