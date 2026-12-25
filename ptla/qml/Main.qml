@@ -448,10 +448,11 @@ ApplicationWindow {
                         readonly property var a: win.appByKey(modelData)
                         readonly property var p: win.prog[modelData]
                         width: ListView.view.width - ListView.view.barW
-                        height: Math.round(48 * win.s)
+                        height: Math.max(Math.round(48 * win.s), reviewRow.implicitHeight + Math.round(16 * win.s))
                         radius: win.cardRadius
                         color: win.tint(sp.text, 0.04)
                         RowLayout {
+                            id: reviewRow
                             anchors.fill: parent
                             anchors.margins: Math.round(8 * win.s)
                             ColumnLayout {
@@ -459,6 +460,9 @@ ApplicationWindow {
                                 Label { text: a ? a.name : (win.pickedMore[modelData] || modelData); font.weight: Font.DemiBold }
                                 Label {
                                     Layout.fillWidth: true; elide: Text.ElideRight; opacity: 0.7
+                                    // why it failed: the whole reason, up to three lines
+                                    wrapMode: p && p.state === "failed" ? Text.WordWrap : Text.NoWrap
+                                    maximumLineCount: p && p.state === "failed" ? 3 : 1
                                     text: p ? p.text : (a ? (win.pulledIn(modelData) ? qsTr("added – another app needs it · %1").arg(a.source) : a.source) : qsTr("Flathub"))
                                 }
                             }

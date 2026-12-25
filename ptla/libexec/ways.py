@@ -78,6 +78,36 @@ def say(key, state, text=""):
     print(f"@@app {key} {state} {text}", flush=True)
 
 
+# --- what went wrong, and Flathub (Markus 2026-12-25: a new laptop without internet at the first start never got
+# Flathub, and PTLA only said "stopped (code 1)") -------------------------------------------------------
+FLATHUB = "https://dl.flathub.org/repo/flathub.flatpakrepo"
+LAST = {}                                            # key → the last line a command printed
+
+
+def why(key, code):
+    """The reason to show: the command's own last line, else the exit code."""
+    line = re.sub(r"^(error|F|E)\s*:\s*", "", LAST.get(key, ""), flags=re.I).strip()
+    if re.search(r"resolve host|could not connect|network is unreachable|timed? ?out", line, re.I):
+        return T("No internet connection, or the server can't be reached. Try again when you are online.")
+    return line[:160] or T("stopped (code {code})").format(code=code)
+
+
+def ensure_flathub(key):
+    """Flathub as the system's Flatpak source, if it is missing or switched off (Avola adds it by itself after the
+    start, but only once there is internet). Flatpak asks for the password itself. Returns True when it is there."""
+    def remotes(*opt):
+        r = subprocess.run(["flatpak", "remotes", "--system", "--columns=name", *opt], capture_output=True, text=True)
+        return r.stdout.split()
+    if "flathub" in remotes():
+        return True
+    say(key, "line", T("Flathub is not set up yet – setting it up first"))
+    if "flathub" in remotes("--show-disabled"):
+        code = run(["flatpak", "remote-modify", "--system", "--enable", "flathub"], key)
+    else:
+        code = run(["flatpak", "remote-add", "--system", "--if-not-exists", "flathub", FLATHUB], key)
+    return code == 0
+
+
 def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
     """Run a command, pass each output line on; returns the exit code."""
     try:
@@ -87,11 +117,13 @@ def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
         say(key, "line", str(e))
         return 127
     last = ""
+    LAST.pop(key, None)
     for raw in p.stdout:
         for line in raw.replace("\r", "\n").splitlines():
             line = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", line).strip()
             if line and line != last:
                 last = line
+                LAST[key] = line
                 say(key, "line", line[-160:])
     return p.wait()
 
@@ -278,8 +310,10 @@ def install_appimage(key, a, w):
     name = a["name"]
     if not has_gearlever():
         say(key, "line", T("Gear Lever is missing – installing it first"))
-        if run(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", GEARLEVER], key):
-            return 1, "Gear Lever could not be installed"
+        code = 0 if ensure_flathub(key) else 1
+        code = code or run(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", GEARLEVER], key)
+        if code:
+            return 1, T("Gear Lever could not be installed: {why}").format(why=why(key, code))
     APPIMAGES.mkdir(parents=True, exist_ok=True)
     tmpdir = APPIMAGES / ".ptla-download"
     tmpdir.mkdir(exist_ok=True)
@@ -360,6 +394,7 @@ def install_flatpak_bundle(key, a, w, quiet_if_same=False):
         dest.unlink(missing_ok=True)
         return 1, "checksum does not match – the download was deleted"
     say(key, "line", T("Checksum OK ({how}) · {version}").format(how=how, version=version))
+    ensure_flathub(key)                              # the runtime it needs comes from there
     code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--reinstall", "--bundle", str(dest)], key)
     dest.unlink(missing_ok=True)
     if code:

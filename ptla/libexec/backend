@@ -275,12 +275,20 @@ def stream(cmd, key):
         say(key, "line", str(e))
         return 127
     last = ""
+    ways.LAST.pop(key, None)
     for line in p.stdout:
         line = line.strip().replace("\r", " ")
         if line and line != last:
             last = line
+            ways.LAST[key] = line
             say(key, "line", line[-160:])
     return p.wait()
+
+
+def install_flathub(app_id, key):
+    if not ways.ensure_flathub(key):
+        return 1
+    return stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", app_id], key)
 
 
 def install_webapp(a, url):
@@ -335,7 +343,7 @@ def install_one(key):
     say(key, "start", a["name"])
     note = ""
     if m == "flatpak":
-        code = stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", w["id"]], key)
+        code = install_flathub(w["id"], key)
     elif m == "home":
         code = stream(["avola-app", "install", w["id"]], key)
     elif m == "brew-setup":
@@ -364,7 +372,7 @@ def install_one(key):
         except Exception as e:                     # network errors and the like: say what happened
             code, note = 1, str(e)[:160]
         if code:
-            say(key, "failed", note or ways.T("stopped (code {code})").format(code=code))
+            say(key, "failed", note or ways.why(key, code))
             return False
     elif m == "webapp":
         code, note = install_webapp(a, w["url"])
@@ -376,7 +384,7 @@ def install_one(key):
     if code == 0:
         say(key, "done", note)
         return True
-    say(key, "failed", ways.T("stopped (code {code})").format(code=code))
+    say(key, "failed", ways.why(key, code))
     return False
 
 
@@ -499,8 +507,8 @@ def install_flatpak_ids(ids):
     ok = True
     for i in ids:
         say(i, "start", i)
-        code = stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", i], i)
-        say(i, "done" if code == 0 else "failed", "" if code == 0 else ways.T("stopped (code {code})").format(code=code))
+        code = install_flathub(i, i)
+        say(i, "done" if code == 0 else "failed", "" if code == 0 else ways.why(i, code))
         ok = ok and code == 0
     return ok
 

@@ -816,5 +816,8 @@
 "xAI's assistant, with live posts from X.": "Der Assistent von xAI, mit aktuellen Beiträgen von X.",
 "{n} AppImages can be updated – open Gear Lever.": "{n} AppImages können aktualisiert werden – öffne Gear Lever.",
 "★ Highly recommended": "★ Sehr empfohlen",
-"★ Recommended": "★ Empfohlen"
+"★ Recommended": "★ Empfohlen",
+"No internet connection, or the server can't be reached. Try again when you are online.": "Keine Internetverbindung, oder der Server ist nicht erreichbar. Versuche es noch einmal, wenn du online bist.",
+"Flathub is not set up yet – setting it up first": "Flathub ist noch nicht eingerichtet – das kommt zuerst",
+"Gear Lever could not be installed: {why}": "Gear Lever konnte nicht installiert werden: {why}"
 }

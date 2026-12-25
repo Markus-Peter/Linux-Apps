@@ -817,5 +817,8 @@
 "xAI's assistant, with live posts from X.": "xAI 的助手，带 X 上的实时帖子。",
 "{n} AppImages can be updated – open Gear Lever.": "有 {n} 个 AppImage 可以更新 – 打开 Gear Lever。",
 "★ Highly recommended": "★ 强烈推荐",
-"★ Recommended": "★ 推荐"
+"★ Recommended": "★ 推荐",
+"No internet connection, or the server can't be reached. Try again when you are online.": "没有网络连接，或无法访问服务器。请联网后重试。",
+"Flathub is not set up yet – setting it up first": "Flathub 尚未设置 – 先进行设置",
+"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}"
 }
