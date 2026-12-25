@@ -13,10 +13,12 @@
 Everything goes into the home folder; nothing asks for the admin password.
 Every step prints "@@app <key> line <text>" so the window shows it.
 """
+import codecs
 import hashlib
 import json
 import os
 import re
+import select
 import shutil
 import subprocess
 import time
@@ -109,23 +111,62 @@ def ensure_flathub(key):
 
 
 def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
-    """Run a command, pass each output line on; returns the exit code."""
+    """Run a command, pass each output line on; returns the exit code. A program that the command leaves running in the
+    background can keep the output open for ever (Dropbox, Markus's laptop 2026-12-25: the whole queue stood still) –
+    so once the command itself has ended, reading stops after two quiet seconds."""
+    LAST.pop(key, None)
     try:
-        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                             errors="replace", bufsize=1, stdin=stdin, env=env)
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=stdin, env=env)
     except OSError as e:
+        LAST[key] = str(e)
         say(key, "line", str(e))
         return 127
-    last = ""
-    LAST.pop(key, None)
-    for raw in p.stdout:
-        for line in raw.replace("\r", "\n").splitlines():
-            line = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", line).strip()
-            if line and line != last:
-                last = line
-                LAST[key] = line
-                say(key, "line", line[-160:])
+    decode = codecs.getincrementaldecoder("utf-8")("replace").decode
+    rest, last, ended = "", "", None
+
+    def show(line):
+        nonlocal last
+        line = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", line).strip()
+        if line and line != last:
+            last = LAST[key] = line
+            say(key, "line", line[-160:])
+
+    fd = p.stdout.fileno()
+    while True:
+        if select.select([fd], [], [], 0.5)[0]:
+            data = os.read(fd, 65536)
+            if not data:
+                break
+            *lines, rest = (rest + decode(data)).replace("\r", "\n").split("\n")
+            for line in lines:
+                show(line)
+            if ended is None or time.monotonic() - ended < 10:      # a chatty background program: 10 s at most
+                continue
+        if p.poll() is not None:
+            ended = ended or time.monotonic()
+            if time.monotonic() - ended >= 2:
+                break
+    show(rest)
+    p.stdout.close()
     return p.wait()
+
+
+def start_app(app_id, *cmd):
+    """Start a program on its own, like the start menu does: its own systemd unit named after the app (so PLUG counts
+    it as that app, not as PTLA), no pipe to PTLA; it lives on when PTLA is closed or the program restarts itself."""
+    if shutil.which("systemd-run"):
+        unit = f"app-{app_id}@ptla{os.getpid()}.service"
+        r = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--slice=app.slice", f"--unit={unit}",
+                            "--property=ExitType=cgroup", *cmd],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if r.returncode == 0:
+            return True
+    try:
+        subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         cwd=str(HOME), start_new_session=True)
+        return True
+    except OSError:
+        return False
 
 
 # --- PTLA's own record of what it installed these ways -----------------------------------------

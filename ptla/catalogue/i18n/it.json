@@ -819,5 +819,6 @@
 "★ Recommended": "★ Consigliato",
 "No internet connection, or the server can't be reached. Try again when you are online.": "Nessuna connessione a Internet, o il server non è raggiungibile. Riprova quando sei online.",
 "Flathub is not set up yet – setting it up first": "Flathub non è ancora configurato – prima lo configuro",
-"Gear Lever could not be installed: {why}": "Impossibile installare Gear Lever: {why}"
+"Gear Lever could not be installed: {why}": "Impossibile installare Gear Lever: {why}",
+"The Dropbox download did not finish. Check your internet connection and try again.": "Il download di Dropbox non è terminato. Controlla la connessione a Internet e riprova."
 }

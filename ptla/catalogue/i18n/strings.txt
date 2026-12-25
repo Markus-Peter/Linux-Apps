@@ -792,31 +792,32 @@ Comes with the next Avola image (its home installer). Update the system, then it
 needs Avola's avola-brew
 needs Podman
 Flatpak is not installed
-No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
-Gear Lever is missing – installing it first
 The dropbox launcher is not in this image
+The Dropbox download did not finish. Check your internet connection and try again.
+not in the catalogue
+No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
+needs a terminal (Konsole)
+Gear Lever is missing – installing it first
+needs Homebrew first
 Gear Lever could not be installed: {why}
 Looking up the newest release of {repo}
 Checksum OK ({how}) · {version}
-not in the catalogue
-needs a terminal (Konsole)
-needs Homebrew first
 not in this version of PTLA-portal
-Getting {app} {version} from {site}
-Flatpak could not install the file
 already installed
 needs {app}, which did not install
+Getting {app} {version} from {site}
 Flatpak · {origin} · {who}
 for everyone
 only you
 Home install · version {version}
+Flatpak could not install the file
 Home install · Anthropic's installer
-updated from {old}
 In /home/linuxbrew
-npm: up to date
 Remove it with Homebrew's own uninstall script in a terminal
-update skipped: {reason}
 Web app · a menu entry
+updated from {old}
+npm: up to date
+update skipped: {reason}
 1 AppImage can be updated – open Gear Lever.
 AppImage updates
 {n} AppImages can be updated – open Gear Lever.

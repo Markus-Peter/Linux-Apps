@@ -269,20 +269,7 @@ def say(key, state, text=""):
 
 def stream(cmd, key):
     """Run a command, pass its lines on as progress; returns the exit code."""
-    try:
-        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-    except OSError as e:
-        say(key, "line", str(e))
-        return 127
-    last = ""
-    ways.LAST.pop(key, None)
-    for line in p.stdout:
-        line = line.strip().replace("\r", " ")
-        if line and line != last:
-            last = line
-            ways.LAST[key] = line
-            say(key, "line", line[-160:])
-    return p.wait()
+    return ways.run(cmd, key)
 
 
 def install_flathub(app_id, key):
@@ -313,7 +300,17 @@ def install_dropbox(key):
     if not shutil.which("dropbox"):
         say(key, "line", ways.T("The dropbox launcher is not in this image"))
         return 1
-    code = stream(["dropbox", "start", "-i"], key)
+    # Two steps (Markus's laptop, 2026-12-25): "dropbox start -i" downloads AND starts Dropbox, which then kept PTLA's
+    # output open, so nothing after it was installed – and it reports success even when the download failed.
+    # "dropbox update" only downloads (Dropbox's own window, signature checked); PTLA then starts it by itself.
+    daemon = HOME / ".dropbox-dist/dropboxd"
+    if not os.access(daemon, os.X_OK):
+        code = stream(["dropbox", "update"], key)
+        if not os.access(daemon, os.X_OK):
+            if code == 0 or not ways.LAST.get(key):
+                ways.LAST[key] = ways.T("The Dropbox download did not finish. Check your internet connection and try again.")
+            return code or 1
+    code = 0 if ways.start_app("dropbox", str(daemon)) else 1
     # the menu entry at once (the image hides Fedora's dropbox.desktop until Dropbox is installed;
     # avola-user-setup would bring it back only at the next login)
     src = Path("/usr/share/avola/dropbox/dropbox.desktop")

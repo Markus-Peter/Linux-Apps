@@ -820,5 +820,6 @@
 "★ Recommended": "★ 推荐",
 "No internet connection, or the server can't be reached. Try again when you are online.": "没有网络连接，或无法访问服务器。请联网后重试。",
 "Flathub is not set up yet – setting it up first": "Flathub 尚未设置 – 先进行设置",
-"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}"
+"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}",
+"The Dropbox download did not finish. Check your internet connection and try again.": "Dropbox 下载未完成。请检查网络连接后重试。"
 }
