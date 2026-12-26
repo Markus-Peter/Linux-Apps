@@ -261,8 +261,7 @@ def find_app(key):
 
 
 # --- installing --------------------------------------------------------------------------------
-def say(key, state, text=""):
-    print(f"@@app {key} {state} {text}", flush=True)
+say = ways.say
 
 
 def stream(cmd, key):
@@ -273,7 +272,7 @@ def stream(cmd, key):
 def install_flathub(app_id, key):
     if not ways.ensure_flathub(key):
         return 1
-    return stream(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", app_id], key)
+    return ways.flatpak_system(["install", "flathub", app_id], key)
 
 
 def install_webapp(a, url):
@@ -430,6 +429,8 @@ def remove(kind, app_id, data=False):
         if data:
             cmd.append("--delete-data")
         r = subprocess.run(cmd + [app_id], capture_output=True, text=True)
+        if r.returncode and "not allowed for user" in r.stdout + r.stderr:      # no admin rights: let Flatpak ask
+            r = subprocess.run([c for c in cmd if c != "--noninteractive"] + [app_id], capture_output=True, text=True, stdin=subprocess.DEVNULL)
         print((r.stdout + r.stderr).strip()[-300:])
         return r.returncode
     if kind == "home":
@@ -511,7 +512,8 @@ def main(a):
     elif c == "logo" and len(a) == 4:
         logo(a[1], a[2], a[3])
     elif c == "update":                         # once a day (avola-app-update) – see ways.update_all
-        for x in ways.update_all(find_app):
+        apps = [(slug(a["name"]), a) for p in catalogue()["pages"] for a in p.get("apps", [])]
+        for x in ways.update_all(find_app, apps):
             print(x)
     elif c == "update-settings" and len(a) == 1:
         out(ways.update_settings())

@@ -816,5 +816,7 @@
 "★ Recommended": "★ सुझाया गया",
 "No internet connection, or the server can't be reached. Try again when you are online.": "इंटरनेट कनेक्शन नहीं है, या सर्वर तक पहुँचा नहीं जा सकता। ऑनलाइन होने पर फिर से कोशिश करें।",
 "Flathub is not set up yet – setting it up first": "Flathub अभी सेट नहीं है – पहले उसे सेट किया जा रहा है",
-"Gear Lever could not be installed: {why}": "Gear Lever इंस्टॉल नहीं हो सका: {why}"
+"Gear Lever could not be installed: {why}": "Gear Lever इंस्टॉल नहीं हो सका: {why}",
+"{app} is already installed for everyone – PTLA can't change that without the admin password": "{app} पहले से सभी के लिए इंस्टॉल है – PTLA इसे एडमिन पासवर्ड के बिना नहीं बदल सकता",
+"This account needs the admin password for that – asking for it": "इस खाते को इसके लिए एडमिन पासवर्ड चाहिए – अब पूछा जा रहा है"
 }

@@ -819,5 +819,7 @@
 "★ Recommended": "★ Recomendado",
 "No internet connection, or the server can't be reached. Try again when you are online.": "Sem conexão com a internet, ou o servidor não pode ser acessado. Tente de novo quando estiver online.",
 "Flathub is not set up yet – setting it up first": "O Flathub ainda não está configurado – configurando primeiro",
-"Gear Lever could not be installed: {why}": "Não foi possível instalar o Gear Lever: {why}"
+"Gear Lever could not be installed: {why}": "Não foi possível instalar o Gear Lever: {why}",
+"{app} is already installed for everyone – PTLA can't change that without the admin password": "{app} já está instalado para todos – o PTLA não pode mudar isso sem a senha de administrador",
+"This account needs the admin password for that – asking for it": "Esta conta precisa da senha de administrador – ela será pedida agora"
 }

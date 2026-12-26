@@ -823,5 +823,7 @@
 "★ Recommended": "★ Рекомендуем",
 "No internet connection, or the server can't be reached. Try again when you are online.": "Нет подключения к интернету, или сервер недоступен. Повторите попытку, когда будете в сети.",
 "Flathub is not set up yet – setting it up first": "Flathub ещё не настроен – сначала настраиваем его",
-"Gear Lever could not be installed: {why}": "Не удалось установить Gear Lever: {why}"
+"Gear Lever could not be installed: {why}": "Не удалось установить Gear Lever: {why}",
+"{app} is already installed for everyone – PTLA can't change that without the admin password": "{app} уже установлено для всех – PTLA не может изменить это без пароля администратора",
+"This account needs the admin password for that – asking for it": "Этой учётной записи нужен пароль администратора – сейчас он будет запрошен"
 }

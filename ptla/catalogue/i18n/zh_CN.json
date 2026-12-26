@@ -819,5 +819,7 @@
 "★ Recommended": "★ 推荐",
 "No internet connection, or the server can't be reached. Try again when you are online.": "没有网络连接，或无法访问服务器。请联网后重试。",
 "Flathub is not set up yet – setting it up first": "Flathub 尚未设置 – 先进行设置",
-"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}"
+"Gear Lever could not be installed: {why}": "无法安装 Gear Lever：{why}",
+"{app} is already installed for everyone – PTLA can't change that without the admin password": "{app} 已为所有用户安装 – 没有管理员密码，PTLA 无法更改",
+"This account needs the admin password for that – asking for it": "此账户需要管理员密码 – 正在请求"
 }

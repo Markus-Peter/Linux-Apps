@@ -7,8 +7,8 @@
   npm        a global npm package into ~/.local, with Homebrew's Node
   quadlet    an official container image as the user's own Podman service (Podman Quadlet)
   flatpak-bundle  a developer's own .flatpak file (apps not on Flathub, e.g. Subtitle Edit): the
-             release file pinned by URL + SHA-256 in the catalogue, installed as a system Flatpak;
-             its runtime comes from Flathub (the bundle names it)
+             newest GitHub release (or a file pinned by URL + SHA-256), installed for this user –
+             system-wide it needs the admin password, also for every update; its runtime comes from Flathub
 
 Everything goes into the home folder; nothing asks for the admin password.
 Every step prints "@@app <key> line <text>" so the window shows it.
@@ -21,6 +21,7 @@ import re
 import select
 import shutil
 import subprocess
+import syslog
 import time
 import urllib.request
 from pathlib import Path
@@ -77,7 +78,11 @@ def T(text):
 
 
 def say(key, state, text=""):
+    """A step for the window – and for the journal, so a failure can be looked up later (journalctl -t ptla; 2026-12-26)."""
     print(f"@@app {key} {state} {text}", flush=True)
+    if not os.environ.get("JOURNAL_STREAM") and not re.search(r"\d ?%", text):     # a service's output is there anyway
+        syslog.openlog("ptla")
+        syslog.syslog(syslog.LOG_WARNING if state == "failed" else syslog.LOG_INFO, f"{key} {state} {text}".strip())
 
 
 # --- what went wrong, and Flathub (Markus 2026-12-25: a new laptop without internet at the first start never got
@@ -149,6 +154,16 @@ def run(cmd, key, env=None, stdin=subprocess.DEVNULL):
     show(rest)
     p.stdout.close()
     return p.wait()
+
+
+def flatpak_system(args, key):
+    """A system-wide Flatpak step from the window. People with admin rights need no password for Flathub apps (Flatpak's own
+    polkit rule); for everyone else Flatpak refuses at once because of --noninteractive – then it runs again and may ask."""
+    code = run(["flatpak", *args[:1], "--system", "-y", "--noninteractive", *args[1:]], key)
+    if code and "not allowed for user" in LAST.get(key, ""):
+        say(key, "line", T("This account needs the admin password for that – asking for it"))
+        code = run(["flatpak", *args[:1], "--system", "-y", *args[1:]], key)
+    return code
 
 
 # --- PTLA's own record of what it installed these ways -----------------------------------------
@@ -334,7 +349,7 @@ def install_appimage(key, a, w):
     if not has_gearlever():
         say(key, "line", T("Gear Lever is missing – installing it first"))
         code = 0 if ensure_flathub(key) else 1
-        code = code or run(["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", GEARLEVER], key)
+        code = code or flatpak_system(["install", "flathub", GEARLEVER], key)
         if code:
             return 1, T("Gear Lever could not be installed: {why}").format(why=why(key, code))
     APPIMAGES.mkdir(parents=True, exist_ok=True)
@@ -388,11 +403,29 @@ def bundle_release(repo, pattern):
     return rel, None
 
 
+def flatpak_has(app_id, where):
+    """Is the app installed there ("user" | "system")?"""
+    r = subprocess.run(["flatpak", "list", "--app", f"--{where}", "--columns=application"], capture_output=True, text=True)
+    return app_id in r.stdout.split()
+
+
+def flatpak_version(app_id):
+    r = subprocess.run(["flatpak", "list", "--app", "--user", "--columns=application,version"], capture_output=True, text=True)
+    for line in r.stdout.splitlines():
+        p = line.split("\t")
+        if p[0] == app_id:
+            return p[1].strip() if len(p) > 1 else ""
+    return ""
+
+
 def install_flatpak_bundle(key, a, w, quiet_if_same=False):
-    """A developer's own .flatpak file, installed like the Flathub apps (system-wide). With `repo`:
-    the newest release, checked against GitHub's SHA-256 of the file – PTLA's daily update brings
-    newer ones (Markus 2026-12-22). With `url` + `sha256`: that one pinned file."""
+    """A developer's own .flatpak file, for this user. With `repo`: the newest release, checked against
+    GitHub's SHA-256 of the file – PTLA's daily update brings newer ones (Markus 2026-12-22). With `url` +
+    `sha256`: that one pinned file. Not system-wide (Markus's TUXEDO, 2026-12-26): a file brings its own source, and
+    adding one for everyone needs the admin password – now and at every update, where nobody is there to type it."""
     STATE.mkdir(parents=True, exist_ok=True)
+    if flatpak_has(w["id"], "system"):               # never a second copy next to it
+        return 1, T("{app} is already installed for everyone – PTLA can't change that without the admin password").format(app=a["name"])
     dest = STATE / f".ptla-{key}.flatpak"
     if w.get("repo"):
         say(key, "line", T("Looking up the newest release of {repo}").format(repo=w['repo']))
@@ -403,7 +436,12 @@ def install_flatpak_bundle(key, a, w, quiet_if_same=False):
         if not asset:
             return 1, "the newest release has no Linux Flatpak file"
         version = rel.get("tag_name", "")
-        if quiet_if_same and (record().get(key) or {}).get("version") == version:
+        have = (record().get(key) or {}).get("version")
+        if quiet_if_same and not have and flatpak_version(w["id"]) == version.lstrip("vV"):
+            # installed by hand and already the newest: from now on PTLA keeps it up to date
+            remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"], "version": version, "source": w["repo"]})
+            return 0, "up to date"
+        if quiet_if_same and have == version:
             return 0, "up to date"
         want, how = expected_sha(rel, asset)
         if not want:
@@ -417,11 +455,13 @@ def install_flatpak_bundle(key, a, w, quiet_if_same=False):
         dest.unlink(missing_ok=True)
         return 1, "checksum does not match – the download was deleted"
     say(key, "line", T("Checksum OK ({how}) · {version}").format(how=how, version=version))
-    ensure_flathub(key)                              # the runtime it needs comes from there
-    code = run(["flatpak", "install", "--system", "-y", "--noninteractive", "--reinstall", "--bundle", str(dest)], key)
+    # the runtime it needs comes from Flathub, for this user too when it isn't on the computer (no password)
+    run(["flatpak", "remote-add", "--user", "--if-not-exists", "flathub", FLATHUB], key)
+    # --reinstall also replaces an older version; --or-update does nothing for a file (flatpak 1.18, install_bundle)
+    code = run(["flatpak", "install", "--user", "-y", "--noninteractive", "--reinstall", "--bundle", str(dest)], key)
     dest.unlink(missing_ok=True)
     if code:
-        return code, T("Flatpak could not install the file")
+        return code, T("Flatpak could not install the file") + ": " + why(key, code)
     remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"], "version": version,
                    "source": w.get("repo") or url})
     return 0, "in the app menu · updated by PTLA once a day"
@@ -454,11 +494,28 @@ def notify(title, text):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def update_all(find_app):
+def flatpak_files_first(apps):
+    """The record of the developers' Flatpak files, as it really is: one that was removed (in Discover, too) must not come
+    back with its next release; one that was installed by hand is taken over. apps: [(key, app)] of the catalogue."""
+    if not shutil.which("flatpak"):
+        return
+    for key, a in apps:
+        w = a.get("way") or {}
+        if w.get("method") != "flatpak-bundle" or not w.get("repo"):
+            continue
+        rec, here = record().get(key), flatpak_has(w["id"], "user")
+        if rec and not here:
+            remember(key, None)
+        elif here and not rec:
+            remember(key, {"way": "flatpak-bundle", "name": a["name"], "id": w["id"], "version": "", "source": w["repo"]})
+
+
+def update_all(find_app, apps=()):
     """Run once a day (avola-app-update): Flatpak bundles from their GitHub releases, npm installs,
     Podman services (podman auto-update), AppImages (Gear Lever: update or tell), Flathub apps
     (only when switched on – else Discover tells). Returns the names that were updated."""
     st, done, notes = update_settings(), [], []
+    flatpak_files_first(apps)
     for key, rec in record().items():
         a = find_app(key)
         w = (a or {}).get("way") or {}
@@ -466,9 +523,12 @@ def update_all(find_app):
             if rec.get("way") == "flatpak-bundle" and w.get("method") == "flatpak-bundle" and w.get("repo"):
                 old = rec.get("version")
                 code, note = install_flatpak_bundle(key, a, w, quiet_if_same=True)
-                if code == 0 and note != "up to date":
+                if code:
+                    say(key, "line", T("update skipped: {reason}").format(reason=note))
+                elif note != "up to date":
                     done.append(f"{a['name']} {record()[key].get('version', '')}")
-                    say(key, "line", T("updated from {old}").format(old=old))
+                    if old:
+                        say(key, "line", T("updated from {old}").format(old=old))
             elif rec.get("way") == "npm" and (BREW_BIN / "npm").exists():
                 env = dict(os.environ, PATH=f"{BREW_BIN}:{os.environ.get('PATH', '')}")
                 if run([str(BREW_BIN / "npm"), "update", "-g", "--prefix", str(HOME / ".local"), rec["package"]], key, env=env) == 0:

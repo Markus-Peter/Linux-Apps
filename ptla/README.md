@@ -42,7 +42,7 @@ Decisions and build notes: project doc `claude/welcome-helper-windows-apps-hando
 | `script` | the official installer | Claude Code: `curl -fsSL https://claude.ai/install.sh \| bash` |
 | `webapp` | a menu entry: own window in a Chromium-based Flatpak browser if one is installed, else the default browser | Gemini, Copilot, Perplexity, Grok, DeepSeek, Le Chat, Nano Banana, Midjourney |
 | `image` | part of the image | Proton VPN (dx), fastfetch, wl-clipboard (since 45.20261222.0) |
-| `flatpak-bundle` | a developer's own `.flatpak` file – with `repo` the newest GitHub release, checked against GitHub's SHA-256 of the file (or `url` + pinned `sha256`), then `flatpak install --system --bundle` (runtime from Flathub); updated by the daily update (2026-12-22) | Subtitle Edit (not on Flathub) |
+| `flatpak-bundle` | a developer's own `.flatpak` file – with `repo` the newest GitHub release, checked against GitHub's SHA-256 of the file (or `url` + pinned `sha256`), then `flatpak install --user --bundle` (runtime from Flathub); updated by the daily update (2026-12-22). For this user only, no password: system-wide Flatpak asks for the admin password, at every update too, and failed (2026-12-26) | Subtitle Edit (not on Flathub) |
 
 - **App colours:** only the desktop palette; buttons and cards follow Avola's Roundness.
 
@@ -231,7 +231,8 @@ optional `needs` (`edition`, `commands`, `why`), optional `requires` (other apps
 `ptla`'s backend `update` runs once a day from Avola's `avola-app-update.service` (the build adds it next to
 `avola-app update all`). It covers what has no updater of its own:
 - **Flatpak files** (`flatpak-bundle` with `repo`): a newer GitHub release → downloaded, checksum-checked,
-  reinstalled; a notification names what was updated.
+  reinstalled; a notification names what was updated. One that was removed (in Discover, too) stays away, one installed by hand is taken over (2026-12-26).
+  Steps and failures: `journalctl -t ptla`. Test: `python3 tests/flatpak-file-test.py`.
 - **npm** installs: `npm update -g --prefix ~/.local <package>`.
 - **Podman services** (Quadlets, `AutoUpdate=registry`): `podman auto-update`.
 - **AppImages** – switch in Your apps, "Update AppImages automatically": on → `gearlever --update --all --yes`

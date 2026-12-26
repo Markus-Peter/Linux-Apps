@@ -781,6 +781,7 @@ Only available as a Fedora package – Avola dx installs it into a Distrobox; mi
 No internet connection, or the server can't be reached. Try again when you are online.
 stopped (code {code})
 Flathub is not set up yet – setting it up first
+This account needs the admin password for that – asking for it
 Part of another Avola image.
 Comes with the next Avola image (its home installer). Update the system, then it can be ticked.
 needs Avola's avola-brew
@@ -789,13 +790,13 @@ Flatpak is not installed
 not in the catalogue
 needs a terminal (Konsole)
 needs Homebrew first
+not in this version of PTLA-portal
 No FUSE 2 on this system – the app unpacks itself at each start (a little slower)
 Gear Lever is missing – installing it first
 Gear Lever could not be installed: {why}
-not in this version of PTLA-portal
 Looking up the newest release of {repo}
-Checksum OK ({how}) · {version}
 already installed
+Checksum OK ({how}) · {version}
 needs {app}, which did not install
 Flatpak · {origin} · {who}
 for everyone
@@ -804,12 +805,13 @@ Home install · version {version}
 Home install · Anthropic's installer
 In /home/linuxbrew
 Remove it with Homebrew's own uninstall script in a terminal
-Getting {app} {version} from {site}
 Web app · a menu entry
+{app} is already installed for everyone – PTLA can't change that without the admin password
+Getting {app} {version} from {site}
 Flatpak could not install the file
+update skipped: {reason}
 updated from {old}
 npm: up to date
-update skipped: {reason}
 1 AppImage can be updated – open Gear Lever.
 AppImage updates
 {n} AppImages can be updated – open Gear Lever.
