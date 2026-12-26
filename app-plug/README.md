@@ -26,9 +26,10 @@ Nothing here is installed by an image.**
    goes out right now, Unplug everything, the app that waits for an answer (Allow / Once / Block), the
    categories as foldable headings with one row per app (its own icon, today's traffic, the guitar
    switch), Devices (Bluetooth, connected devices, the microphone – KDE's own switches), Open PLUG.
-3. **Window** (`app-plug window [--page overview|apps|app:ID|devices|settings]`): the header on every page; Overview
+3. **Window** (`app-plug window [--page overview|apps|app:ID|blocked|devices|settings]`): the header on every page; Overview
    (sent / received, apps plugged in, blocked attempts, sent per hour by app, who sends the most, new places), Apps (all,
    by category, with search), one app (Plugged / Local network only / Unplugged, 7 days, category, places it talks to),
+   Blocked (which app was blocked, where it wanted to go, how often, when; today, 7 or 30 days),
    Devices, Settings (on / off, what PLUG can not do). Schedules and rules per place are not built.
 
 ## The engine
@@ -75,7 +76,8 @@ Nothing here is installed by an image.**
 - Commands started in a terminal count as the terminal.
 - The app is recognised by the name the desktop starts it under. A program that wants to cheat can start itself under
   another name or outside the desktop's app folder: PLUG keeps normal apps in check, it is not protection against malware.
-- A cut app can still have names looked up by the system's DNS service (it gets the address, but cannot connect).
+- A cut app can still have names looked up by the system's DNS service (it gets the address, but cannot connect). On purpose
+  (Markus 2026-12-26): that is how the page "Blocked" can say where it wanted to go.
 - "Every app is unplugged" means apps: the system itself (updates, time, DNS) and other users' services stay online.
 - Containers (Podman, Docker) and system services are not covered, except `ollama.service` and the ones in the config.
 
@@ -129,7 +131,7 @@ Needs: nftables, systemd, polkit, python3-gobject; for Devices bluez, pipewire-u
   PREVIEW_GL=1 QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1600x1000x24" \
       python3 widget.py /tmp/widget.png dark 100 en vertical      # dark|light, roundness 0-100, en|de|fr|…, vertical|horizontal
   PREVIEW_GL=1 QT_QPA_PLATFORM=xcb xvfb-run -a -s "-screen 0 1600x1000x24" \
-      python3 window.py /tmp/window.png dark 100 en overview      # overview|apps|app:ollama|devices|settings
+      python3 window.py /tmp/window.png dark 100 en overview      # overview|apps|app:ollama|blocked|devices|settings
   ```
 
 ## Next

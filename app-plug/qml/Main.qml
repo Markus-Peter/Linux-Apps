@@ -34,7 +34,7 @@ ApplicationWindow {
     // --- data -----------------------------------------------------------------------------------------
     property var st: null
     property string msg: ""
-    property string page: startPage.split(":")[0] || "overview"    // overview | apps | app | devices | settings
+    property string page: startPage.split(":")[0] || "overview"    // overview | apps | app | blocked | devices | settings
     property string appId: page === "app" ? startPage.slice(4) : ""
     property string range: "today"
     property string search: ""
@@ -188,7 +188,7 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 spacing: Math.round(3 * win.s)
                 Repeater {
-                    model: [["overview", qsTr("Overview")], ["apps", qsTr("Apps")], ["devices", qsTr("Devices")], ["settings", qsTr("Settings")]]
+                    model: [["overview", qsTr("Overview")], ["apps", qsTr("Apps")], ["blocked", qsTr("Blocked")], ["devices", qsTr("Devices")], ["settings", qsTr("Settings")]]
                     ItemDelegate {
                         required property var modelData
                         Layout.fillWidth: true
@@ -214,7 +214,7 @@ ApplicationWindow {
                 Layout.fillHeight: true
                 active: !!win.st
                 sourceComponent: win.page === "settings" ? settingsPage : win.page === "devices" ? devicesPage : win.off ? offPage
-                               : win.page === "app" ? appPage : win.page === "apps" ? appsPage : overview
+                               : win.page === "app" ? appPage : win.page === "blocked" ? blockedPage : win.page === "apps" ? appsPage : overview
             }
         }
         Label { visible: text !== ""; text: win.broken || win.msg; Layout.fillWidth: true; wrapMode: Text.WordWrap }
@@ -362,7 +362,9 @@ ApplicationWindow {
                 Tile { title: qsTr("Received"); value: win.st ? win.bytes(win.st.totals.down) : "–"; note: win.since() }
                 Tile { title: qsTr("Apps plugged in"); value: qsTr("%1 of %2").arg(win.onCount).arg(win.allApps.length)
                        note: win.st && win.st.waiting.length ? qsTr("%1 waiting for you").arg(win.st.waiting.length) : qsTr("None is waiting") }
-                Tile { title: qsTr("Blocked attempts"); value: win.st ? String(win.st.totals.blocked) : "–"; note: win.since() }
+                Tile { title: qsTr("Blocked attempts"); value: win.st ? String(win.st.totals.blocked) : "–"; note: win.since()
+                       TapHandler { onTapped: win.page = "blocked" }
+                       HoverHandler { cursorShape: Qt.PointingHandCursor } }
             }
             Card {
                 title: win.range === "today" ? qsTr("Sent per hour, by app") : qsTr("Sent by hour of the day, by app")
@@ -713,6 +715,82 @@ ApplicationWindow {
                         text: qsTr("Several names: these websites share one address, and PLUG can not tell which of them the app reached.") }
                 Body { visible: !one.det || !one.det.places.length; opacity: 0.65; text: qsTr("None in this time.") }
             }
+        }
+    }
+
+    // ---- Blocked: which app tried to go online, and where to (Markus 2026-12-26) ----------------------------------
+    function when(t) {
+        const d = new Date(t * 1000)
+        return d.toDateString() === new Date().toDateString() ? Qt.formatTime(d, "HH:mm") : d.toLocaleDateString(Qt.locale(), "d MMM") + " " + Qt.formatTime(d, "HH:mm")
+    }
+    Component {
+        id: blockedPage
+        Page {
+            id: bp
+            readonly property var tried: win.st && win.st.tried ? win.st.tried : []
+            RowLayout {
+                Layout.fillWidth: true
+                Title { text: qsTr("Blocked attempts") }
+                Small { Layout.fillWidth: true; Layout.leftMargin: win.gap
+                        text: bp.tried.length ? qsTr("%1 attempts by %2 apps").arg(bp.tried.reduce((n, a) => n + a.blocked, 0)).arg(bp.tried.length) : "" }
+                Repeater {
+                    model: [["today", qsTr("Today")], ["7d", qsTr("7 days")], ["30d", qsTr("30 days")]]
+                    Btn { required property var modelData; text: modelData[1]; checked: win.range === modelData[0]
+                          onClicked: { win.range = modelData[0]; win.refresh() } }
+                }
+            }
+            Waiting {}
+            Repeater {
+                model: bp.tried.length
+                Card {
+                    id: tc
+                    required property int index
+                    readonly property var ap: bp.tried[index] || ({ id: "", name: "", state: "", blocked: 0, places: [] })
+                    Layout.fillWidth: true
+                    RowLayout {
+                        Layout.fillWidth: true; spacing: win.gap
+                        AppIcon { app: tc.ap }
+                        ColumnLayout {
+                            Layout.fillWidth: true; Layout.minimumWidth: 0; spacing: 0
+                            Label { text: tc.ap.name; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                            Small { Layout.fillWidth: true; text: tc.ap.blocked === 1 ? qsTr("Tried once") : qsTr("Tried %1 times").arg(tc.ap.blocked) }
+                        }
+                        Tag { visible: tc.ap.state !== ""; text: tc.ap.state === "new" ? qsTr("Waits for you") : tc.ap.state === "lan" ? qsTr("Local network only")
+                                    : tc.ap.state === "paused" ? qsTr("Unplugged") : qsTr("Plugged now"); strong: tc.ap.state === "new" }
+                        Btn { visible: tc.ap.state !== ""; text: qsTr("Details"); onClicked: win.openApp(tc.ap.id) }
+                    }
+                    RowLayout {
+                        visible: tc.ap.places.length > 0
+                        Layout.fillWidth: true; spacing: win.gap; opacity: 0.6
+                        Cell { text: qsTr("Wanted to reach"); Layout.preferredWidth: 4 }
+                        Cell { text: qsTr("Address"); Layout.preferredWidth: 2.4 }
+                        Cell { text: qsTr("Port"); Layout.preferredWidth: 0.8 }
+                        Cell { text: qsTr("Attempts"); Layout.preferredWidth: 1 }
+                        Cell { text: qsTr("Last"); Layout.preferredWidth: 1.3 }
+                    }
+                    Repeater {
+                        model: tc.ap.places.slice(0, 8)
+                        RowLayout {
+                            required property var modelData
+                            Layout.fillWidth: true; spacing: win.gap
+                            Cell { text: modelData.host === modelData.ip ? qsTr("name not known") : modelData.host; Layout.preferredWidth: 4
+                                   font.weight: modelData.host === modelData.ip ? Font.Normal : Font.Medium; opacity: modelData.host === modelData.ip ? 0.55 : 1 }
+                            Cell { text: modelData.ip + (modelData.ips > 1 ? " +" + (modelData.ips - 1) : ""); opacity: 0.75; Layout.preferredWidth: 2.4 }
+                            Cell { text: modelData.port; opacity: 0.75; Layout.preferredWidth: 0.8 }
+                            Cell { text: modelData.conns; opacity: 0.75; Layout.preferredWidth: 1 }
+                            Cell { text: win.when(modelData.last); opacity: 0.75; Layout.preferredWidth: 1.3 }
+                        }
+                    }
+                    Small { visible: tc.ap.places.length > 8; text: qsTr("and %1 more places").arg(tc.ap.places.length - 8) }
+                }
+            }
+            Card {
+                visible: !bp.tried.length
+                Layout.fillWidth: true
+                Body { text: qsTr("No app was blocked in this time.") }
+            }
+            Small { Layout.fillWidth: true; wrapMode: Text.WordWrap
+                    text: qsTr("PLUG sees where an app wants to go, not what it wanted to send. An unplugged app can still look up a website's address, but it cannot connect. Kept for 30 days, on this computer only.") }
         }
     }
 

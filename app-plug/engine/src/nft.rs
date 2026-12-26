@@ -68,12 +68,10 @@ pub fn app_objects(k: u32) -> String {
     t + &format!("add chain inet plug out_{k}\nadd chain inet plug in_{k}\n")
 }
 
-/// asks: paused because it waits for its first answer (names may be looked up)
-pub fn app_rules(k: u32, mode: Mode, asks: bool) -> String {
+/// A cut app may still look up names (this computer's own DNS service), so PLUG can say where it wanted to go
+/// (Markus 2026-12-26); it can not connect.
+pub fn app_rules(k: u32, mode: Mode) -> String {
     let (mut o, mut i): (Vec<String>, Vec<String>) = (vec![], vec![]);
-    if mode == Mode::Paused && !asks {
-        o.push("oifname \"lo\" meta l4proto { tcp, udp } th dport 53 reject".into());
-    }
     o.push("oifname \"lo\" return".into());
     i.push("iifname \"lo\" return".into());
     if mode != Mode::Paused {

@@ -108,6 +108,10 @@ try:
     check("… a later start is cut too", not ok(run("app-org.known.App@bb22.service", get("203.0.113.9"))))
     check("other units not affected", ok(run("xdg-portal.service", get("203.0.113.9"))))
     a = status()["apps"]["org.known.App"]; check("blocked attempts counted", a["blocked"] >= 3, a)
+    dns = subprocess.Popen(f"python3 -m http.server 53 --bind 127.0.0.1 --directory {T}".split(), stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL); time.sleep(1)
+    check("… it can still look up names (port 53 here)", ok(run(KN, get("127.0.0.1:53")))); dns.kill()
+    p = [x for x in status()["tried"] if x["app"] == "org.known.App" and x["ip"] == "203.0.113.9"]
+    check("… and where it wanted to go is noted", len(p) == 1 and p[0]["port"] == 80 and p[0]["conns"] >= 1 and p[0]["last"] > time.time() - 60, p)
     # lan, plug
     call("SetMode", "(ass)", ["org.known.App"], "lan")
     check("local network only", ok(run(KN, get("192.168.7.9"))) and not ok(run(KN, get("203.0.113.9"))))
@@ -177,6 +181,9 @@ try:
     check("app-plug category … unplug", cli("category", "other", "unplug").returncode == 0 and not ok(run(KN, get("203.0.113.9"))))
     cli("category", "other", "plug"); check("app-plug category … plug: the new app still waits", asked() == "plug" and ok(run(KN, get("203.0.113.9"))) and not ok(run(N3, get("203.0.113.9"))))
     check("wrong input is refused", cli("app", "a;b", "plug").returncode and cli("app", "x", "mode", "nonsense").returncode)
+    s = json.loads(cli("status", "--json").stdout); w = {x["id"]: x for x in s["tried"]}
+    check("app-plug: blocked, by app: the new one waits, with its place", w["org.new3.App"]["state"] == "new" and w["org.new3.App"]["places"][0]["host"] == "wrong.example"
+          and w["org.known.App"]["state"] == "online" and all(x["blocked"] == sum(p["conns"] for p in x["places"]) for x in w.values()), s["tried"])
     check("readable status", "ID" not in cli("status").stdout and "PLUG is on" in cli("status").stdout, cli("status").stdout)
     cli("app", "org.known.App", "unplug")
     r = subprocess.run(PLUGD, capture_output=True, text=True, timeout=10)

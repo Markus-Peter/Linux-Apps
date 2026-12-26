@@ -54,4 +54,11 @@ def window_status(lang='en', roundness=100):
       'detail': {'days': [[mid - (6 - i) * 86400, v * 1e6] for i, v in enumerate([.4, .1, 3.8, .2, .3, .6, 1.2])], 'units': ['ollama.service'],
          'places': [P('registry.ollama.ai', '203.0.113.24', 443, .9e6, 37.6e6, 9, 900, 3), P('github.com', '198.51.100.7', 443, .3e6, .4e6, 3, 90000),
                     P('ollama.com', '192.0.2.10', 443, 0, 0, 2, 20000, b=1)]}})
+    B = lambda host, ip, port, conns, ago: dict(host=host, ip=ip, port=port, conns=conns, last=now - ago)
+    s['waiting'] = [{'id': 'app.zen_browser.zen', 'row': 'app.zen_browser.zen', 'name': 'Zen Browser', 'icon': 'zen', 'host': 'updates.zen-browser.app', 'port': 443, 'category': 'web'}]
+    s['tried'] = [
+        {'id': 'app.zen_browser.zen', 'name': 'Zen Browser', 'icon': 'zen', 'iconPath': '', 'state': 'new', 'blocked': 25, 'places': [
+            B('updates.zen-browser.app', '203.0.113.40', 443, 11, 60), B('firefox.settings.services.mozilla.com', '198.51.100.21', 443, 9, 75), B('192.0.2.77', '192.0.2.77', 443, 5, 80)]},
+        {'id': 'libreoffice', 'name': 'LibreOffice', 'icon': 'libreoffice-startcenter', 'iconPath': '', 'state': 'paused', 'blocked': 8, 'places': [B('update.libreoffice.org', '203.0.113.9', 443, 8, 5400)]},
+        {'id': 'kdeconnect', 'name': 'KDE Connect', 'icon': 'kdeconnect', 'iconPath': '', 'state': 'lan', 'blocked': 4, 'places': [B('198.51.100.60', '198.51.100.60', 1716, 4, 9000)]}]
     return s

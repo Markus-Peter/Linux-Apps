@@ -285,7 +285,7 @@ def negative():
 
 def status(rng="today", app="", light=False):
     raw = engine("Status", "(ss)", rng, "", off_ok=True)
-    s = {"off": True, "paused": False, "rate": {"up": 0, "down": 0}, "spark": [], "apps": {}, "waiting": [], "hours": {}, "feed": [],
+    s = {"off": True, "paused": False, "rate": {"up": 0, "down": 0}, "spark": [], "apps": {}, "waiting": [], "hours": {}, "feed": [], "tried": [],
          "totals": {"up": 0, "down": 0, "blocked": 0}} if raw is None else json.loads(raw)
     files, own, cats, names, rows = desktop_files(), own_categories(), {}, {}, {}
     if app and raw is not None:
@@ -335,8 +335,27 @@ def status(rng="today", app="", light=False):
     for f in s["feed"]:
         f.update(id=f["app"], app=names.get(f["app"]) or describe(f["app"], files)["name"], time=time.strftime("%H:%M", time.localtime(f["first"])),
                  result="blocked" if f["blocked"] else "allowed")
+    s["tried"] = tried(s, files, rows)
     s["look"], s["negative"] = look(), negative()
     return s
+
+
+def tried(s, files, rows):
+    """who was blocked and where it wanted to go, one entry per app; the latest first. state: new | paused | lan | online,
+    "" = not installed any more"""
+    out = {}
+    for p in s["tried"]:
+        e = describe(p.pop("app"), files)
+        r = rows.get(e["id"])
+        a = out.setdefault(e["id"], {"id": e["id"], "name": r["name"] if r else e["name"], "icon": e["icon"] or "application-x-executable", "iconPath": icon_path(e["icon"]),
+                                     "state": "" if not r else "new" if r["asks"] else "paused" if s["paused"] or not r["on"] else r["mode"], "blocked": 0, "places": []})
+        a["blocked"] += p["conns"]
+        one = next((x for x in a["places"] if (x["host"], x["port"]) == (p["host"], p["port"])), None)     # an app with two names
+        if one:
+            one.update(conns=one["conns"] + p["conns"], last=max(one["last"], p["last"]))
+        else:
+            a["places"].append(p)
+    return list(out.values())
 
 
 def detail(rng, ids):

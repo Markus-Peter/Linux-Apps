@@ -225,8 +225,8 @@ impl Engine {
             if !self.have.contains(app) {
                 t += &nft::app_objects(k);
             }
-            let (mode, asks) = self.mode(app, running.get(app).copied().unwrap_or(false));
-            t += &nft::app_rules(k, mode, asks);
+            let (mode, _) = self.mode(app, running.get(app).copied().unwrap_or(false));
+            t += &nft::app_rules(k, mode);
         }
         t += "flush chain inet plug units_out\nflush chain inet plug units_in\n";
         for (path, u) in &units {
@@ -462,11 +462,18 @@ impl Engine {
                 Ok(json!({"app": r.get::<_, String>(0)?, "host": if host.is_empty() { ip } else { host }, "port": r.get::<_, i64>(3)?,
                     "first": r.get::<_, i64>(4)?, "blocked": r.get::<_, bool>(5)?}))
             })?.collect::<Result<_, _>>()?;
+        // who was blocked, and where it wanted to go
+        let tried: Vec<Value> = self.db.prepare_cached(
+            "select app, case when host='' then ip else host end as h, min(ip), count(distinct ip), port, sum(conns), max(last) from places
+             where day >= ? and blocked=1 group by app, h, port order by max(last) desc limit 300")?.query_map([start], |r| {
+                Ok(json!({"app": r.get::<_, String>(0)?, "host": r.get::<_, String>(1)?, "ip": r.get::<_, String>(2)?, "ips": r.get::<_, i64>(3)?,
+                    "port": r.get::<_, i64>(4)?, "conns": r.get::<_, i64>(5)?, "last": r.get::<_, i64>(6)?}))
+            })?.collect::<Result<_, _>>()?;
         let quiet: Vec<&String> = self.state.apps.iter().filter(|(i, a)| a.allowed && a.gone.is_none() && !ids.contains(i.as_str())).map(|x| x.0).collect();
         let all = self.rate.get("").copied().unwrap_or_default();
         let sum = |i: usize| sums.values().map(|v| v[i]).sum::<i64>();
         let mut out = json!({"engine": "plug", "paused": self.state.paused, "rate": {"up": all.0.round() as i64, "down": all.1.round() as i64},
-            "spark": self.spark, "apps": apps, "waiting": waiting, "quiet": quiet, "hours": hours, "feed": feed,
+            "spark": self.spark, "apps": apps, "waiting": waiting, "quiet": quiet, "hours": hours, "feed": feed, "tried": tried,
             "totals": {"up": sum(0), "down": sum(1), "blocked": sum(5)}});
         if !app.is_empty() {
             let mut days: Vec<(i64, i64)> = vec![];
