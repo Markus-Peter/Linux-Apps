@@ -18,10 +18,10 @@ Nothing here is installed by an image.**
 
 ## Three levels
 
-1. **Dock strip** (in a vertical side panel): the guitar (opens everything), a pause button (unplugs
-   everything), then one icon per category – AI, web browsers, office, mail and chat, system, games,
+1. **Dock strip** (in a vertical side panel): the guitar (opens everything), then one icon per category – AI, web browsers, office, mail and chat, system, games,
    devices. Under each icon a dot per app (filled = plugged in, a ring = unplugged); a gold number when an app
-   of that category waits for an answer. In a top bar the widget is only the guitar.
+   of that category waits for an answer. While PLUG is off the whole row is there too, in grey and without dots; a
+   click opens the pop-up with "Switch PLUG on". In a top bar the widget is only the guitar.
 2. **Pop-up** (from the dock: everything, or one category): the header (mark, PLUG, tagline, pin), what
    goes out right now, Unplug everything, the app that waits for an answer (Allow / Once / Block), the
    categories as foldable headings with one row per app (its own icon, today's traffic, the guitar

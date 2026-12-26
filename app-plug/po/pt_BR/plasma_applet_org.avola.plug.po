@@ -12,177 +12,193 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: plasmoid/org.avola.plug/contents/ui/Compact.qml:69
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:73
 msgid "PLUG – every category"
 msgstr "PLUG – todas as categorias"
 
-#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
-msgid "Click again to plug everything back in"
-msgstr "Clique de novo para reconectar tudo"
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:100
+msgid "%1 – PLUG is off"
+msgstr "%1 – PLUG está desligado"
 
-#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
-msgid "Plug everything back in"
-msgstr "Reconectar tudo"
-
-#: plasmoid/org.avola.plug/contents/ui/Compact.qml:85 plasmoid/org.avola.plug/contents/ui/Panel.qml:120
-msgid "Unplug everything"
-msgstr "Desconectar tudo"
-
-#: plasmoid/org.avola.plug/contents/ui/Compact.qml:117
+#: plasmoid/org.avola.plug/contents/ui/Compact.qml:100
 msgid "%1 – %2 of %3 plugged in"
 msgstr "%1 – %2 de %3 conectados"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:76
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:78
 msgid "PLUG is off: every app is online and nothing is counted."
-msgstr "O PLUG está desligado: todos os aplicativos estão online e nada é contado."
-
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:83
-msgid ""
-"Switched on, the apps you have now stay online. An app installed later has to ask before it goes online. "
-"What each app sends is counted on this computer only."
 msgstr ""
-"Ao ligar, os aplicativos que você já tem continuam online. Um aplicativo instalado depois precisa perguntar "
-"antes de ficar online. O que cada aplicativo envia é contado somente neste computador."
+"O PLUG está desligado: todos os aplicativos estão online e nada é contado."
 
 #: plasmoid/org.avola.plug/contents/ui/Panel.qml:85
+msgid ""
+"Switched on, the apps you have now stay online. An app installed later has "
+"to ask before it goes online. What each app sends is counted on this "
+"computer only."
+msgstr ""
+"Ao ligar, os aplicativos que você já tem continuam online. Um aplicativo "
+"instalado depois precisa perguntar antes de ficar online. O que cada "
+"aplicativo envia é contado somente neste computador."
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:87
 msgid "Switch PLUG on"
 msgstr "Ligar o PLUG"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:128 plasmoid/org.avola.plug/contents/ui/main.qml:128
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:122
+msgid "Click again to plug everything back in"
+msgstr "Clique de novo para reconectar tudo"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:122
+msgid "Plug everything back in"
+msgstr "Reconectar tudo"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:122
+msgid "Unplug everything"
+msgstr "Desconectar tudo"
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:130
+#: plasmoid/org.avola.plug/contents/ui/main.qml:130
 msgid "%1 of %2 apps plugged in"
 msgstr "%1 de %2 aplicativos conectados"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:129
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:131
 msgid "1 waits for you"
 msgid_plural "%1 wait for you"
 msgstr[0] "%1 espera por você"
 msgstr[1] "%1 esperam por você"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:151
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:153
 msgid "All categories"
 msgstr "Todas as categorias"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:174
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:176
 msgid "WAITS FOR YOU"
 msgstr "ESPERA POR VOCÊ"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:185
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:187
 msgid "<b>%1</b> wants to go online for the first time: %2, port %3"
 msgstr "<b>%1</b> quer ficar online pela primeira vez: %2, porta %3"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:194
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:196
 msgid "Allow"
 msgstr "Permitir"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:195
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:197
 msgid "Once"
 msgstr "Uma vez"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:196
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:198
 msgid "Block"
 msgstr "Bloquear"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:228
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:230
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
 msgid "Click again"
 msgstr "Clique de novo"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
 msgid "Partly plugged"
 msgstr "Conectado em parte"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
 msgid "Plugged"
 msgstr "Conectado"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:242 plasmoid/org.avola.plug/contents/ui/Panel.qml:333
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:343
 msgid "Unplugged"
 msgstr "Desconectado"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:246
 msgid "Click to unplug all of %1"
 msgstr "Clique para desconectar tudo: %1"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:244
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:246
 msgid "Click twice to plug all of %1 back in"
 msgstr "Clique duas vezes para reconectar tudo: %1"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:264
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:253
+msgid "No app here has been online yet. It appears as soon as you open it."
+msgstr ""
+"Nenhum aplicativo daqui ficou on-line ainda. Ele aparece assim que você o "
+"abre."
+
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:274
 msgid "Open PLUG"
 msgstr "Abrir o PLUG"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:288
 msgid "This computer has no Bluetooth adapter"
 msgstr "Este computador não tem adaptador Bluetooth"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:288
 msgid "Off"
 msgstr "Desligado"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:278
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:288
 msgid "Connected over Bluetooth"
 msgstr "Conectado por Bluetooth"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:289
 msgid "Not connected"
 msgstr "Não conectado"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:289
 msgid "Listening – an app is using it"
 msgstr "Ouvindo – um aplicativo está usando"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:279 plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:289
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:290
 msgid "Muted"
 msgstr "Mudo"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:280
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:290
 msgid "On, no app is using it"
 msgstr "Ligado, nenhum aplicativo está usando"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:291
 msgid "On · 1 device connected"
 msgid_plural "On · %1 devices connected"
 msgstr[0] "Ligado · %1 dispositivo conectado"
 msgstr[1] "Ligado · %1 dispositivos conectados"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:281
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:291
 msgid "On, nothing connected"
 msgstr "Ligado, nada conectado"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:330
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:340
 msgid "Click again to plug it back in"
 msgstr "Clique de novo para reconectar"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:331
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:341
 msgid "New – has to ask before it goes online"
 msgstr "Novo – precisa perguntar antes de ficar online"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:332
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:342
 msgid "Unplugged · tried once today"
 msgid_plural "Unplugged · tried %1 times today"
 msgstr[0] "Desconectado · %1 tentativa hoje"
 msgstr[1] "Desconectado · %1 tentativas hoje"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:334
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:344
 msgid "Local network only"
 msgstr "Somente rede local"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:335
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:345
 msgid "↑ %1  ↓ %2 today"
 msgstr "↑ %1  ↓ %2 hoje"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:336
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:346
 msgid "Nothing sent today"
 msgstr "Nada enviado hoje"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:349
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:359
 msgid "Plugged – click to unplug %1"
 msgstr "Conectado – clique para desconectar %1"
 
-#: plasmoid/org.avola.plug/contents/ui/Panel.qml:350
+#: plasmoid/org.avola.plug/contents/ui/Panel.qml:360
 msgid "Unplugged – click twice to plug %1 back in"
 msgstr "Desconectado – clique duas vezes para reconectar %1"
 
@@ -202,58 +218,58 @@ msgstr "Mostrar esta parte"
 msgid "Fold this part away"
 msgstr "Recolher esta parte"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+#: plasmoid/org.avola.plug/contents/ui/main.qml:38
 msgid "AI"
 msgstr "IA"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+#: plasmoid/org.avola.plug/contents/ui/main.qml:38
 msgid "Web browsers"
 msgstr "Navegadores web"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+#: plasmoid/org.avola.plug/contents/ui/main.qml:38
 msgid "Office"
 msgstr "Escritório"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+#: plasmoid/org.avola.plug/contents/ui/main.qml:38
 msgid "Mail and chat"
 msgstr "E-mail e chat"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:36
+#: plasmoid/org.avola.plug/contents/ui/main.qml:38
 msgid "System"
 msgstr "Sistema"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+#: plasmoid/org.avola.plug/contents/ui/main.qml:39
 msgid "Games"
 msgstr "Jogos"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+#: plasmoid/org.avola.plug/contents/ui/main.qml:39
 msgid "Other apps"
 msgstr "Outros aplicativos"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:37
+#: plasmoid/org.avola.plug/contents/ui/main.qml:39
 msgid "Devices"
 msgstr "Dispositivos"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:50
+#: plasmoid/org.avola.plug/contents/ui/main.qml:52
 msgid "PLUG's service does not answer"
 msgstr "O serviço do PLUG não responde"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:56
+#: plasmoid/org.avola.plug/contents/ui/main.qml:58
 msgid "Not allowed – nothing was changed."
 msgstr "Não permitido – nada foi alterado."
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:57
+#: plasmoid/org.avola.plug/contents/ui/main.qml:59
 msgid "PLUG was not switched on."
 msgstr "O PLUG não foi ligado."
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:58
+#: plasmoid/org.avola.plug/contents/ui/main.qml:60
 msgid "PLUG was not switched off."
 msgstr "O PLUG não foi desligado."
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:126
+#: plasmoid/org.avola.plug/contents/ui/main.qml:128
 msgid "Switched off – every app is online"
 msgstr "Desligado – todos os aplicativos estão online"
 
-#: plasmoid/org.avola.plug/contents/ui/main.qml:127
+#: plasmoid/org.avola.plug/contents/ui/main.qml:129
 msgid "Every app is unplugged"
 msgstr "Todos os aplicativos estão desconectados"

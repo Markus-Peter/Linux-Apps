@@ -64,7 +64,7 @@ ApplicationWindow {
                 // lists keep their rows while nothing was added or removed, so a click never lands on a row that is just rebuilt
                 const k = JSON.stringify(n.categories.map(c => [c.id, (c.apps || c.items).map(a => a.id)]))
                 st = n
-                if (k !== rowKey) { rowKey = k; rows = n.categories.filter(c => c.apps).map(c => ({ id: c.id, apps: c.apps.map(a => a.id).sort((x, y) => appOf(x).name.localeCompare(appOf(y).name)) })) }
+                if (k !== rowKey) { rowKey = k; rows = n.categories.filter(c => c.apps && c.apps.length).map(c => ({ id: c.id, apps: c.apps.map(a => a.id).sort((x, y) => appOf(x).name.localeCompare(appOf(y).name)) })) }
                 if (n.detail) { detail = n.detail; detailOf = appId }
                 broken = ""
             } catch (e) { broken = "⚠ " + (text.trim().split("\n").pop() || qsTr("PLUG's service does not answer")) }

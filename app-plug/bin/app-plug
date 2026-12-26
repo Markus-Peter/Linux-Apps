@@ -320,7 +320,10 @@ def status(rng="today", app="", light=False):
             one["on"] = row["on"]
         one.update(asks=one["asks"] and row["asks"], running=one["running"] or row["running"], allowed=one["allowed"] or row["allowed"],
                    rate=[x + y for x, y in zip(one["rate"], row["rate"])], **{k: one[k] + row[k] for k in ("up", "down", "lan", "blocked", "conns")})
-    s["categories"] = [{"id": c, "glyph": c, "apps": sorted(cats[c], key=lambda a: (-a["up"] - a["down"], a["name"].lower()))} for c in ORDER if c in cats]
+    # every category that has an installed app, so the row of icons is the same while PLUG is off, right after the first
+    # switch-on and later; "apps" stays empty until PLUG has something to show there
+    have = set(cats) | {category(i, e, own) for i, e in files.items() if not e["hidden"] and i != "io.github.markuspeter.Plug"}
+    s["categories"] = [{"id": c, "glyph": c, "apps": sorted(cats.get(c, []), key=lambda a: (-a["up"] - a["down"], a["name"].lower()))} for c in ORDER if c in have]
     s["categories"].append({"id": "devices", "glyph": "devices", "devices": True, "items": [] if light else devices()})
     for w in s["waiting"]:
         e = describe(w["id"], files)

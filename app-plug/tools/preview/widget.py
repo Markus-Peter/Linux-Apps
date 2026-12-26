@@ -26,7 +26,9 @@ class Env(QObject):
     def run(self, cmd):
         r = fake.run(cmd, lang)
         for k in os.environ.get("STATE", "").split():
-            if r.startswith('{"paused"'): r = json.dumps({**json.loads(r), k: True, **({"spark": [], "categories": json.loads(r)["categories"][-1:], "waiting": []} if k == "off" else {})})
+            if r.startswith('{"paused"'): r = json.dumps({**json.loads(r), k: True, **({"spark": [], "categories": [{**c, "apps": []} if "apps" in c else c for c in json.loads(r)["categories"]], "waiting": []} if k == "off" else {})})
+            if k == "fresh" and r.startswith('{"paused"'):          # just switched on: only System has something to show
+                r = json.dumps({**json.loads(r), "waiting": [], "categories": [{**c, "apps": []} if "apps" in c and c["id"] != "system" else c for c in json.loads(r)["categories"]]})
         return r
 
 
@@ -73,7 +75,7 @@ Window {{
     Rectangle {{ id: pop2; x: {540 if ff == 'vertical' else 440}; y: {20 if ff == 'vertical' else 80}; width: 396; height: 760; radius: 14; color: "{bg}"; border.color: Qt.rgba(0.5,0.5,0.5,0.35); visible: {str(ff == 'vertical').lower()} }}
     Rectangle {{ id: pop3; x: 956; y: 20; width: 264; height: 520; radius: 14; color: "{bg}"; border.color: Qt.rgba(0.5,0.5,0.5,0.35); visible: {str(ff == 'vertical').lower()} }}
     Component.onCompleted: {{
-        const a = make("", true);
+        const a = make("{os.environ.get("FOCUS", "")}", true);
         a.compactRepresentation.createObject(strip, {{ "anchors.fill": strip }});
         a.fullRepresentation.createObject(pop1, {{ "anchors.fill": pop1 }});
         if ({str(ff == 'vertical').lower()}) {{

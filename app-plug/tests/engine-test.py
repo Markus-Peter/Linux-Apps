@@ -185,6 +185,8 @@ try:
     d.send_signal(signal.SIGTERM); d.wait(5)
     check("stopped: table gone, app online again", "inet plug" not in sh("nft list tables") and ok(run(KN, get("203.0.113.9"))))
     check("app-plug says when PLUG is off", "PLUG is off" in cli("status").stdout and json.loads(cli("status", "--json").stdout)["off"])
+    c = json.loads(cli("status", "--json", "--light").stdout)["categories"]
+    check("off: the installed apps' categories are there, without apps", "other" in [x["id"] for x in c] and c[-1]["id"] == "devices" and not any(x.get("apps") for x in c), c)
     # uninstalling: gone from the list at once, the permission after a day (engine/src/state.rs tests the waiting)
     sf = T + "/state/state.json"; st = json.load(open(sf)); check("menu entries are noted", st["apps"]["org.leaving.App"]["entry"] == 0 and "entry" not in st["apps"]["org.new.App"], st["apps"]["org.leaving.App"])
     os.unlink(D + "org.leaving.App.desktop"); L = "app-org.leaving.App@1.service"; os.rmdir(f"{SL}/{L}")

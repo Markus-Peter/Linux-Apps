@@ -19,7 +19,7 @@ Item {
     readonly property color ink: Kirigami.Theme.textColor
     readonly property color acc: Kirigami.Theme.highlightColor
     function tint(col, al) { return Qt.rgba(col.r, col.g, col.b, al); }
-    readonly property var shown: a.focusCat ? a.cats.filter(c => c.id === a.focusCat) : a.cats
+    readonly property var shown: a.focusCat ? a.cats.filter(c => c.id === a.focusCat) : a.cats.filter(c => c.devices || c.apps.length)
     readonly property var asks: a.focusCat ? a.waiting.filter(w => w.category === a.focusCat) : a.waiting
 
     Layout.minimumWidth: gu * 18
@@ -41,7 +41,7 @@ Item {
                 Layout.preferredWidth: panel.gu * 3.2
                 Layout.preferredHeight: Layout.preferredWidth
                 mode: panel.a.paused ? "unplugged" : "ripping"
-                accent: panel.a.paused ? panel.tint(panel.ink, 0.6) : panel.acc
+                accent: panel.a.paused || panel.a.off ? panel.tint(panel.ink, 0.6) : panel.acc
                 ink: panel.ink; ground: Kirigami.Theme.backgroundColor
             }
             ColumnLayout {
@@ -246,6 +246,14 @@ Item {
                                 PlasmaComponents.ToolTip.text: on ? i18n("Click to unplug all of %1", catCol.cat.name) : i18n("Click twice to plug all of %1 back in", catCol.cat.name)
                                 onClicked: panel.a.setCategory(catCol.cat.id, !on)
                             }
+                        }
+                        PlasmaComponents.Label {
+                            visible: !panel.a.off && !catCol.cat.devices && catCol.cat.apps.length === 0
+                            Layout.fillWidth: true
+                            text: i18n("No app here has been online yet. It appears as soon as you open it.")
+                            font: Kirigami.Theme.smallFont
+                            opacity: 0.7
+                            wrapMode: Text.WordWrap
                         }
                         Repeater {
                             model: panel.a.focusCat !== "" || !panel.a.isFolded(catCol.cat.id) ? (catCol.cat.apps || []) : []
