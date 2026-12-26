@@ -145,6 +145,7 @@ PTLA_LIBEXEC=$PWD/libexec PTLA_QML_DIR=$PWD/qml build/ptla
 | `data/*.desktop`, `data/config.example.json` | Menu entry, first-login autostart, config example. |
 | `data/logo/ptla-logo-template.svg` | The logo (B2): Avola's two arches, light from the door, a soft light carpet with a round end, app tiles and our own fox, lion and bird coming out. Colour placeholders `{ACCENT}`, `{OUTER}`, `{TINT..}`. |
 | `data/logo/ptla-logo-*.svg` | Ready versions: Avola dark, Avola light, Supernova neon magenta. |
+| `data/io.github.markuspeter.PTLA.svg` | The app icon (start menu, dock, window; Markus 2026-12-26): the logo with fewer, bigger figures – door, fox, lion, one app – in a gold ring like PLUG's. Fixed colours. |
 | `tools/ptla-logo.py` | Fills the template with a theme's accent (halo, carpet, inner arch) and text colour (outer arch). |
 | `tools/icon-tint.py` | Prototype of the App icons step: one icon in theme colours, six versions (Shaded default, Flat, Inverted, Two accents, Hue shift, Soft mono). |
 

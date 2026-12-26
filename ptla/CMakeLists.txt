@@ -30,6 +30,7 @@ install(DIRECTORY icons/ DESTINATION share/ptla/icons FILES_MATCHING PATTERN "*.
         PATTERN "SOURCES.json" PATTERN "README.md")
 install(FILES data/logo/ptla-logo-template.svg DESTINATION share/ptla/data/logo)
 install(FILES data/io.github.markuspeter.PTLA.desktop DESTINATION share/applications)
+install(FILES data/io.github.markuspeter.PTLA.svg DESTINATION share/icons/hicolor/scalable/apps)
 # opens by itself once, at the first login (ptla --first-login exits when the welcome was seen)
 install(FILES data/ptla-first-login.desktop DESTINATION /etc/xdg/autostart)
 install(FILES data/ptla-retint.desktop DESTINATION /etc/xdg/autostart)

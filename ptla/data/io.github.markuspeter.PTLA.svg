@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="128" height="128">
+<!-- PTLA-portal's app icon (Markus 2026-12-26, version B): the logo (data/logo/) with fewer, bigger figures, so it can be
+     recognised at menu size. Same ring as PLUG's icon. All drawings are our own. -->
+<defs><radialGradient id="h" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#E6C15A" stop-opacity=".75"/><stop offset=".55" stop-color="#E6C15A" stop-opacity=".25"/><stop offset="1" stop-color="#E6C15A" stop-opacity="0"/></radialGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DDA4" stop-opacity=".35"/><stop offset="1" stop-color="#FCF8EB"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF1DB" stop-opacity=".85"/><stop offset="1" stop-color="#E6C15A" stop-opacity=".08"/></linearGradient></defs>
+<circle cx="256" cy="256" r="244" fill="#26262B"/><circle cx="256" cy="256" r="240" fill="url(#h)"/>
+<path d="M204.0 316V188.0A52.0 52.0 0 0 1 308.0 188.0V316Z" fill="url(#d)"/><path d="M204 316L111.0 447.2A240 240 0 0 0 401.0 447.2L308 316Z" fill="url(#c)"/><path d="M144.0 316V166.0A112.0 112.0 0 0 1 368.0 166.0V316" fill="none" stroke="#E9E9EC" stroke-width="34.0" stroke-linecap="round"/><path d="M204.0 316V188.0A52.0 52.0 0 0 1 308.0 188.0V316" fill="none" stroke="#E6C15A" stroke-width="34.0" stroke-linecap="round"/><g transform="translate(150 372) scale(1.12)"><g>
+<path d="M-44-22L-36-66-10-34Z" fill="#E8772E"/><path d="M-38-30L-34-56-18-36Z" fill="#3A2416"/>
+<path d="M44-22L36-66 10-34Z" fill="#E8772E"/><path d="M38-30L34-56 18-36Z" fill="#3A2416"/>
+<path d="M-48-26H48L0 44Z" fill="#E8772E"/>
+<path d="M-48-26L-6 14 0 44Z" fill="#FFF3E6"/><path d="M48-26L6 14 0 44Z" fill="#FFF3E6"/>
+<path d="M-20-10l10 4-10 4z" fill="#2B1B12"/><path d="M20-10l-10 4 10 4z" fill="#2B1B12"/>
+<path d="M-6 36h12l-6 8z" fill="#2B1B12"/></g></g><g transform="translate(362 376) scale(1.06)"><g>
+<path d="M0-56 14-50 28-54 34-40 48-34 46-20 56-8 48 4 52 18 40 26 38 40 24 42 14 54 0 48-14 54-24 42-38 40-40 26-52 18-48 4-56-8-46-20-48-34-34-40-28-54-14-50Z" fill="#B8692A"/>
+<circle cx="-22" cy="-24" r="9" fill="#E9B45A"/><circle cx="22" cy="-24" r="9" fill="#E9B45A"/>
+<path d="M-30-14Q-30-38 0-38 30-38 30-14L24 18Q18 34 0 36-18 34-24 18Z" fill="#E9B45A"/>
+<ellipse cx="0" cy="18" rx="16" ry="12" fill="#FFF3E0"/>
+<path d="M-7 8h14l-7 8z" fill="#3A2416"/>
+<ellipse cx="-12" cy="-8" rx="3.5" ry="4.5" fill="#2B1B12"/><ellipse cx="12" cy="-8" rx="3.5" ry="4.5" fill="#2B1B12"/></g></g><g transform="translate(214.0 372.0) scale(3.5)"><rect x="0" y="0" width="24" height="24" rx="6" fill="#0EA5E9"/><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="16" height="11" rx="2"/><path d="M4.5 7.5l7.5 6 7.5-6"/></g></g>
+<circle cx="256" cy="256" r="244" fill="none" stroke="#E6C15A" stroke-width="14"/>
+</svg>

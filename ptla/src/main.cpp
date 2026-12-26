@@ -70,7 +70,7 @@ int main(int argc, char *argv[]) {
     app.setApplicationName(QStringLiteral("ptla"));
     app.setApplicationDisplayName(QStringLiteral("PTLA-portal"));
     app.setDesktopFileName(QStringLiteral("io.github.markuspeter.PTLA"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-software-install")));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("io.github.markuspeter.PTLA"), QIcon::fromTheme(QStringLiteral("system-software-install"))));
     // --retint: redraw the tinted app icons in the current colours (the shell calls this after a
     // theme or accent change); no window
     if (app.arguments().contains(QStringLiteral("--retint"))) {
